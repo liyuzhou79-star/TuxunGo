@@ -14,9 +14,13 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -396,24 +400,37 @@ fun GuessScreen(onBack: () -> Unit) {
         emptyList()
     }
 
+    // 3.0.24: Beta 样子——Scaffold＋TopAppBar（返回箭头回训练页），
+    // 内容左右 16dp、上下 12／32dp。
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text("猜一选训练", style = MaterialTheme.typography.titleLargeEmphasized)
+                },
+                navigationIcon = {
+                    IconButton(onClick = { Haptics.click(); onBack() }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "返回"
+                        )
+                    }
+                }
+            )
+        }
+    ) { padding ->
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 8.dp, vertical = 12.dp)
+            .padding(padding)
+            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
     ) {
         M3eEnter(0) {
-        Row(modifier = Modifier.fillMaxWidth()) {
-            Text(
-                text = "猜一选训练",
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.weight(1f)
-            )
-            TextButton(onClick = { Haptics.click(); onBack() }) { Text("‹ 返回") }
-        }
         Text(
             text = "AI 自对弈逐手推进，每一手先由你猜 KataGo 的一选：猜中一选 +3 分，猜中二、三选 +1 分。",
-            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -731,5 +748,6 @@ fun GuessScreen(onBack: () -> Unit) {
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
+    }
     }
 }

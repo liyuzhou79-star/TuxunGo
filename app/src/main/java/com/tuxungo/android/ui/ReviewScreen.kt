@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -22,6 +23,13 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Icon
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
@@ -38,6 +46,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -570,31 +579,55 @@ fun ReviewScreen(
         }
     }
 
+    // 3.0.24: Beta 样子——Scaffold＋TopAppBar（标题是局名，单行省略；
+    // 没收藏时 actions 放「收藏棋谱」），内容左右 16dp、上下 12／32dp。
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        current.title,
+                        style = MaterialTheme.typography.titleLargeEmphasized,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = { Haptics.click(); requestReviewExit() }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "返回"
+                        )
+                    }
+                },
+                actions = {
+                    if (current.id.isBlank()) {
+                        TextButton(onClick = {Haptics.click();  showSaveDialog = true }) { Text("收藏棋谱") }
+                    } else if (savedNote) {
+                        Text(
+                            "已收藏",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            )
+        }
+    ) { padding ->
     Column(
         modifier = Modifier
+            .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .padding(padding)
+            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
     ) {
         M3eEnter(0) {
-        Row {
-            TextButton(onClick = {Haptics.click();  requestReviewExit() }) { Text("‹ 返回") }
-            Spacer(modifier = Modifier.weight(1f))
-            if (current.id.isBlank()) {
-                TextButton(onClick = {Haptics.click();  showSaveDialog = true }) { Text("收藏棋谱") }
-            } else if (savedNote) {
-                Text("已收藏", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-        Text(
-            current.title,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold
-        )
         Text(
             "${current.modeLabel} · ${current.resultText.ifBlank { "无结果记录" }} · 共 $totalMoves 手 · " +
                 java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault())
                     .format(java.util.Date(current.createdAt)),
-            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -1132,12 +1165,17 @@ fun ReviewScreen(
                 )
                 if (summary != null) {
                     Spacer(modifier = Modifier.height(10.dp))
-                    GameCard(modifier = Modifier.fillMaxWidth()) {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = MaterialTheme.shapes.large,
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        )
+                    ) {
                         Column(modifier = Modifier.padding(14.dp)) {
                             Text(
                                 text = "整局讲评",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.SemiBold
+                                style = MaterialTheme.typography.titleMediumEmphasized
                             )
                             Spacer(modifier = Modifier.height(6.dp))
                             if (summary.turningPoint > 0) {
@@ -1256,7 +1294,13 @@ fun ReviewScreen(
                 }
             }
             analyzing -> {
-                GameCard(modifier = Modifier.fillMaxWidth()) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.large,
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                    )
+                ) {
                     Column(modifier = Modifier.padding(14.dp)) {
                         Text("正在补算缺失的手数…", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(modifier = Modifier.height(8.dp))
@@ -1279,7 +1323,13 @@ fun ReviewScreen(
                 }
             }
             errorText.isNotEmpty() -> {
-                GameCard(modifier = Modifier.fillMaxWidth()) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.large,
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                    )
+                ) {
                     Column(modifier = Modifier.padding(14.dp)) {
                         Text("分析没跑起来", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(modifier = Modifier.height(6.dp))
@@ -1290,7 +1340,13 @@ fun ReviewScreen(
                 }
             }
             missingTurns.size > 30 -> {
-                GameCard(modifier = Modifier.fillMaxWidth()) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.large,
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                    )
+                ) {
                     Column(modifier = Modifier.padding(14.dp)) {
                         Text("这局棋还没有逐手数据", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(modifier = Modifier.height(6.dp))
@@ -1320,7 +1376,13 @@ fun ReviewScreen(
                 }
             }
             totalMoves == 0 -> {
-                GameCard(modifier = Modifier.fillMaxWidth()) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.large,
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                    )
+                ) {
                     Column(modifier = Modifier.padding(14.dp)) {
                         Text("这局还没有落子记录", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(modifier = Modifier.height(6.dp))
@@ -1450,6 +1512,7 @@ fun ReviewScreen(
             modifier = Modifier.fillMaxWidth()
         ) { Text("从这手继续下") }
         Spacer(modifier = Modifier.height(24.dp))
+    }
     }
 
     if (showBranchExitConfirm) {
