@@ -469,11 +469,28 @@ fun GuessScreen(onBack: () -> Unit) {
         }
         Spacer(modifier = Modifier.height(6.dp))
         var showSummary by remember { mutableStateOf(false) }
-        Text(
-            text = "得分 $score · 一选命中 $topHits/$answered · 连对 $streak（最高 $bestStreak）",
-            fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.clickable { showSummary = true }
-        )
+        androidx.compose.animation.AnimatedContent(
+            targetState = "得分 $score · 一选命中 $topHits/$answered · 连对 $streak（最高 $bestStreak）",
+            transitionSpec = {
+                androidx.compose.animation.fadeIn(
+                    animationSpec = androidx.compose.animation.core.tween(180)
+                ) + androidx.compose.animation.slideInVertically(
+                    animationSpec = androidx.compose.animation.core.tween(180)
+                ) { it / 3 } togetherWith
+                    androidx.compose.animation.fadeOut(
+                        animationSpec = androidx.compose.animation.core.tween(120)
+                    ) + androidx.compose.animation.slideOutVertically(
+                        animationSpec = androidx.compose.animation.core.tween(120)
+                    ) { -it / 3 }
+            },
+            label = "scoreLine"
+        ) { scoreText ->
+            Text(
+                text = scoreText,
+                fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.clickable { showSummary = true }
+            )
+        }
         if (showSummary) {
             val hitRate = if (answered > 0) {
                 String.format("%.0f%%", topHits * 100.0 / answered)
