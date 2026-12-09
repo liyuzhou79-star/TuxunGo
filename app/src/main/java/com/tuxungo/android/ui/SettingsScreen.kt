@@ -1718,10 +1718,10 @@ fun AboutRow(icon: AppIconKind, title: String, desc: String, onClick: () -> Unit
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-        Text(
-            text = "›",
-            fontSize = 24.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+        Icon(
+            imageVector = Icons.Filled.KeyboardArrowRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
