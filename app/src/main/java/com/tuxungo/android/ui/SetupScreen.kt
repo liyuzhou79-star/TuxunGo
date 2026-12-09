@@ -270,25 +270,26 @@ fun SetupScreen(
         ) {
         Column(modifier = Modifier.padding(16.dp)) {
         SetupSection(title = "对弈模式", expanded = secMode, onToggle = { secMode = !secMode }) {
-        androidx.compose.material3.ButtonGroup(
-            overflowIndicator = {},
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            toggleableItem(
-                checked = mode == GameMode.PVP,
-                label = "人对人",
-                onCheckedChange = { if (it) { Haptics.tick(); mode = GameMode.PVP } }
-            )
-            toggleableItem(
-                checked = mode == GameMode.PVE,
-                label = "人对 AI",
-                onCheckedChange = { if (it) { Haptics.tick(); mode = GameMode.PVE } }
-            )
-            toggleableItem(
-                checked = mode == GameMode.EVE,
-                label = "AI 对 AI",
-                onCheckedChange = { if (it) { Haptics.tick(); mode = GameMode.EVE } }
-            )
+        Box(modifier = Modifier.fillMaxWidth()) {
+            androidx.compose.material3.ButtonGroup(
+                overflowIndicator = { menuState -> ButtonGroupDefaults.OverflowIndicator(menuState = menuState) },
+            ) {
+                toggleableItem(
+                    checked = mode == GameMode.PVP,
+                    label = "人对人",
+                    onCheckedChange = { if (it) { Haptics.tick(); mode = GameMode.PVP } }
+                )
+                toggleableItem(
+                    checked = mode == GameMode.PVE,
+                    label = "人对 AI",
+                    onCheckedChange = { if (it) { Haptics.tick(); mode = GameMode.PVE } }
+                )
+                toggleableItem(
+                    checked = mode == GameMode.EVE,
+                    label = "AI 对 AI",
+                    onCheckedChange = { if (it) { Haptics.tick(); mode = GameMode.EVE } }
+                )
+            }
         }
         Spacer(modifier = Modifier.height(6.dp))
         Text(
@@ -367,43 +368,45 @@ fun SetupScreen(
             Spacer(modifier = Modifier.height(16.dp))
             Text(text = "你执子", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             Spacer(modifier = Modifier.height(8.dp))
-            androidx.compose.material3.ButtonGroup(
-                overflowIndicator = {},
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                toggleableItem(
-                    checked = humanStone == com.tuxungo.android.go.Stone.BLACK,
-                    label = "执黑",
-                    onCheckedChange = { if (it) { Haptics.tick(); humanStone = com.tuxungo.android.go.Stone.BLACK } }
-                )
-                toggleableItem(
-                    checked = humanStone == com.tuxungo.android.go.Stone.WHITE,
-                    label = "执白",
-                    onCheckedChange = { if (it) { Haptics.tick(); humanStone = com.tuxungo.android.go.Stone.WHITE } }
-                )
+            Box(modifier = Modifier.fillMaxWidth()) {
+                androidx.compose.material3.ButtonGroup(
+                    overflowIndicator = { menuState -> ButtonGroupDefaults.OverflowIndicator(menuState = menuState) },
+                    ) {
+                    toggleableItem(
+                        checked = humanStone == com.tuxungo.android.go.Stone.BLACK,
+                        label = "执黑",
+                        onCheckedChange = { if (it) { Haptics.tick(); humanStone = com.tuxungo.android.go.Stone.BLACK } }
+                    )
+                    toggleableItem(
+                        checked = humanStone == com.tuxungo.android.go.Stone.WHITE,
+                        label = "执白",
+                        onCheckedChange = { if (it) { Haptics.tick(); humanStone = com.tuxungo.android.go.Stone.WHITE } }
+                    )
+                }
             }
             Spacer(modifier = Modifier.height(12.dp))
             Text(text = "AI 难度", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             Spacer(modifier = Modifier.height(8.dp))
-            androidx.compose.material3.ButtonGroup(
-                overflowIndicator = {},
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                toggleableItem(
-                    checked = aiVisits == 50,
-                    label = "简单",
-                    onCheckedChange = { if (it) { Haptics.tick(); aiVisits = 50 } }
-                )
-                toggleableItem(
-                    checked = aiVisits == 200,
-                    label = "中等",
-                    onCheckedChange = { if (it) { Haptics.tick(); aiVisits = 200 } }
-                )
-                toggleableItem(
-                    checked = aiVisits == 800,
-                    label = "困难",
-                    onCheckedChange = { if (it) { Haptics.tick(); aiVisits = 800 } }
-                )
+            Box(modifier = Modifier.fillMaxWidth()) {
+                androidx.compose.material3.ButtonGroup(
+                    overflowIndicator = { menuState -> ButtonGroupDefaults.OverflowIndicator(menuState = menuState) },
+                    ) {
+                    toggleableItem(
+                        checked = aiVisits == 50,
+                        label = "简单",
+                        onCheckedChange = { if (it) { Haptics.tick(); aiVisits = 50 } }
+                    )
+                    toggleableItem(
+                        checked = aiVisits == 200,
+                        label = "中等",
+                        onCheckedChange = { if (it) { Haptics.tick(); aiVisits = 200 } }
+                    )
+                    toggleableItem(
+                        checked = aiVisits == 800,
+                        label = "困难",
+                        onCheckedChange = { if (it) { Haptics.tick(); aiVisits = 800 } }
+                    )
+                }
             }
             Spacer(modifier = Modifier.height(12.dp))
             Text(text = "AI 棋力定级", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
@@ -443,25 +446,26 @@ fun SetupScreen(
         if (mode == GameMode.EVE) {
             Text(text = "系列赛（表演赛）", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
             Spacer(modifier = Modifier.height(8.dp))
-            androidx.compose.material3.ButtonGroup(
-                overflowIndicator = {},
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                toggleableItem(
-                    checked = seriesTarget == 0,
-                    label = "不开启",
-                    onCheckedChange = { if (it) { Haptics.tick(); seriesTarget = 0 } }
-                )
-                toggleableItem(
-                    checked = seriesTarget == 2,
-                    label = "三局两胜",
-                    onCheckedChange = { if (it) { Haptics.tick(); seriesTarget = 2 } }
-                )
-                toggleableItem(
-                    checked = seriesTarget == 3,
-                    label = "五局三胜",
-                    onCheckedChange = { if (it) { Haptics.tick(); seriesTarget = 3 } }
-                )
+            Box(modifier = Modifier.fillMaxWidth()) {
+                androidx.compose.material3.ButtonGroup(
+                    overflowIndicator = { menuState -> ButtonGroupDefaults.OverflowIndicator(menuState = menuState) },
+                    ) {
+                    toggleableItem(
+                        checked = seriesTarget == 0,
+                        label = "不开启",
+                        onCheckedChange = { if (it) { Haptics.tick(); seriesTarget = 0 } }
+                    )
+                    toggleableItem(
+                        checked = seriesTarget == 2,
+                        label = "三局两胜",
+                        onCheckedChange = { if (it) { Haptics.tick(); seriesTarget = 2 } }
+                    )
+                    toggleableItem(
+                        checked = seriesTarget == 3,
+                        label = "五局三胜",
+                        onCheckedChange = { if (it) { Haptics.tick(); seriesTarget = 3 } }
+                    )
+                }
             }
             Spacer(modifier = Modifier.height(6.dp))
             Text(
@@ -473,42 +477,43 @@ fun SetupScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         SetupSection(title = "用时（棋钟）", expanded = secClock, onToggle = { secClock = !secClock }) {
-        androidx.compose.material3.ButtonGroup(
-            overflowIndicator = { menuState ->
-                ButtonGroupDefaults.OverflowIndicator(menuState = menuState)
-            },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            toggleableItem(
-                checked = clockMinutes == 0,
-                label = "不限时",
-                onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 0 } }
-            )
-            toggleableItem(
-                checked = clockMinutes == 5,
-                label = "5 分钟",
-                onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 5 } }
-            )
-            toggleableItem(
-                checked = clockMinutes == 10,
-                label = "10 分钟",
-                onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 10 } }
-            )
-            toggleableItem(
-                checked = clockMinutes == 20,
-                label = "20 分钟",
-                onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 20 } }
-            )
-            toggleableItem(
-                checked = clockMinutes == 30,
-                label = "30 分钟",
-                onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 30 } }
-            )
-            toggleableItem(
-                checked = clockMinutes == 60,
-                label = "60 分钟",
-                onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 60 } }
-            )
+        Box(modifier = Modifier.fillMaxWidth()) {
+            androidx.compose.material3.ButtonGroup(
+                overflowIndicator = { menuState ->
+                    ButtonGroupDefaults.OverflowIndicator(menuState = menuState)
+                },
+            ) {
+                toggleableItem(
+                    checked = clockMinutes == 0,
+                    label = "不限时",
+                    onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 0 } }
+                )
+                toggleableItem(
+                    checked = clockMinutes == 5,
+                    label = "5 分钟",
+                    onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 5 } }
+                )
+                toggleableItem(
+                    checked = clockMinutes == 10,
+                    label = "10 分钟",
+                    onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 10 } }
+                )
+                toggleableItem(
+                    checked = clockMinutes == 20,
+                    label = "20 分钟",
+                    onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 20 } }
+                )
+                toggleableItem(
+                    checked = clockMinutes == 30,
+                    label = "30 分钟",
+                    onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 30 } }
+                )
+                toggleableItem(
+                    checked = clockMinutes == 60,
+                    label = "60 分钟",
+                    onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 60 } }
+                )
+            }
         }
         if (clockMinutes > 0) {
             Spacer(modifier = Modifier.height(6.dp))
@@ -517,16 +522,17 @@ fun SetupScreen(
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
             ) {
                 Text(text = "读秒次数", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                androidx.compose.material3.ButtonGroup(
-                    overflowIndicator = {},
-                    modifier = Modifier.weight(1f)
-                ) {
-                    for (n in listOf(3, 5)) {
-                        toggleableItem(
-                            checked = byoyomiPeriods == n,
-                            label = "$n 次",
-                            onCheckedChange = { if (it) { Haptics.tick(); byoyomiPeriods = n } }
-                        )
+                Box(modifier = Modifier.weight(1f)) {
+                    androidx.compose.material3.ButtonGroup(
+                        overflowIndicator = { menuState -> ButtonGroupDefaults.OverflowIndicator(menuState = menuState) },
+                    ) {
+                        for (n in listOf(3, 5)) {
+                            toggleableItem(
+                                checked = byoyomiPeriods == n,
+                                label = "$n 次",
+                                onCheckedChange = { if (it) { Haptics.tick(); byoyomiPeriods = n } }
+                            )
+                        }
                     }
                 }
             }
@@ -540,30 +546,31 @@ fun SetupScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         SetupSection(title = "棋盘大小", expanded = secBoard, onToggle = { secBoard = !secBoard }) {
-        androidx.compose.material3.ButtonGroup(
-            overflowIndicator = {},
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            toggleableItem(
-                checked = width == 19 && height == 19,
-                label = "19×19",
-                onCheckedChange = { if (it) { Haptics.tick(); { width = 19; height = 19 } } }
-            )
-            toggleableItem(
-                checked = width == 13 && height == 13,
-                label = "13×13",
-                onCheckedChange = { if (it) { Haptics.tick(); { width = 13; height = 13 } } }
-            )
-            toggleableItem(
-                checked = width == 9 && height == 9,
-                label = "9×9",
-                onCheckedChange = { if (it) { Haptics.tick(); { width = 9; height = 9 } } }
-            )
-            toggleableItem(
-                checked = width == 13 && height == 9,
-                label = "13×9",
-                onCheckedChange = { if (it) { Haptics.tick(); { width = 13; height = 9 } } }
-            )
+        Box(modifier = Modifier.fillMaxWidth()) {
+            androidx.compose.material3.ButtonGroup(
+                overflowIndicator = { menuState -> ButtonGroupDefaults.OverflowIndicator(menuState = menuState) },
+            ) {
+                toggleableItem(
+                    checked = width == 19 && height == 19,
+                    label = "19×19",
+                    onCheckedChange = { if (it) { Haptics.tick(); { width = 19; height = 19 } } }
+                )
+                toggleableItem(
+                    checked = width == 13 && height == 13,
+                    label = "13×13",
+                    onCheckedChange = { if (it) { Haptics.tick(); { width = 13; height = 13 } } }
+                )
+                toggleableItem(
+                    checked = width == 9 && height == 9,
+                    label = "9×9",
+                    onCheckedChange = { if (it) { Haptics.tick(); { width = 9; height = 9 } } }
+                )
+                toggleableItem(
+                    checked = width == 13 && height == 9,
+                    label = "13×9",
+                    onCheckedChange = { if (it) { Haptics.tick(); { width = 13; height = 9 } } }
+                )
+            }
         }
         Spacer(modifier = Modifier.height(12.dp))
         Text(text = "宽：$width 路", fontSize = 14.sp)

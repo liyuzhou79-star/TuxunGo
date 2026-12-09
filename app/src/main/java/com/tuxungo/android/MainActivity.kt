@@ -562,7 +562,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 报错文字的颜色统一了：现在都跟主题走，深色模式下红字更清楚\n· 棋盘上的红绿标记、复盘图表颜色不变",
+            whatsNew = "· 修了对局设置页点分组会闪退的问题：7 个胶囊组都加了保护，窄宽度下也不会崩\n· 窄宽度下放不下的胶囊会收进右边的 ⋮ 菜单，点开还能选",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
