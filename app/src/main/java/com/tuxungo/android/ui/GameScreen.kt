@@ -5474,7 +5474,8 @@ private fun PlayerCard(
                     text = detail,
                     fontSize = 11.sp,
                     color = if (alert) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1
+                    maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                 )
             }
         }

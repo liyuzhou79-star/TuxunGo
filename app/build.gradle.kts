@@ -25,8 +25,8 @@ android {
         applicationId = "com.tuxungo.android"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1320
-        versionName = "3.0.0"
+        versionCode = 1330
+        versionName = "3.0.1"
     }
 
     // Release signing is injected by CI from repository secrets (the

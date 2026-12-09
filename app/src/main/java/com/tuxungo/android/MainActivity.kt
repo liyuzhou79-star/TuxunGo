@@ -562,7 +562,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 弹窗标题统一了：以前有的大、有的小，现在全 App 的弹窗标题都一样大",
+            whatsNew = "· 设置页的开关行修了：描述再长也不会把开关顶出屏幕了\n· 对局页走子记录超长的一行末尾现在有「…」了",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
