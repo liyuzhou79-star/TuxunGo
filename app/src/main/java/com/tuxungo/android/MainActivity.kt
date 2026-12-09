@@ -550,7 +550,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 对局设置页的选择全换成 M3E 连体胶囊组：对弈模式、执子、AI 难度、系列赛、棋盘大小，点一下选中块滑过去\n· 棋钟、读秒、开关、滑杆原样不动；棋盘、棋子、徽章原样不动",
+            whatsNew = "· 棋钟六个时段也换成 M3E 连体胶囊组，放不下的收进 ⋮ 菜单里选；读秒次数同款换掉\n· 专注模式、一色棋两个开关打开时，拇指里多了个打勾",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false

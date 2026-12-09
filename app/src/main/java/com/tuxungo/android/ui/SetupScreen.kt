@@ -17,10 +17,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
-import androidx.compose.material3.FilterChip
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -308,7 +313,21 @@ fun SetupScreen(
                     fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(checked = focusMode, onCheckedChange = { focusMode = it })
+            Switch(
+                        checked = focusMode,
+                        onCheckedChange = { focusMode = it },
+                        thumbContent = if (focusMode) {
+                            {
+                                Icon(
+                                    imageVector = Icons.Filled.Check,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(SwitchDefaults.IconSize)
+                                )
+                            }
+                        } else {
+                            null
+                        }
+                    )
         }
         if (mode != GameMode.EVE) {
         Row(
@@ -322,7 +341,21 @@ fun SetupScreen(
                     fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(checked = oneColor, onCheckedChange = { oneColor = it })
+            Switch(
+                        checked = oneColor,
+                        onCheckedChange = { oneColor = it },
+                        thumbContent = if (oneColor) {
+                            {
+                                Icon(
+                                    imageVector = Icons.Filled.Check,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(SwitchDefaults.IconSize)
+                                )
+                            }
+                        } else {
+                            null
+                        }
+                    )
         }
         }
         if (mode == GameMode.PVE) {
@@ -433,13 +466,47 @@ fun SetupScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         SetupSection(title = "用时（棋钟）", expanded = secClock, onToggle = { secClock = !secClock }) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SetupChip(selected = clockMinutes == 0, onClick = { clockMinutes = 0 }, label = { Text("不限时") })
-            SetupChip(selected = clockMinutes == 5, onClick = { clockMinutes = 5 }, label = { Text("5 分钟") })
-            SetupChip(selected = clockMinutes == 10, onClick = { clockMinutes = 10 }, label = { Text("10 分钟") })
-            SetupChip(selected = clockMinutes == 20, onClick = { clockMinutes = 20 }, label = { Text("20 分钟") })
-            SetupChip(selected = clockMinutes == 30, onClick = { clockMinutes = 30 }, label = { Text("30 分钟") })
-            SetupChip(selected = clockMinutes == 60, onClick = { clockMinutes = 60 }, label = { Text("60 分钟") })
+        androidx.compose.material3.ButtonGroup(
+            overflowIndicator = { menuState ->
+                IconButton(onClick = { menuState.show() }) {
+                    Icon(
+                        imageVector = Icons.Filled.MoreVert,
+                        contentDescription = "更多"
+                    )
+                }
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            toggleableItem(
+                checked = clockMinutes == 0,
+                label = "不限时",
+                onCheckedChange = { if (it) clockMinutes = 0 }
+            )
+            toggleableItem(
+                checked = clockMinutes == 5,
+                label = "5 分钟",
+                onCheckedChange = { if (it) clockMinutes = 5 }
+            )
+            toggleableItem(
+                checked = clockMinutes == 10,
+                label = "10 分钟",
+                onCheckedChange = { if (it) clockMinutes = 10 }
+            )
+            toggleableItem(
+                checked = clockMinutes == 20,
+                label = "20 分钟",
+                onCheckedChange = { if (it) clockMinutes = 20 }
+            )
+            toggleableItem(
+                checked = clockMinutes == 30,
+                label = "30 分钟",
+                onCheckedChange = { if (it) clockMinutes = 30 }
+            )
+            toggleableItem(
+                checked = clockMinutes == 60,
+                label = "60 分钟",
+                onCheckedChange = { if (it) clockMinutes = 60 }
+            )
         }
         if (clockMinutes > 0) {
             Spacer(modifier = Modifier.height(6.dp))
@@ -448,12 +515,17 @@ fun SetupScreen(
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
             ) {
                 Text(text = "读秒次数", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                for (n in listOf(3, 5)) {
-                    SetupChip(
-                        selected = byoyomiPeriods == n,
-                        onClick = { byoyomiPeriods = n },
-                        label = { Text("$n 次") }
-                    )
+                androidx.compose.material3.ButtonGroup(
+                    overflowIndicator = {},
+                    modifier = Modifier.weight(1f)
+                ) {
+                    for (n in listOf(3, 5)) {
+                        toggleableItem(
+                            checked = byoyomiPeriods == n,
+                            label = "$n 次",
+                            onCheckedChange = { if (it) byoyomiPeriods = n }
+                        )
+                    }
                 }
             }
             Spacer(modifier = Modifier.height(6.dp))
@@ -795,37 +867,6 @@ private fun SetupSection(
             content()
         }
     }
-}
-
-/** The setup page's option chip: the selected one is a solid
- *  accent block with white text, so the current choice is obvious
- *  at a glance (the stock chip's pale tint was easy to miss). */
-@Composable
-private fun SetupChip(
-    selected: Boolean,
-    onClick: () -> Unit,
-    label: @Composable () -> Unit
-) {
-    val colors = MaterialTheme.colorScheme
-    FilterChip(
-        selected = selected,
-        onClick = onClick,
-        label = label,
-        colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
-            containerColor = colors.surface,
-            labelColor = colors.onSurface,
-            selectedContainerColor = colors.primary,
-            selectedLabelColor = colors.onPrimary
-        ),
-        border = androidx.compose.material3.FilterChipDefaults.filterChipBorder(
-            enabled = true,
-            selected = selected,
-            borderColor = colors.outline.copy(alpha = 0.55f),
-            selectedBorderColor = colors.primary,
-            borderWidth = 1.dp,
-            selectedBorderWidth = 1.5.dp
-        )
-    )
 }
 
 /** One label/value row of the easter-egg stats page. */
