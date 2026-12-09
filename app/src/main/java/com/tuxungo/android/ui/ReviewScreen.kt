@@ -1,5 +1,7 @@
 package com.tuxungo.android.ui
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -1519,6 +1521,14 @@ fun WinrateChart(
         onSeek((x / w * total).roundToInt().coerceIn(0, total))
     }
 
+    // 3.0.8: chart draws itself in from the left when it first
+    // appears (600 ms); grid and seek cursor stay put, only the
+    // data paths are clipped to the reveal edge.
+    val reveal by animateFloatAsState(
+        targetValue = 1f,
+        animationSpec = tween(600),
+        label = "chartReveal"
+    )
     Canvas(
         modifier = Modifier
             .fillMaxWidth()
@@ -1552,99 +1562,101 @@ fun WinrateChart(
             )
         }
 
-        // Green dominance bands: win rate at or above 75%.
-        var runStart = -1
-        fun flushRun(endTurn: Int) {
-            if (runStart < 0) return
-            val path = Path()
-            path.moveTo(xOf(runStart), yWr(0.75))
-            for (t in runStart..endTurn) {
-                path.lineTo(xOf(t), yWr(ReviewMath.winrateFor(turns[t], wrPerspective)))
-            }
-            path.lineTo(xOf(endTurn), yWr(0.75))
-            path.close()
-            drawPath(path, greenFill)
-            runStart = -1
-        }
-        for (t in turns.indices) {
-            val above = ReviewMath.winrateFor(turns[t], wrPerspective) >= 0.75
-            if (above && runStart < 0) runStart = t
-            if (!above && runStart >= 0) flushRun(t - 1)
-        }
-        if (runStart >= 0) flushRun(turns.size - 1)
-
-        // Score-lead line (perspective-adjusted).
-        if (showLead) {
-            val leadPath = Path()
-            for (t in turns.indices) {
-                val lead = if (perspective == Stone.BLACK) {
-                    turns[t].scoreLeadBlack
-                } else {
-                    -turns[t].scoreLeadBlack
+        clipRect(right = w * reveal) {
+            // Green dominance bands: win rate at or above 75%.
+            var runStart = -1
+            fun flushRun(endTurn: Int) {
+                if (runStart < 0) return
+                val path = Path()
+                path.moveTo(xOf(runStart), yWr(0.75))
+                for (t in runStart..endTurn) {
+                    path.lineTo(xOf(t), yWr(ReviewMath.winrateFor(turns[t], wrPerspective)))
                 }
-                val x = xOf(t)
-                val y = yLead(lead)
-                if (t == 0) leadPath.moveTo(x, y) else leadPath.lineTo(x, y)
+                path.lineTo(xOf(endTurn), yWr(0.75))
+                path.close()
+                drawPath(path, greenFill)
+                runStart = -1
             }
-            drawPath(leadPath, leadColor, style = Stroke(width = 2.5f))
-        }
-
-        // Win-rate line. Single-side mode draws only the chosen
-        // side's line (Black dark, White with a grey halo), with
-        // dots where it crosses 50/50.
-        if (winSide != null) {
-            val sidePath = Path()
             for (t in turns.indices) {
-                val x = xOf(t)
-                val y = yWr(ReviewMath.winrateFor(turns[t], winSide))
-                if (t == 0) sidePath.moveTo(x, y) else sidePath.lineTo(x, y)
+                val above = ReviewMath.winrateFor(turns[t], wrPerspective) >= 0.75
+                if (above && runStart < 0) runStart = t
+                if (!above && runStart >= 0) flushRun(t - 1)
             }
-            if (winSide == Stone.WHITE) {
-                drawPath(
-                    sidePath, Color(0xFF78909C).copy(alpha = 0.65f),
-                    style = Stroke(width = 5.5f)
-                )
-                drawPath(sidePath, Color.White, style = Stroke(width = 3f))
+            if (runStart >= 0) flushRun(turns.size - 1)
+
+            // Score-lead line (perspective-adjusted).
+            if (showLead) {
+                val leadPath = Path()
+                for (t in turns.indices) {
+                    val lead = if (perspective == Stone.BLACK) {
+                        turns[t].scoreLeadBlack
+                    } else {
+                        -turns[t].scoreLeadBlack
+                    }
+                    val x = xOf(t)
+                    val y = yLead(lead)
+                    if (t == 0) leadPath.moveTo(x, y) else leadPath.lineTo(x, y)
+                }
+                drawPath(leadPath, leadColor, style = Stroke(width = 2.5f))
+            }
+
+            // Win-rate line. Single-side mode draws only the chosen
+            // side's line (Black dark, White with a grey halo), with
+            // dots where it crosses 50/50.
+            if (winSide != null) {
+                val sidePath = Path()
+                for (t in turns.indices) {
+                    val x = xOf(t)
+                    val y = yWr(ReviewMath.winrateFor(turns[t], winSide))
+                    if (t == 0) sidePath.moveTo(x, y) else sidePath.lineTo(x, y)
+                }
+                if (winSide == Stone.WHITE) {
+                    drawPath(
+                        sidePath, Color(0xFF78909C).copy(alpha = 0.65f),
+                        style = Stroke(width = 5.5f)
+                    )
+                    drawPath(sidePath, Color.White, style = Stroke(width = 3f))
+                } else {
+                    drawPath(sidePath, Color(0xFF212121), style = Stroke(width = 3f))
+                }
+                val series = turns.map { ReviewMath.winrateFor(it, winSide) }
+                for (ci in AnalysisMath.winrateCrossings(series)) {
+                    drawCircle(
+                        Color(0xFF2E7D32), radius = 6f,
+                        center = Offset(xOf(ci), h / 2f)
+                    )
+                    drawCircle(
+                        Color.White, radius = 2.6f,
+                        center = Offset(xOf(ci), h / 2f)
+                    )
+                }
             } else {
-                drawPath(sidePath, Color(0xFF212121), style = Stroke(width = 3f))
+                val wrPath = Path()
+                for (t in turns.indices) {
+                    val x = xOf(t)
+                    val y = yWr(ReviewMath.winrateFor(turns[t], perspective))
+                    if (t == 0) wrPath.moveTo(x, y) else wrPath.lineTo(x, y)
+                }
+                drawPath(wrPath, winColor, style = Stroke(width = 3f))
             }
-            val series = turns.map { ReviewMath.winrateFor(it, winSide) }
-            for (ci in AnalysisMath.winrateCrossings(series)) {
-                drawCircle(
-                    Color(0xFF2E7D32), radius = 6f,
-                    center = Offset(xOf(ci), h / 2f)
-                )
-                drawCircle(
-                    Color.White, radius = 2.6f,
-                    center = Offset(xOf(ci), h / 2f)
-                )
-            }
-        } else {
-            val wrPath = Path()
-            for (t in turns.indices) {
-                val x = xOf(t)
-                val y = yWr(ReviewMath.winrateFor(turns[t], perspective))
-                if (t == 0) wrPath.moveTo(x, y) else wrPath.lineTo(x, y)
-            }
-            drawPath(wrPath, winColor, style = Stroke(width = 3f))
-        }
 
-        // Mark dots.
-        for (mark in marks) {
-            val t = mark.moveNumber.coerceIn(0, total)
-            val center = Offset(
-                xOf(t),
-                yWr(ReviewMath.winrateFor(turns[t], wrPerspective))
-            )
-            val (color, radius) = when (mark.kind) {
-                MarkKind.BLUNDER -> Color(0xFFC62828) to 6f
-                MarkKind.BRILLIANT -> Color(0xFF2E7D32) to 6f
-                MarkKind.KEY -> Color(0xFF6A1B9A) to 8f
-                MarkKind.DELIBERATE -> Color(0xFFC62828) to 6f
-                MarkKind.VULGAR -> Color(0xFF1565C0) to 6f
+            // Mark dots.
+            for (mark in marks) {
+                val t = mark.moveNumber.coerceIn(0, total)
+                val center = Offset(
+                    xOf(t),
+                    yWr(ReviewMath.winrateFor(turns[t], wrPerspective))
+                )
+                val (color, radius) = when (mark.kind) {
+                    MarkKind.BLUNDER -> Color(0xFFC62828) to 6f
+                    MarkKind.BRILLIANT -> Color(0xFF2E7D32) to 6f
+                    MarkKind.KEY -> Color(0xFF6A1B9A) to 8f
+                    MarkKind.DELIBERATE -> Color(0xFFC62828) to 6f
+                    MarkKind.VULGAR -> Color(0xFF1565C0) to 6f
+                }
+                drawCircle(color = Color.White, radius = radius + 2f, center = center)
+                drawCircle(color = color, radius = radius, center = center)
             }
-            drawCircle(color = Color.White, radius = radius + 2f, center = center)
-            drawCircle(color = color, radius = radius, center = center)
         }
 
         // Cursor: a line plus a ringed handle on the curve, easy to

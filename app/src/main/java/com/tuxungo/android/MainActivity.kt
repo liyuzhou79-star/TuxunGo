@@ -566,7 +566,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 对局页三根胜率条现在是滑过去的：新分析到了，黑白分界平滑移动，不再啪地跳变",
+            whatsNew = "· 复盘页走势图现在是画出来的：打开复盘，曲线从左往右画出来；拖游标不受影响",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
