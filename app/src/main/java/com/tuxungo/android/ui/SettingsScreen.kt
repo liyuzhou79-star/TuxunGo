@@ -17,6 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material.icons.Icons
@@ -423,8 +424,19 @@ fun SettingsScreen(
             for ((id, label) in SettingsStore.EVE_SPEEDS) {
                 FilterChip(
                     selected = settings.eveSpeed == id,
-                    onClick = { update(settings.copy(eveSpeed = id)) },
-                    label = { Text(label) }
+                    onClick = { Haptics.tick(); update(settings.copy(eveSpeed = id)) },
+                    label = { Text(label) },
+                    shapes = FilterChipDefaults.shapes(),
+                    leadingIcon = if (settings.eveSpeed == id) {
+                        {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null
+                            )
+                        }
+                    } else {
+                        null
+                    }
                 )
             }
         }
@@ -441,8 +453,19 @@ fun SettingsScreen(
             for ((v, label) in SettingsStore.AUTO_VISITS) {
                 FilterChip(
                     selected = settings.autoVisits == v,
-                    onClick = { update(settings.copy(autoVisits = v)) },
-                    label = { Text(label) }
+                    onClick = { Haptics.tick(); update(settings.copy(autoVisits = v)) },
+                    label = { Text(label) },
+                    shapes = FilterChipDefaults.shapes(),
+                    leadingIcon = if (settings.autoVisits == v) {
+                        {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null
+                            )
+                        }
+                    } else {
+                        null
+                    }
                 )
             }
         }
@@ -456,10 +479,22 @@ fun SettingsScreen(
                 FilterChip(
                     selected = settings.themeMode == id,
                     onClick = {
+                        Haptics.tick()
                         update(settings.copy(themeMode = id))
                         onThemeModeChange(id)
                     },
-                    label = { Text(label) }
+                    label = { Text(label) },
+                    shapes = FilterChipDefaults.shapes(),
+                    leadingIcon = if (settings.themeMode == id) {
+                        {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null
+                            )
+                        }
+                    } else {
+                        null
+                    }
                 )
             }
         }
@@ -476,10 +511,22 @@ fun SettingsScreen(
                 FilterChip(
                     selected = settings.accent == id,
                     onClick = {
+                        Haptics.tick()
                         update(settings.copy(accent = id))
                         onAccentChange(id)
                     },
-                    label = { Text(label) }
+                    label = { Text(label) },
+                    shapes = FilterChipDefaults.shapes(),
+                    leadingIcon = if (settings.accent == id) {
+                        {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null
+                            )
+                        }
+                    } else {
+                        null
+                    }
                 )
             }
         }
@@ -490,9 +537,20 @@ fun SettingsScreen(
         for ((id, label) in SettingsStore.BOARD_SKINS) {
             FilterChip(
                 selected = settings.boardSkin == id,
-                onClick = { update(settings.copy(boardSkin = id)) },
+                onClick = { Haptics.tick(); update(settings.copy(boardSkin = id)) },
                 label = { Text(label) },
-                modifier = Modifier.padding(end = 8.dp, bottom = 8.dp)
+                modifier = Modifier.padding(end = 8.dp, bottom = 8.dp),
+                shapes = FilterChipDefaults.shapes(),
+                leadingIcon = if (settings.boardSkin == id) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -586,11 +644,23 @@ fun SettingsScreen(
                 selected = settings.placeSound == id,
                 enabled = settings.soundEnabled,
                 onClick = {
+                    Haptics.tick()
                     update(settings.copy(placeSound = id))
                     previewPlace(id)
                 },
                 label = { Text(label) },
-                modifier = Modifier.padding(end = 8.dp, bottom = 8.dp)
+                modifier = Modifier.padding(end = 8.dp, bottom = 8.dp),
+                shapes = FilterChipDefaults.shapes(),
+                leadingIcon = if (settings.placeSound == id) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
@@ -601,11 +671,23 @@ fun SettingsScreen(
                 selected = settings.captureSound == id,
                 enabled = settings.soundEnabled,
                 onClick = {
+                    Haptics.tick()
                     update(settings.copy(captureSound = id))
                     previewCapture(id)
                 },
                 label = { Text(label) },
-                modifier = Modifier.padding(end = 8.dp, bottom = 8.dp)
+                modifier = Modifier.padding(end = 8.dp, bottom = 8.dp),
+                shapes = FilterChipDefaults.shapes(),
+                leadingIcon = if (settings.captureSound == id) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
@@ -626,8 +708,19 @@ fun SettingsScreen(
             for ((v, label) in SettingsStore.JUDGE_VISITS) {
                 FilterChip(
                     selected = settings.judgeVisits == v,
-                    onClick = { update(settings.copy(judgeVisits = v)) },
-                    label = { Text(label) }
+                    onClick = { Haptics.tick(); update(settings.copy(judgeVisits = v)) },
+                    label = { Text(label) },
+                    shapes = FilterChipDefaults.shapes(),
+                    leadingIcon = if (settings.judgeVisits == v) {
+                        {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null
+                            )
+                        }
+                    } else {
+                        null
+                    }
                 )
             }
         }
@@ -724,9 +817,20 @@ fun SettingsScreen(
         for ((id, label) in SettingsStore.DEAD_STRICTNESS) {
             FilterChip(
                 selected = settings.deadStrictness == id,
-                onClick = { update(settings.copy(deadStrictness = id)) },
+                onClick = { Haptics.tick(); update(settings.copy(deadStrictness = id)) },
                 label = { Text(label) },
-                modifier = Modifier.padding(end = 8.dp, bottom = 8.dp)
+                modifier = Modifier.padding(end = 8.dp, bottom = 8.dp),
+                shapes = FilterChipDefaults.shapes(),
+                leadingIcon = if (settings.deadStrictness == id) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(12.dp))

@@ -21,7 +21,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Card
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -346,22 +350,55 @@ fun LibraryScreen(
         Row(modifier = Modifier.horizontalScroll(rememberScrollState())) {
             FilterChip(
                 selected = selected == "ALL",
-                onClick = { selected = "ALL" },
-                label = { Text("全部 ${games.size}") }
+                onClick = { Haptics.tick(); selected = "ALL" },
+                label = { Text("全部 ${games.size}") },
+                shapes = FilterChipDefaults.shapes(),
+                leadingIcon = if (selected == "ALL") {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null
+                        )
+                    }
+                } else {
+                    null
+                }
             )
             for (f in folders) {
                 Spacer(modifier = Modifier.padding(start = 6.dp))
                 FilterChip(
                     selected = selected == f.id,
-                    onClick = { selected = f.id },
-                    label = { Text("${f.name} ${games.count { it.folderId == f.id }}") }
+                    onClick = { Haptics.tick(); selected = f.id },
+                    label = { Text("${f.name} ${games.count { it.folderId == f.id }}") },
+                    shapes = FilterChipDefaults.shapes(),
+                    leadingIcon = if (selected == f.id) {
+                        {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null
+                            )
+                        }
+                    } else {
+                        null
+                    }
                 )
             }
             Spacer(modifier = Modifier.padding(start = 6.dp))
             FilterChip(
                 selected = selected == null,
-                onClick = { selected = null },
-                label = { Text("未分类 ${games.count { it.folderId == null }}") }
+                onClick = { Haptics.tick(); selected = null },
+                label = { Text("未分类 ${games.count { it.folderId == null }}") },
+                shapes = FilterChipDefaults.shapes(),
+                leadingIcon = if (selected == null) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(6.dp))
@@ -378,8 +415,19 @@ fun LibraryScreen(
             )) {
                 FilterChip(
                     selected = sortMode == id,
-                    onClick = { sortMode = id },
-                    label = { Text(label) }
+                    onClick = { Haptics.tick(); sortMode = id },
+                    label = { Text(label) },
+                    shapes = FilterChipDefaults.shapes(),
+                    leadingIcon = if (sortMode == id) {
+                        {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null
+                            )
+                        }
+                    } else {
+                        null
+                    }
                 )
             }
         }
@@ -395,8 +443,19 @@ fun LibraryScreen(
             )) {
                 FilterChip(
                     selected = resultFilter == id,
-                    onClick = { resultFilter = id },
-                    label = { Text(label) }
+                    onClick = { Haptics.tick(); resultFilter = id },
+                    label = { Text(label) },
+                    shapes = FilterChipDefaults.shapes(),
+                    leadingIcon = if (resultFilter == id) {
+                        {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null
+                            )
+                        }
+                    } else {
+                        null
+                    }
                 )
             }
         }
@@ -410,14 +469,36 @@ fun LibraryScreen(
                 Text("类型", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 FilterChip(
                     selected = modeFilter == "ALL",
-                    onClick = { modeFilter = "ALL" },
-                    label = { Text("全部") }
+                    onClick = { Haptics.tick(); modeFilter = "ALL" },
+                    label = { Text("全部") },
+                    shapes = FilterChipDefaults.shapes(),
+                    leadingIcon = if (modeFilter == "ALL") {
+                        {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null
+                            )
+                        }
+                    } else {
+                        null
+                    }
                 )
                 for (label in modeLabels) {
                     FilterChip(
                         selected = modeFilter == label,
-                        onClick = { modeFilter = label },
-                        label = { Text(label) }
+                        onClick = { Haptics.tick(); modeFilter = label },
+                        label = { Text(label) },
+                        shapes = FilterChipDefaults.shapes(),
+                        leadingIcon = if (modeFilter == label) {
+                            {
+                                Icon(
+                                    imageVector = Icons.Filled.Check,
+                                    contentDescription = null
+                                )
+                            }
+                        } else {
+                            null
+                        }
                     )
                 }
             }

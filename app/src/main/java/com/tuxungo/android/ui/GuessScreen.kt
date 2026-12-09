@@ -12,6 +12,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -416,8 +420,19 @@ fun GuessScreen(onBack: () -> Unit) {
             for (s in listOf(9, 13, 19)) {
                 FilterChip(
                     selected = boardSize == s,
-                    onClick = { if (boardSize != s) restart(s) },
-                    label = { Text("$s 路") }
+                    onClick = { Haptics.tick(); if (boardSize != s) restart(s) },
+                    label = { Text("$s 路") },
+                    shapes = FilterChipDefaults.shapes(),
+                    leadingIcon = if (boardSize == s) {
+                        {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null
+                            )
+                        }
+                    } else {
+                        null
+                    }
                 )
             }
             OutlinedButton(onClick = { restart(boardSize) }) { Text("重新开始") }
@@ -432,10 +447,22 @@ fun GuessScreen(onBack: () -> Unit) {
                 FilterChip(
                     selected = visits == v,
                     onClick = {
+                        Haptics.tick()
                         visits = v
                         guessPrefs.edit().putInt("visits", v).apply()
                     },
-                    label = { Text(label) }
+                    label = { Text(label) },
+                    shapes = FilterChipDefaults.shapes(),
+                    leadingIcon = if (visits == v) {
+                        {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null
+                            )
+                        }
+                    } else {
+                        null
+                    }
                 )
             }
         }
@@ -527,14 +554,27 @@ fun GuessScreen(onBack: () -> Unit) {
                 androidx.compose.material3.FilterChip(
                     selected = sourceMode == "self",
                     onClick = {
+                        Haptics.tick()
                         if (sourceMode != "self") restart(boardSize)
                     },
                     label = { Text("随机对局") },
-                    enabled = phase != GuessPhase.THINKING
+                    enabled = phase != GuessPhase.THINKING,
+                    shapes = FilterChipDefaults.shapes(),
+                    leadingIcon = if (sourceMode == "self") {
+                        {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null
+                            )
+                        }
+                    } else {
+                        null
+                    }
                 )
                 androidx.compose.material3.FilterChip(
                     selected = sourceMode == "library",
                     onClick = {
+                        Haptics.tick()
                         if (sourceMode != "library") {
                             sourceMode = "library"
                             if (!loadLibraryQuestion()) {
@@ -544,7 +584,18 @@ fun GuessScreen(onBack: () -> Unit) {
                         }
                     },
                     label = { Text("我的棋谱") },
-                    enabled = phase != GuessPhase.THINKING
+                    enabled = phase != GuessPhase.THINKING,
+                    shapes = FilterChipDefaults.shapes(),
+                    leadingIcon = if (sourceMode == "library") {
+                        {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null
+                            )
+                        }
+                    } else {
+                        null
+                    }
                 )
             }
         }

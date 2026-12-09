@@ -554,7 +554,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 全 App 震动统一成一个入口：点主按钮、拨开关、选胶囊、落子提子都有轻震\n· 「落子震动」改名「震动反馈」，关掉后全部震动都停",
+            whatsNew = "· 全 App 20 个小胶囊换上官方 M3E 形状，选中的前面多了个打勾，点一下轻震\n· 其余全部原样；棋盘、棋子、徽章原样不动",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
