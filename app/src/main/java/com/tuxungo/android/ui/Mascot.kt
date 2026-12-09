@@ -156,7 +156,7 @@ fun Mascot(modifier: Modifier = Modifier) {
  *  menus read as graphics, not just text in boxes. */
 enum class AppIconKind {
     TRAINING, LIBRARY, MODELS, STATS, CLOCK, SETTINGS, EDIT, GUIDE, TARGET, CHIP,
-    APPEARANCE, SOUND, JUDGE, UNDO, PASS, FLAG, CHART, SHARE, EXPAND
+    APPEARANCE, SOUND, JUDGE, UNDO, PASS, FLAG, CHART, SHARE, EXPAND, CODE, DOWNLOAD
 }
 
 @Composable
@@ -383,6 +383,21 @@ fun AppIcon(
                         Offset(s * cx, s * (cy + 0.18f * dy)), sw
                     )
                 }
+            }
+            AppIconKind.CODE -> {
+                // Angle brackets: </> for source code.
+                drawLine(tint, Offset(s * 0.38f, s * 0.26f), Offset(s * 0.18f, s * 0.50f), sw)
+                drawLine(tint, Offset(s * 0.18f, s * 0.50f), Offset(s * 0.38f, s * 0.74f), sw)
+                drawLine(tint, Offset(s * 0.62f, s * 0.26f), Offset(s * 0.82f, s * 0.50f), sw)
+                drawLine(tint, Offset(s * 0.82f, s * 0.50f), Offset(s * 0.62f, s * 0.74f), sw)
+                drawLine(tint, Offset(s * 0.56f, s * 0.20f), Offset(s * 0.44f, s * 0.80f), sw * 0.8f)
+            }
+            AppIconKind.DOWNLOAD -> {
+                // Down arrow landing on a tray line.
+                drawLine(tint, Offset(s * 0.50f, s * 0.16f), Offset(s * 0.50f, s * 0.62f), sw)
+                drawLine(tint, Offset(s * 0.50f, s * 0.62f), Offset(s * 0.32f, s * 0.44f), sw)
+                drawLine(tint, Offset(s * 0.50f, s * 0.62f), Offset(s * 0.68f, s * 0.44f), sw)
+                drawLine(tint, Offset(s * 0.20f, s * 0.80f), Offset(s * 0.80f, s * 0.80f), sw)
             }
         }
     }

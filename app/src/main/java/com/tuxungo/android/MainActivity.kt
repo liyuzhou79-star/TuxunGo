@@ -562,7 +562,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 设置页的开关行修了：描述再长也不会把开关顶出屏幕了\n· 对局页走子记录超长的一行末尾现在有「…」了",
+            whatsNew = "· 设置里多了「关于 TuxunGo」：版本、源码、开源许可、崩溃记录都在这",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
