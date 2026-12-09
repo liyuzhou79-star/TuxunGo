@@ -1,5 +1,7 @@
 package com.tuxungo.android.ui
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -44,6 +46,7 @@ import com.tuxungo.android.go.GoGame
 import com.tuxungo.android.go.Move
 import com.tuxungo.android.go.Stone
 import kotlinx.coroutines.delay
+import kotlin.math.roundToInt
 
 /**
  * One step of a tsumego solution: the set of acceptable moves
@@ -196,6 +199,21 @@ val TSUMEGO_PROBLEMS: List<TsumegoProblem> = listOf(
         doneText = "点中直三的中心，白棋的眼位就成了假眼：补哪一头，黑都能从另一头把整块白棋提掉。这叫点眼杀。"
     )
 )
+
+/**
+ * Count-up on entry: 0 → [target] over 600ms. Same as StatsScreen's
+ * helper (animateFloatAsState starts at the target on first
+ * composition, so Animatable it is). When a problem is solved the
+ * target moves and the number rolls from the old value to the new one.
+ */
+@Composable
+private fun rememberCountUp(target: Int): Int {
+    val anim = remember { Animatable(0f) }
+    LaunchedEffect(target) {
+        anim.animateTo(target.toFloat(), tween(600))
+    }
+    return anim.value.roundToInt()
+}
 
 @Composable
 fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
@@ -382,6 +400,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 8.dp, vertical = 12.dp)
     ) {
+        val solvedCountUp = rememberCountUp(solvedSet.size)
         M3eEnter(0) {
         Row(modifier = Modifier.fillMaxWidth()) {
             Text(
@@ -393,7 +412,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
         }
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             Text(
-                text = "已解 ${solvedSet.size} / ${TSUMEGO_PROBLEMS.size} 题",
+                text = "已解 $solvedCountUp / ${TSUMEGO_PROBLEMS.size} 题",
                 fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f)
             )
