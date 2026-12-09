@@ -3382,7 +3382,8 @@ fun GameScreen(
                         diff < -0.25 -> "白胜约 ${formatNum(-diff)} 目"
                         else -> "局势接近"
                     },
-                    fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Rose
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold, color = Rose
                 )
             }
             // Score share bar: black share vs white share.

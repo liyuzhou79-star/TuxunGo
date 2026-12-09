@@ -255,7 +255,10 @@ fun SetupScreen(
                 onClick = { showDetail = false },
                 shapes = ButtonDefaults.shapes()
             ) { Text("‹ 返回", fontSize = 15.sp) }
-            Text(text = "对局设置", fontSize = 19.sp, fontWeight = FontWeight.Bold)
+            Text(
+                text = "对局设置",
+                style = MaterialTheme.typography.titleLarge
+            )
         }
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -853,7 +856,9 @@ private fun EggRow(label: String, value: String) {
 private fun EggSection(title: String) {
     Spacer(modifier = Modifier.height(12.dp))
     Text(
-        text = title, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+        text = title,
+        style = MaterialTheme.typography.titleSmall,
+        fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.primary
     )
     Spacer(modifier = Modifier.height(2.dp))
@@ -907,7 +912,11 @@ private fun EggStatsDialog(onDismiss: () -> Unit) {
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 Mascot(modifier = Modifier.size(40.dp))
                 Spacer(modifier = Modifier.width(10.dp))
-                Text("彩蛋 · 你的围棋档案", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    "彩蛋 · 你的围棋档案",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
             }
         },
         text = {
