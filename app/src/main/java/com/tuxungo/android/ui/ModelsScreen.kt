@@ -209,7 +209,7 @@ fun ModelsScreen(onBack: () -> Unit) {
         }
         if (statusText.isNotEmpty()) {
             Spacer(modifier = Modifier.height(8.dp))
-            Text(text = statusText, fontSize = 13.sp, color = Color(0xFF2F7CF6))
+            Text(text = statusText, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6))
         }
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -229,22 +229,22 @@ fun ModelsScreen(onBack: () -> Unit) {
                     ) {
                         Text(
                             text = model.displayName,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.SemiBold,
+                            style = MaterialTheme.typography.titleMediumEmphasized,
                             modifier = Modifier.weight(1f)
                         )
                         if (model.id == activeId) {
-                            Text(text = "使用中", fontSize = 13.sp, color = Color(0xFF2F7CF6))
+                            Text(text = "使用中", style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6))
                         }
                     }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "${model.archText} · ${formatSize(model.sizeBytes)}",
-                        fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     speedResults[model.id]?.let { speed ->
                         Spacer(modifier = Modifier.height(2.dp))
-                        Text(text = speed, fontSize = 13.sp, color = Color(0xFF2F7CF6))
+                        Text(text = speed, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6))
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -307,7 +307,8 @@ fun ModelsScreen(onBack: () -> Unit) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = "这个名字会显示在模型库和对局的 AI 托管设置里。",
-                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             },

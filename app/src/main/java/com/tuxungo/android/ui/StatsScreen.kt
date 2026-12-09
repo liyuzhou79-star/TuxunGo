@@ -143,7 +143,8 @@ fun StatsScreen(onBack: () -> Unit) {
                         text = "数据还不够：去打一盘定级对局（开局设置里给 AI " +
                             "选个段位），或者先做几道死活题，这里就能估出" +
                             "你的大致棋力。",
-                        fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 } else {
                     Text(
@@ -151,18 +152,20 @@ fun StatsScreen(onBack: () -> Unit) {
                             SideAiStore.rankLabel(rankEstimate.highRank) +
                             " ~ " +
                             SideAiStore.rankLabel(rankEstimate.lowRank),
-                        fontSize = 15.sp, fontWeight = FontWeight.SemiBold
+                        style = MaterialTheme.typography.titleMediumEmphasized
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     for (line in rankEstimate.basis) {
                         Text(
                             text = "· $line",
-                            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     Text(
                         text = "按 App 内的定级 AI 和训练数据粗估，只是个参考区间。",
-                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -257,7 +260,8 @@ fun StatsScreen(onBack: () -> Unit) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "最近 ${rememberCountUp(recent.size)} 局，最长 ${rememberCountUp(recent.maxOf { it.moves.size })} 手",
-                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -342,7 +346,7 @@ private fun StatRow(label: String, value: String) {
             .fillMaxWidth()
             .padding(vertical = 2.dp)
     ) {
-        Text(text = label, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
-        Text(text = value, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+        Text(text = value, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
     }
 }

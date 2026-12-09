@@ -301,7 +301,7 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
 
         val c = clock
         if (c == null) {
-            Text(text = "主时间", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(text = "主时间", style = MaterialTheme.typography.titleMediumEmphasized)
             Spacer(modifier = Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (m in listOf(5, 10, 20, 30, 60)) {
@@ -313,7 +313,7 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
                 }
             }
             Spacer(modifier = Modifier.height(16.dp))
-            Text(text = "读秒次数（每次 30 秒）", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(text = "读秒次数（每次 30 秒）", style = MaterialTheme.typography.titleMediumEmphasized)
             Spacer(modifier = Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(
@@ -330,14 +330,15 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = "主时间用完进入读秒：30 秒内落子可保住当期读秒，读秒全部用完判负。",
-                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(16.dp))
             Button(
                 shapes = ButtonDefaults.shapes(),
                 onClick = {Haptics.click();  startClock() },
                 modifier = Modifier.fillMaxWidth().height(54.dp)
-            ) { Text("开始计时（黑方先行）", fontSize = 17.sp) }
+            ) { Text("开始计时（黑方先行）") }
         } else {
             ClockPanel(
                 isBlack = true,
@@ -374,14 +375,15 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
             if (winner != null) {
                 Text(
                     text = if (winner == Stone.BLACK) "黑方超时 · 白方胜" else "白方超时 · 黑方胜",
-                    fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
+                    style = MaterialTheme.typography.titleMediumEmphasized,
                     color = Color(0xFF2E7D32)
                 )
                 Spacer(modifier = Modifier.height(4.dp))
             }
             Text(
                 text = "提示：下完一步点自己这边的钟；进入读秒或读秒少一次时，会响一声、震一下。",
-                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(16.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -458,7 +460,7 @@ private fun ClockPanel(
         ) {
             Text(
                 text = if (isBlack) "黑方" else "白方",
-                fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = fg
+                style = MaterialTheme.typography.titleMediumEmphasized, color = fg
             )
             Spacer(modifier = Modifier.height(4.dp))
             if (mainMs > 0) {
@@ -469,7 +471,8 @@ private fun ClockPanel(
                 )
                 Text(
                     text = "主时间 · 读秒 $periodsLeft 次",
-                    fontSize = 12.sp, color = fg.copy(alpha = 0.7f)
+                    style = MaterialTheme.typography.bodySmall,
+                    color = fg.copy(alpha = 0.7f)
                 )
             } else if (periodsLeft > 0) {
                 Text(
@@ -478,7 +481,8 @@ private fun ClockPanel(
                 )
                 Text(
                     text = "读秒 · 还剩 $periodsLeft 次",
-                    fontSize = 12.sp, color = fg.copy(alpha = 0.7f)
+                    style = MaterialTheme.typography.bodySmall,
+                    color = fg.copy(alpha = 0.7f)
                 )
             } else {
                 Text(
@@ -489,7 +493,7 @@ private fun ClockPanel(
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = hint,
-                fontSize = 13.sp,
+                style = MaterialTheme.typography.bodyMedium,
                 color = if (isActive) Color(0xFFD64F7C) else fg.copy(alpha = 0.6f)
             )
         }

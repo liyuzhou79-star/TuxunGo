@@ -75,7 +75,7 @@ fun SaveGameDialog(
         title = { Text("收藏棋谱", style = MaterialTheme.typography.titleLargeEmphasized) },
         text = {
             Column {
-                Text("选一个文件夹放这局棋：", fontSize = 14.sp)
+                Text("选一个文件夹放这局棋：", style = MaterialTheme.typography.bodyMedium)
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
                     onClick = {
@@ -442,7 +442,7 @@ fun LibraryScreen(
             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
         ) {
-            Text("排序", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("排序", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             for ((id, label) in listOf(
                 "new" to "最新",
                 "old" to "最早",
@@ -471,7 +471,7 @@ fun LibraryScreen(
             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
         ) {
-            Text("结果", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("结果", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             for ((id, label) in listOf(
                 "ALL" to "全部",
                 "B" to "黑胜",
@@ -502,7 +502,7 @@ fun LibraryScreen(
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                 modifier = Modifier.horizontalScroll(rememberScrollState())
             ) {
-                Text("类型", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("类型", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 FilterChip(
                     selected = modeFilter == "ALL",
                     onClick = { Haptics.tick(); modeFilter = "ALL" },
@@ -548,13 +548,13 @@ fun LibraryScreen(
                         renameFolderTarget = selectedFolder
                         renameFolderText = selectedFolder.name
                     }
-                ) { Text("重命名文件夹", fontSize = 12.sp) }
+                ) { Text("重命名文件夹") }
                 TextButton(onClick = {Haptics.click();  deleteFolderTarget = selectedFolder.id }) {
-                    Text("删除文件夹（棋谱移到未分类）", fontSize = 12.sp)
+                    Text("删除文件夹（棋谱移到未分类）")
                 }
                 if (selectedFolder.name == "自动保存") {
                     TextButton(onClick = {Haptics.click();  clearAutoTarget = selectedFolder }) {
-                        Text("清空自动保存", fontSize = 12.sp)
+                        Text("清空自动保存")
                     }
                 }
             }
@@ -569,24 +569,25 @@ fun LibraryScreen(
                         selectedIds = emptySet()
                     },
                     enabled = shown.isNotEmpty()
-                ) { Text("多选删除", fontSize = 12.sp) }
+                ) { Text("多选删除") }
             } else {
                 Text(
                     text = "已选 ${selectedIds.size} 项",
-                    fontSize = 13.sp, fontWeight = FontWeight.SemiBold
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold
                 )
                 TextButton(onClick = {Haptics.click(); 
                     selectedIds = shown.map { it.id }.toSet()
-                }) { Text("全选", fontSize = 12.sp) }
+                }) { Text("全选") }
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
                     onClick = {Haptics.click();  showBatchDelete = true },
                     enabled = selectedIds.isNotEmpty()
-                ) { Text("删除所选", fontSize = 12.sp) }
+                ) { Text("删除所选") }
                 TextButton(onClick = {Haptics.click(); 
                     selectionMode = false
                     selectedIds = emptySet()
-                }) { Text("取消", fontSize = 12.sp) }
+                }) { Text("取消") }
             }
         }
 
@@ -598,7 +599,7 @@ fun LibraryScreen(
                     Text(
                         "从文件选一份 .sgf，或把 SGF 文本复制好从剪贴板导入。" +
                             "一份文件里有多局会全部导入；变化图只取主线。",
-                        fontSize = 13.sp
+                        style = MaterialTheme.typography.bodyMedium
                     )
                 },
                 confirmButton = {
@@ -629,7 +630,7 @@ fun LibraryScreen(
             )
         }
         if (exportedNote.isNotEmpty()) {
-            Text(exportedNote, fontSize = 13.sp, color = Color(0xFF2F7CF6))
+            Text(exportedNote, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6))
             Spacer(modifier = Modifier.height(4.dp))
         }
         if (loading) {
@@ -677,10 +678,10 @@ fun LibraryScreen(
                                 }
                             )
                             Column {
-                                Text(g.title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                                Text(g.title, style = MaterialTheme.typography.titleMediumEmphasized)
                                 Text(
                                     "${g.moves.size} 手 · ${dateFmt.format(Date(g.createdAt))}",
-                                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }
@@ -693,10 +694,10 @@ fun LibraryScreen(
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(g.title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                            Text(g.title, style = MaterialTheme.typography.titleMediumEmphasized)
                             Text(
                                 "${g.modeLabel} · ${g.resultText.ifBlank { "无结果" }} · ${g.moves.size} 手 · ${dateFmt.format(Date(g.createdAt))}",
-                                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
