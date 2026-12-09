@@ -2,6 +2,7 @@ package com.tuxungo.android.ui
 
 import android.media.AudioAttributes
 import android.media.SoundPool
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -99,6 +100,14 @@ fun SettingsScreen(
         "data" -> "数据与更新"
         "about" -> "关于"
         else -> "设置"
+    }
+
+    // 3.0.18: the edge-swipe gesture on a sub-page goes back to the
+    // settings home, not the app home. Disabled there, so the
+    // MainActivity handler takes the app home instead.
+    BackHandler(enabled = page != "home") {
+        Haptics.click()
+        page = "home"
     }
 
     fun previewFromList(resList: List<Int>) {

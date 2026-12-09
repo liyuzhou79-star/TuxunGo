@@ -417,7 +417,15 @@ fun TuxunGoApp(
             targetScreen != Screen.GAME &&
             targetScreen != Screen.REVIEW
     ) {
-        screen = Screen.SETUP
+        // 3.0.18: back goes to the parent page, not straight home —
+        // models/library/stats/clock live under Tools, guess/tsumego
+        // under Training; the rest sit directly under the home page.
+        screen = when (targetScreen) {
+            Screen.MODELS, Screen.LIBRARY, Screen.STATS,
+            Screen.PHYSICAL_CLOCK -> Screen.TOOLS
+            Screen.GUESS, Screen.TSUMEGO -> Screen.TRAINING
+            else -> Screen.SETUP
+        }
     }
 
     when (targetScreen) {
@@ -448,8 +456,8 @@ fun TuxunGoApp(
                 screen = Screen.EDIT
             }
         )
-        Screen.MODELS -> ModelsScreen(onBack = { screen = Screen.SETUP })
-        Screen.PHYSICAL_CLOCK -> PhysicalClockScreen(onBack = { screen = Screen.SETUP })
+        Screen.MODELS -> ModelsScreen(onBack = { screen = Screen.TOOLS })
+        Screen.PHYSICAL_CLOCK -> PhysicalClockScreen(onBack = { screen = Screen.TOOLS })
         Screen.TRAINING -> com.tuxungo.android.ui.TrainingScreen(
             onBack = { screen = Screen.SETUP },
             onOpenGuess = { screen = Screen.GUESS },
@@ -466,7 +474,7 @@ fun TuxunGoApp(
             onOpenPhysicalClock = { screen = Screen.PHYSICAL_CLOCK }
         )
         Screen.LIBRARY -> LibraryScreen(
-            onBack = { screen = Screen.SETUP },
+            onBack = { screen = Screen.TOOLS },
             onOpenGame = {
                 reviewGame = it
                 reviewInitialPly = null
@@ -519,14 +527,14 @@ fun TuxunGoApp(
             onThemeModeChange = onThemeModeChange
         )
         Screen.GUESS -> com.tuxungo.android.ui.GuessScreen(
-            onBack = { screen = Screen.SETUP }
+            onBack = { screen = Screen.TRAINING }
         )
         Screen.TSUMEGO -> com.tuxungo.android.ui.TsumegoScreen(
-            onBack = { screen = Screen.SETUP },
+            onBack = { screen = Screen.TRAINING },
             initialIndex = tsumegoInitial
         )
         Screen.STATS -> com.tuxungo.android.ui.StatsScreen(
-            onBack = { screen = Screen.SETUP }
+            onBack = { screen = Screen.TOOLS }
         )
         Screen.EDIT -> EditScreen(
             width = editSize.first,
