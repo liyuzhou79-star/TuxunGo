@@ -20,6 +20,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -260,24 +266,36 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
         }
     }
 
+    // 3.0.23: Beta 样子——Scaffold＋TopAppBar（返回箭头回工具页），
+    // 内容左右 16dp、上下 12／32dp。
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text("实体棋盘棋钟", style = MaterialTheme.typography.titleLargeEmphasized)
+                },
+                navigationIcon = {
+                    IconButton(onClick = { Haptics.click(); onBack() }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "返回"
+                        )
+                    }
+                }
+            )
+        }
+    ) { padding ->
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(padding)
+            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
     ) {
-        Row(modifier = Modifier.fillMaxWidth()) {
-            Text(
-                text = "实体棋盘棋钟",
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.weight(1f)
-            )
-            TextButton(onClick = { Haptics.click(); onBack() }) { Text("‹ 返回") }
-        }
         Text(
             text = "两个人用真棋盘下棋，手机当棋钟：下完一步，点自己这边的钟。",
-            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -381,6 +399,7 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
+    }
     }
 
     if (winner != null && showWinnerDialog) {

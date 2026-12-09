@@ -19,6 +19,13 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -150,28 +157,45 @@ fun ModelsScreen(onBack: () -> Unit) {
         }
     }
 
+    // 3.0.23: Beta 样子——Scaffold＋TopAppBar（返回箭头回工具页），
+    // 内容左右 16dp、上下 12／32dp。
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text("模型库", style = MaterialTheme.typography.titleLargeEmphasized)
+                },
+                navigationIcon = {
+                    IconButton(onClick = { Haptics.click(); onBack() }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "返回"
+                        )
+                    }
+                }
+            )
+        }
+    ) { padding ->
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(24.dp)
+            .padding(padding)
+            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
     ) {
         M3eEnter(0) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(text = "模型库", style = MaterialTheme.typography.headlineMedium)
-            TextButton(onClick = { Haptics.click(); onBack() }) { Text("‹ 返回") }
-        }
-        Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "可上传 KataGo 官方模型文件（.txt.gz 或 .bin.gz）。上传后会先校验文件完整性、" +
                 "解析模型结构，再用引擎实测加载，能通过才加入模型库。最多可添加 99 个模型。" +
                 "强力模型改为免费按需下载；所有模型（包括预装的）都能删除腾空间，预装的删除后可免费恢复。",
-            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "已装模型共占约 ${models.filter { it.installed }.sumOf { it.sizeBytes } / 1_000_000} MB",
-            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(16.dp))
         }
@@ -191,7 +215,13 @@ fun ModelsScreen(onBack: () -> Unit) {
 
         for ((mi, model) in models.withIndex()) {
             M3eEnter(mi + 2) {
-            GameCard(modifier = Modifier.fillMaxWidth()) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -258,6 +288,7 @@ fun ModelsScreen(onBack: () -> Unit) {
             }
             Spacer(modifier = Modifier.height(12.dp))
         }
+    }
     }
 
     pendingImport?.let { uri ->

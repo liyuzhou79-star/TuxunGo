@@ -14,10 +14,17 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -74,14 +81,41 @@ fun StatsScreen(onBack: () -> Unit) {
         if (s.isBlank()) 0 else s.split("|").count { it.isNotBlank() }
     }
 
+    // 3.0.23: Beta 样子——Scaffold＋TopAppBar（返回箭头回工具页），
+    // 内容左右 16dp、上下 12／32dp。
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Column {
+                        Text(
+                            "我的数据",
+                            style = MaterialTheme.typography.titleLargeEmphasized
+                        )
+                        Text(
+                            "对局总览、黑白胜负和训练进度",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = { Haptics.click(); onBack() }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "返回"
+                        )
+                    }
+                }
+            )
+        }
+    ) { padding ->
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp)
+            .padding(padding)
+            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
     ) {
-        ScreenHeader("我的数据", "对局总览、黑白胜负和训练进度", onBack)
-        Spacer(modifier = Modifier.height(4.dp))
 
         val rankEstimate = remember {
             RankEstimate.estimate(
@@ -91,11 +125,17 @@ fun StatsScreen(onBack: () -> Unit) {
             )
         }
         M3eEnter(0) {
-        GameCard(modifier = Modifier.fillMaxWidth()) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
                     text = "棋力自测",
-                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold
+                    style = MaterialTheme.typography.titleMediumEmphasized
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 if (rankEstimate == null) {
@@ -131,9 +171,15 @@ fun StatsScreen(onBack: () -> Unit) {
         Spacer(modifier = Modifier.height(12.dp))
 
         M3eEnter(1) {
-        GameCard(modifier = Modifier.fillMaxWidth()) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text(text = "对局总览", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(text = "对局总览", style = MaterialTheme.typography.titleMediumEmphasized)
                 Spacer(modifier = Modifier.height(8.dp))
                 if (games.isEmpty()) {
                     EmptyState(
@@ -159,7 +205,7 @@ fun StatsScreen(onBack: () -> Unit) {
         M3eEnter(2) {
             GameCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text(text = "胜负分布", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(text = "胜负分布", style = MaterialTheme.typography.titleMediumEmphasized)
                     Spacer(modifier = Modifier.height(8.dp))
                     val pct = blackWins * 100 / finished.size
                     StatRow("黑胜", "${rememberCountUp(blackWins)} 局（${rememberCountUp(pct)}%）")
@@ -187,7 +233,7 @@ fun StatsScreen(onBack: () -> Unit) {
         M3eEnter(3) {
             GameCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text(text = "最近对局手数", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(text = "最近对局手数", style = MaterialTheme.typography.titleMediumEmphasized)
                     Spacer(modifier = Modifier.height(8.dp))
                     val maxMoves = recent.maxOf { it.moves.size }.coerceAtLeast(1)
                     val barReveal = remember { Animatable(0f) }
@@ -220,9 +266,15 @@ fun StatsScreen(onBack: () -> Unit) {
         }
 
         M3eEnter(4) {
-        GameCard(modifier = Modifier.fillMaxWidth()) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text(text = "训练进度", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(text = "训练进度", style = MaterialTheme.typography.titleMediumEmphasized)
                 Spacer(modifier = Modifier.height(8.dp))
                 StatRow("死活题已解", "${rememberCountUp(tsumegoSolved)} / ${TSUMEGO_PROBLEMS.size} 题")
                 Spacer(modifier = Modifier.height(6.dp))
@@ -250,8 +302,10 @@ fun StatsScreen(onBack: () -> Unit) {
         Spacer(modifier = Modifier.height(16.dp))
         Text(
             text = "数据只来自保存在本机的棋谱库和训练记录，不联网、不上传。",
-            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+    }
     }
 }
 

@@ -22,7 +22,12 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -325,23 +330,42 @@ fun LibraryScreen(
     }
     val dateFmt = remember { SimpleDateFormat("MM-dd HH:mm", Locale.getDefault()) }
 
+    // 3.0.23: Beta 样子——Scaffold＋TopAppBar（返回箭头＋导入／
+    // 导出全部／新建文件夹三个操作），内容左右 16dp、上下 12／32dp。
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text("棋谱库", style = MaterialTheme.typography.titleLargeEmphasized)
+                },
+                navigationIcon = {
+                    IconButton(onClick = { Haptics.click(); onBack() }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "返回"
+                        )
+                    }
+                },
+                actions = {
+                    TextButton(onClick = {Haptics.click();  showImportDialog = true }) { Text("导入") }
+                    TextButton(onClick = {Haptics.click();  exportAllSgf() }) { Text("导出全部") }
+                    TextButton(onClick = {Haptics.click();  showNewFolder = true }) { Text("新建文件夹") }
+                }
+            )
+        }
+    ) { padding ->
     Column(
         modifier = Modifier
+            .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .padding(padding)
+            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
     ) {
         M3eEnter(0) {
-        Row {
-            TextButton(onClick = { Haptics.click(); onBack() }) { Text("‹ 返回") }
-            Spacer(modifier = Modifier.weight(1f))
-            TextButton(onClick = {Haptics.click();  showImportDialog = true }) { Text("导入") }
-            TextButton(onClick = {Haptics.click();  exportAllSgf() }) { Text("导出全部") }
-            TextButton(onClick = {Haptics.click();  showNewFolder = true }) { Text("新建文件夹") }
-        }
-        Text("棋谱库", style = MaterialTheme.typography.headlineMedium)
         Text(
             "收藏的对局都在这里，点开就能复盘。AI 对局、双人对局、摆棋局都能存。",
-            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
         }
@@ -632,7 +656,11 @@ fun LibraryScreen(
                                 selectedIds = selectedIds + g.id
                             }
                         }
-                    )
+                    ),
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
             ) {
                 Column(modifier = Modifier.padding(12.dp)) {
                     if (selectionMode) {
@@ -696,6 +724,7 @@ fun LibraryScreen(
             }
         }
         Spacer(modifier = Modifier.height(24.dp))
+    }
     }
 
     if (showNewFolder) {
@@ -957,7 +986,11 @@ private fun SkeletonCards() {
     Column {
         repeat(3) {
             androidx.compose.material3.Card(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
             ) {
                 Column(modifier = Modifier.padding(12.dp)) {
                     Box(
