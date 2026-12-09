@@ -2,6 +2,13 @@ package com.tuxungo.android.ui
 
 import android.net.Uri
 import android.widget.Toast
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -247,9 +254,30 @@ fun ModelsScreen(onBack: () -> Unit) {
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    speedResults[model.id]?.let { speed ->
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Text(text = speed, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+                    // 3.1.15: speed result glides in instead of
+                    // popping (AnimatedContent, Guess score-line spec).
+                    AnimatedContent(
+                        targetState = speedResults[model.id],
+                        transitionSpec = {
+                            fadeIn(
+                                animationSpec = tween(180)
+                            ) + slideInVertically(
+                                animationSpec = tween(180)
+                            ) { it / 3 } togetherWith
+                                fadeOut(
+                                    animationSpec = tween(120)
+                                ) + slideOutVertically(
+                                    animationSpec = tween(120)
+                                ) { -it / 3 }
+                        },
+                        label = "modelSpeed"
+                    ) { speed ->
+                        if (speed != null) {
+                            Column {
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(text = speed, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+                            }
+                        }
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
