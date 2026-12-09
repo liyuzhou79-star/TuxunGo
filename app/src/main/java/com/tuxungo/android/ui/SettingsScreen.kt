@@ -2,6 +2,7 @@ package com.tuxungo.android.ui
 
 import android.media.AudioAttributes
 import android.media.SoundPool
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -18,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material.icons.Icons
@@ -44,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tuxungo.android.AppSettings
@@ -1126,6 +1129,130 @@ fun SettingsScreen(
                         shapes = ButtonDefaults.shapes(),
                         onClick = { Haptics.click(); showImportConfirm = false }
                     ) { Text("取消") }
+                },
+                shape = MaterialTheme.shapes.extraLarge
+            )
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(text = "崩溃记录", fontSize = 15.sp)
+        Text(
+            text = "App 闪退后自动留一份记录，下次打开 App 时自动复制到剪贴板，方便定位问题。只存在本机，不上传。",
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        var crashRecords by remember { mutableStateOf(CrashLog.list(context)) }
+        var crashDetail by remember { mutableStateOf<CrashRecord?>(null) }
+        var showClearCrashes by remember { mutableStateOf(false) }
+        var crashCopiedNote by remember { mutableStateOf("") }
+        if (crashRecords.isEmpty()) {
+            GameCard(modifier = Modifier.fillMaxWidth()) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(text = "暂无崩溃记录", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "挺好的，希望一直没有。",
+                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        } else {
+            GameCard(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(vertical = 4.dp)) {
+                    crashRecords.forEachIndexed { index, record ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth()
+                                .clickable {
+                                    Haptics.click()
+                                    crashDetail = record
+                                }
+                                .padding(horizontal = 16.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = record.time,
+                                    fontSize = 12.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Text(
+                                    text = record.title,
+                                    fontSize = 14.sp,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            Text(
+                                text = "›",
+                                fontSize = 18.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        if (index < crashRecords.lastIndex) {
+                            HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                        }
+                    }
+                }
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            androidx.compose.material3.OutlinedButton(
+                onClick = {
+                    Haptics.click()
+                    showClearCrashes = true
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("清空记录") }
+        }
+        if (crashCopiedNote.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(text = crashCopiedNote, fontSize = 13.sp, color = Color(0xFF2F7CF6))
+        }
+        val crashDetailValue = crashDetail
+        if (crashDetailValue != null) {
+            androidx.compose.material3.AlertDialog(
+                onDismissRequest = { crashDetail = null },
+                title = { Text("崩溃记录") },
+                text = {
+                    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                        Text(text = CrashLog.read(crashDetailValue), fontSize = 12.sp)
+                    }
+                },
+                confirmButton = {
+                    TextButton(
+                        shapes = ButtonDefaults.shapes(),
+                        onClick = {
+                            Haptics.click()
+                            CrashLog.copyToClipboard(context, CrashLog.read(crashDetailValue))
+                            crashCopiedNote = "已复制到剪贴板。"
+                        }
+                    ) { Text("复制") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { Haptics.click(); crashDetail = null }) { Text("关闭") }
+                },
+                shape = MaterialTheme.shapes.extraLarge
+            )
+        }
+        if (showClearCrashes) {
+            androidx.compose.material3.AlertDialog(
+                onDismissRequest = { showClearCrashes = false },
+                title = { Text("清空崩溃记录？", style = MaterialTheme.typography.titleLargeEmphasized) },
+                text = { Text("全部崩溃记录都会删掉，以后闪退会重新记录。") },
+                confirmButton = {
+                    TextButton(
+                        shapes = ButtonDefaults.shapes(),
+                        onClick = {
+                            Haptics.click()
+                            CrashLog.clear(context)
+                            crashRecords = emptyList()
+                            showClearCrashes = false
+                        }
+                    ) { Text("清空") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { Haptics.click(); showClearCrashes = false }) { Text("取消") }
                 },
                 shape = MaterialTheme.shapes.extraLarge
             )

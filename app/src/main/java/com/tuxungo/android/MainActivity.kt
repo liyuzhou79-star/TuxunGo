@@ -162,6 +162,13 @@ private val IndigoDarkColors = darkColorScheme(
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 崩溃记录：最先装全局异常处理器，闪退先留一份堆栈再正常退出。
+        CrashLog.install(this)
+        if (CrashLog.copyLatestToClipboardIfNew(this)) {
+            android.widget.Toast.makeText(
+                this, "检测到上次闪退，已把崩溃记录复制到剪贴板", android.widget.Toast.LENGTH_LONG
+            ).show()
+        }
         // 震动唯一入口：初始化马达，按「震动反馈」总开关同步一次。
         Haptics.init(this)
         Haptics.enabled = SettingsStore.load(this).vibrationEnabled
@@ -554,7 +561,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 滑块逐页核对了一遍官方 M3E：带档位的滑杆（设置页两个、棋盘宽／高）每变一格轻震一下\n· 进度条本来就是官方写法，不动",
+            whatsNew = "· 设置里加了「崩溃记录」：闪退后自动留一份记录，下次打开 App 自动复制到剪贴板\n· 记录只存在本机，不上传；点开能看全文、能复制、能清空",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
