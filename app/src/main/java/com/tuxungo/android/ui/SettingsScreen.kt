@@ -30,6 +30,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -742,9 +743,16 @@ fun SettingsScreen(
                 fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
+        var lastSpreadTick by remember { mutableFloatStateOf(-1f) }
         Slider(
             value = settings.territorySpread,
-            onValueChange = { update(settings.copy(territorySpread = it)) },
+            onValueChange = {
+                if (it != lastSpreadTick) {
+                    lastSpreadTick = it
+                    Haptics.tick()
+                }
+                update(settings.copy(territorySpread = it))
+            },
             valueRange = 0.0f..0.85f,
             steps = 16
         )
@@ -763,9 +771,16 @@ fun SettingsScreen(
                 fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
+        var lastIntensityTick by remember { mutableFloatStateOf(-1f) }
         Slider(
             value = settings.territoryIntensity,
-            onValueChange = { update(settings.copy(territoryIntensity = it)) },
+            onValueChange = {
+                if (it != lastIntensityTick) {
+                    lastIntensityTick = it
+                    Haptics.tick()
+                }
+                update(settings.copy(territoryIntensity = it))
+            },
             valueRange = 0.2f..1.6f,
             steps = 13
         )

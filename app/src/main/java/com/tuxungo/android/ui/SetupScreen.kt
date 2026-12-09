@@ -33,6 +33,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
@@ -564,17 +565,31 @@ fun SetupScreen(
         }
         Spacer(modifier = Modifier.height(12.dp))
         Text(text = "宽：$width 路", fontSize = 14.sp)
+        var lastWidthTick by remember { mutableFloatStateOf(-1f) }
         Slider(
             value = width.toFloat(),
-            onValueChange = { width = it.toInt() },
+            onValueChange = {
+                if (it != lastWidthTick) {
+                    lastWidthTick = it
+                    Haptics.tick()
+                }
+                width = it.toInt()
+            },
             valueRange = 5f..25f,
             steps = 19,
             modifier = Modifier.fillMaxWidth()
         )
         Text(text = "高：$height 路", fontSize = 14.sp)
+        var lastHeightTick by remember { mutableFloatStateOf(-1f) }
         Slider(
             value = height.toFloat(),
-            onValueChange = { height = it.toInt() },
+            onValueChange = {
+                if (it != lastHeightTick) {
+                    lastHeightTick = it
+                    Haptics.tick()
+                }
+                height = it.toInt()
+            },
             valueRange = 5f..25f,
             steps = 19,
             modifier = Modifier.fillMaxWidth()

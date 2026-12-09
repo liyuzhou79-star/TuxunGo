@@ -554,7 +554,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 修了对局设置页点「用时／棋盘大小」会闪退的问题：分组改成直接展开，棋钟溢出菜单换官方的\n· 分组标题的箭头换成会转的 M3E 图标，点标题有轻震",
+            whatsNew = "· 滑块逐页核对了一遍官方 M3E：带档位的滑杆（设置页两个、棋盘宽／高）每变一格轻震一下\n· 进度条本来就是官方写法，不动",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
