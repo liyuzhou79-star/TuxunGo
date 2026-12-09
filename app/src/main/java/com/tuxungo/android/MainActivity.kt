@@ -578,8 +578,8 @@ fun TuxunGoApp(
                         },
                         initialStats = restoreStats,
                         initialClock = restoreClock,
-                        initialTimeoutBy = restoreTimeoutBy,
-                        initialResignedBy = restoreResignedBy,
+                        initialTimeoutByOrdinal = restoreTimeoutBy?.ordinal ?: -1,
+                        initialResignedByOrdinal = restoreResignedBy?.ordinal ?: -1,
                         initialScoringDead = restoreScoringDead,
                         initialFinished = restoreFinished
                     )

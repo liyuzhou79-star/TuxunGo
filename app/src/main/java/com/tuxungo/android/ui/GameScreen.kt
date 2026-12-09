@@ -107,8 +107,8 @@ fun GameScreen(
     onRestart: () -> Unit = {},
     initialStats: Map<Int, com.tuxungo.android.engine.TurnStat> = emptyMap(),
     initialClock: GameStore.ClockSnapshot? = null,
-    initialTimeoutBy: Stone? = null,
-    initialResignedBy: Stone? = null,
+    initialTimeoutByOrdinal: Int = -1,
+    initialResignedByOrdinal: Int = -1,
     initialScoringDead: Set<Int>? = null,
     initialFinished: Boolean = false
 ) {
@@ -142,9 +142,15 @@ fun GameScreen(
             // 复盘返回时重建终局棋局：只重放棋谱不够，终局状态
             // 也要一起回来，否则重建的棋局会被当成进行中的棋，
             // 终局数目还能再点、AI 还会再走（3.0.9）。
+            // 超时／认输以序号传进来（Int），不是 Stone?：3.0.9 用
+            // Stone? 参数时，Compose 编译器把 `?.ordinal ?: -1` 的
+            // changed 检查编错了（读了没赋值的寄存器），ART 校验
+            // 拒掉整个 GameScreenKt，进对局必崩（3.0.16）。
+            val timeoutBy = Stone.entries.getOrNull(initialTimeoutByOrdinal)
+            val resignedBy = Stone.entries.getOrNull(initialResignedByOrdinal)
             when {
-                initialTimeoutBy != null -> g.timeout(initialTimeoutBy)
-                initialResignedBy != null -> g.resign(initialResignedBy)
+                timeoutBy != null -> g.timeout(timeoutBy)
+                resignedBy != null -> g.resign(resignedBy)
                 initialScoringDead != null -> g.finishScoringWith(initialScoringDead)
                 initialFinished -> g.markFinished()
             }
