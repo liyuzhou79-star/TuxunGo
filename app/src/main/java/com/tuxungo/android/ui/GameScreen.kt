@@ -5473,7 +5473,7 @@ private fun PlayerCard(
                 Text(
                     text = detail,
                     fontSize = 11.sp,
-                    color = if (alert) Color(0xFFB3261E) else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (alert) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1
                 )
             }

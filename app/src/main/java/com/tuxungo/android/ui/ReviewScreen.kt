@@ -1280,7 +1280,7 @@ fun ReviewScreen(
                     Column(modifier = Modifier.padding(14.dp)) {
                         Text("分析没跑起来", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(modifier = Modifier.height(6.dp))
-                        Text(errorText, fontSize = 12.sp, color = Color(0xFFB3261E))
+                        Text(errorText, fontSize = 12.sp, color = MaterialTheme.colorScheme.error)
                         Spacer(modifier = Modifier.height(10.dp))
                         OutlinedButton(onClick = {Haptics.click();  startAnalysis(60) }) { Text("重新分析") }
                     }

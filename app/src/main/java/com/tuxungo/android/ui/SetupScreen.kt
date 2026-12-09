@@ -600,7 +600,7 @@ fun SetupScreen(
             text = if (aiSupported) "KataGo 官方支持范围内" else "超出 KataGo 支持范围（7–19 路）：AI 下不了，人对人可以下",
             fontSize = 13.sp,
             color = if (aiSupported) MaterialTheme.colorScheme.onSurfaceVariant
-            else Color(0xFFC62828)
+            else MaterialTheme.colorScheme.error
         )
         }
         Spacer(modifier = Modifier.height(16.dp))

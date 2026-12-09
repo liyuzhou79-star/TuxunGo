@@ -112,7 +112,7 @@ fun EditScreen(width: Int, height: Int, onStart: (GameConfig) -> Unit, onBack: (
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = "有棋块没有气（活不了），这样摆开不了局，请先调整。",
-                fontSize = 13.sp, color = Color(0xFFC62828)
+                fontSize = 13.sp, color = MaterialTheme.colorScheme.error
             )
         }
         Spacer(modifier = Modifier.height(12.dp))

@@ -562,7 +562,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 复盘页最后两处裸文字收进卡片了：零手数的对局和分析报错，现在都是一张正经卡片",
+            whatsNew = "· 报错文字的颜色统一了：现在都跟主题走，深色模式下红字更清楚\n· 棋盘上的红绿标记、复盘图表颜色不变",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false

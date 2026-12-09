@@ -143,7 +143,7 @@ fun StrongModelDialog(
                             "手机可用空间：读取失败"
                         },
                     fontSize = 14.sp,
-                    color = if (enoughSpace) Color.Unspecified else Color(0xFFC62828)
+                    color = if (enoughSpace) Color.Unspecified else MaterialTheme.colorScheme.error
                 )
                 Spacer(modifier = Modifier.height(24.dp))
 
@@ -197,7 +197,7 @@ fun StrongModelDialog(
                         ) { Text("完成", fontSize = 16.sp) }
                     }
                     "error" -> {
-                        Text(text = message, fontSize = 14.sp, color = Color(0xFFC62828))
+                        Text(text = message, fontSize = 14.sp, color = MaterialTheme.colorScheme.error)
                         Spacer(modifier = Modifier.height(12.dp))
                         Button(
                             shapes = ButtonDefaults.shapes(),
@@ -232,7 +232,7 @@ fun StrongModelDialog(
                         } else {
                             Text(
                                 text = "删掉后要再用得重新下载（约 ${fmtMb(needBytes)}）。确定删除吗？",
-                                fontSize = 14.sp, color = Color(0xFFC62828)
+                                fontSize = 14.sp, color = MaterialTheme.colorScheme.error
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Button(
