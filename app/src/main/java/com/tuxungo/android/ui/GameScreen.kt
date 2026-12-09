@@ -41,7 +41,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -2608,8 +2612,7 @@ fun GameScreen(
                             }
                         },
                         enabled = !finished && humanTurn,
-                        modifier = Modifier.weight(1f)
-                    ,
+                        modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                     ) {
                         AppIcon(AppIconKind.PASS, Modifier.size(16.dp))
@@ -2621,8 +2624,7 @@ fun GameScreen(
                         onClick = { doUndo() },
                         enabled = game.moves.isNotEmpty() &&
                             (!bothAi || !eveRunning),
-                        modifier = Modifier.weight(1f)
-                    ,
+                        modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                     ) {
                         AppIcon(AppIconKind.UNDO, Modifier.size(16.dp))
@@ -2633,8 +2635,7 @@ fun GameScreen(
                         shapes = ButtonDefaults.shapes(),
                         onClick = { showResignConfirm = true },
                         enabled = !finished && anyHumanSide,
-                        modifier = Modifier.weight(1f)
-                    ,
+                        modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                     ) {
                         AppIcon(AppIconKind.FLAG, Modifier.size(16.dp))
@@ -3030,8 +3031,7 @@ fun GameScreen(
                 Button(
                     shapes = ButtonDefaults.shapes(),
                     onClick = { onReview(buildLibraryGame()) },
-                    modifier = Modifier.weight(1f)
-                ,
+                    modifier = Modifier.weight(1f),
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                 ) { Text("查看复盘") }
                 OutlinedButton(
@@ -3338,8 +3338,7 @@ fun GameScreen(
                         resultDismissed = false
                         clearAnalysis()
                     },
-                    modifier = Modifier.weight(1f)
-                ,
+                    modifier = Modifier.weight(1f),
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                 ) { Text("确认数目") }
                 OutlinedButton(
@@ -3351,8 +3350,7 @@ fun GameScreen(
                             saveAutoGame()
                         }
                     },
-                    modifier = Modifier.weight(1f)
-                ,
+                    modifier = Modifier.weight(1f),
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                 ) { Text(if (game.finished) "取消" else "取消，继续下") }
             }
@@ -3496,7 +3494,18 @@ fun GameScreen(
                     Text(text = "连续分析", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Switch(
                         checked = continuousAnalysis,
-                        onCheckedChange = { continuousAnalysis = it }
+                        onCheckedChange = { continuousAnalysis = it },
+                        thumbContent = if (continuousAnalysis) {
+                            {
+                                Icon(
+                                    imageVector = Icons.Filled.Check,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(SwitchDefaults.IconSize)
+                                )
+                            }
+                        } else {
+                            null
+                        }
                     )
                     TextButton(onClick = { analysisExpanded = !analysisExpanded }) {
                         Text(if (analysisExpanded) "收起" else "展开")
@@ -3808,8 +3817,7 @@ fun GameScreen(
                     }
                 },
                 enabled = !finished && humanTurn,
-                modifier = Modifier.weight(1f)
-            ,
+                modifier = Modifier.weight(1f),
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
             ) {
                 AppIcon(AppIconKind.PASS, Modifier.size(16.dp))
@@ -3820,8 +3828,7 @@ fun GameScreen(
                 shapes = ButtonDefaults.shapes(),
                 onClick = { doUndo() },
                 enabled = game.moves.isNotEmpty() && (!bothAi || !eveRunning),
-                modifier = Modifier.weight(1f)
-            ,
+                modifier = Modifier.weight(1f),
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
             ) {
                 AppIcon(AppIconKind.UNDO, Modifier.size(16.dp))
@@ -3832,8 +3839,7 @@ fun GameScreen(
                 shapes = ButtonDefaults.shapes(),
                 onClick = { showResignConfirm = true },
                 enabled = !finished && anyHumanSide,
-                modifier = Modifier.weight(1f)
-            ,
+                modifier = Modifier.weight(1f),
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
             ) {
                 AppIcon(AppIconKind.FLAG, Modifier.size(16.dp))
@@ -3849,8 +3855,7 @@ fun GameScreen(
                     analyzing -> OutlinedButton(
                         onClick = {},
                         enabled = false,
-                        modifier = Modifier.weight(1f)
-                    ,
+                        modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                     ) {
                         LoadingIndicator(
@@ -3868,15 +3873,13 @@ fun GameScreen(
                             continuousAnalysis = false
                             if (!judgmentActive) showTerritory = false
                         },
-                        modifier = Modifier.weight(1f)
-                    ,
+                        modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                     ) { Text("关闭分析", maxLines = 1, softWrap = false) }
                     else -> OutlinedButton(
                         onClick = { runAnalysis(deep = false, userInitiated = true) },
                         enabled = analysisAllowed && !finished,
-                        modifier = Modifier.weight(1f)
-                    ,
+                        modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                     ) {
                         AppIcon(AppIconKind.CHART, Modifier.size(16.dp))
@@ -3889,8 +3892,7 @@ fun GameScreen(
                     judging -> OutlinedButton(
                         onClick = {},
                         enabled = false,
-                        modifier = Modifier.weight(1f)
-                    ,
+                        modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                     ) {
                         LoadingIndicator(
@@ -3901,15 +3903,13 @@ fun GameScreen(
                     }
                     judgmentFresh -> Button(
                         onClick = { judgment = null; judgmentKey = -1 },
-                        modifier = Modifier.weight(1f)
-                    ,
+                        modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                     ) { Text("关闭形势判断", maxLines = 1, softWrap = false) }
                     else -> OutlinedButton(
                         onClick = { runJudgment() },
                         enabled = !analyzing && !aiThinking && !finished,
-                        modifier = Modifier.weight(1f)
-                    ,
+                        modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                     ) {
                         AppIcon(AppIconKind.JUDGE, Modifier.size(16.dp))
@@ -3924,8 +3924,7 @@ fun GameScreen(
                 enabled = !scoringBusy && !aiThinking && (!bothAi || !eveRunning) &&
                     (!finished || (game.resignedBy == null &&
                         game.timeoutBy == null && game.scoringDead == null)),
-                modifier = Modifier.weight(1f)
-            ,
+                modifier = Modifier.weight(1f),
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
             ) {
                 AppIcon(AppIconKind.STATS, Modifier.size(16.dp))
@@ -4173,6 +4172,17 @@ fun GameScreen(
                                         aiBlunders = aiBlunders
                                     )
                                 )
+                            },
+                            thumbContent = if (refereeEnabled) {
+                                {
+                                    Icon(
+                                        imageVector = Icons.Filled.Check,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(SwitchDefaults.IconSize)
+                                    )
+                                }
+                            } else {
+                                null
                             }
                         )
                     }
@@ -4211,6 +4221,17 @@ fun GameScreen(
                                         refereeEnabled = refereeEnabled
                                     )
                                 )
+                            },
+                            thumbContent = if (aiBlunders) {
+                                {
+                                    Icon(
+                                        imageVector = Icons.Filled.Check,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(SwitchDefaults.IconSize)
+                                    )
+                                }
+                            } else {
+                                null
                             }
                         )
                     }
@@ -5194,7 +5215,19 @@ private fun AiSideSection(
                 )
                 Text(text = "AI 托管", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(modifier = Modifier.padding(start = 6.dp))
-                Switch(checked = takenOver, onCheckedChange = onToggle)
+                Switch(checked = takenOver, onCheckedChange = onToggle,
+thumbContent = if (takenOver) {
+    {
+        Icon(
+            imageVector = Icons.Filled.Check,
+            contentDescription = null,
+            modifier = Modifier.size(SwitchDefaults.IconSize)
+        )
+    }
+} else {
+    null
+}
+)
             }
             if (takenOver) {
                 Spacer(modifier = Modifier.height(8.dp))
@@ -5333,7 +5366,18 @@ private fun AiSideSection(
                     Switch(
                         checked = cfg.humanLike && humanInstalled && cfg.rank == "max",
                         enabled = humanInstalled && cfg.rank == "max",
-                        onCheckedChange = { onCfgChange(cfg.copy(humanLike = it)) }
+                        onCheckedChange = { onCfgChange(cfg.copy(humanLike = it)) },
+                        thumbContent = if (cfg.humanLike && humanInstalled && cfg.rank == "max") {
+                            {
+                                Icon(
+                                    imageVector = Icons.Filled.Check,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(SwitchDefaults.IconSize)
+                                )
+                            }
+                        } else {
+                            null
+                        }
                     )
                 }
                 Spacer(modifier = Modifier.height(10.dp))
@@ -5351,7 +5395,18 @@ private fun AiSideSection(
                     }
                     Switch(
                         checked = cfg.vulgar,
-                        onCheckedChange = { onCfgChange(cfg.copy(vulgar = it)) }
+                        onCheckedChange = { onCfgChange(cfg.copy(vulgar = it)) },
+                        thumbContent = if (cfg.vulgar) {
+                            {
+                                Icon(
+                                    imageVector = Icons.Filled.Check,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(SwitchDefaults.IconSize)
+                                )
+                            }
+                        } else {
+                            null
+                        }
                     )
                 }
             }

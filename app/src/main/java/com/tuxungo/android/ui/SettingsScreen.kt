@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -18,7 +19,11 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -184,7 +189,18 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.confirmMove,
-                onCheckedChange = { update(settings.copy(confirmMove = it)) }
+                onCheckedChange = { update(settings.copy(confirmMove = it)) },
+                thumbContent = if (settings.confirmMove) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize)
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -199,7 +215,18 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.showCoordinates,
-                onCheckedChange = { update(settings.copy(showCoordinates = it)) }
+                onCheckedChange = { update(settings.copy(showCoordinates = it)) },
+                thumbContent = if (settings.showCoordinates) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize)
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -214,7 +241,18 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.boardFill,
-                onCheckedChange = { update(settings.copy(boardFill = it)) }
+                onCheckedChange = { update(settings.copy(boardFill = it)) },
+                thumbContent = if (settings.boardFill) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize)
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -229,7 +267,18 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.magnifier,
-                onCheckedChange = { update(settings.copy(magnifier = it)) }
+                onCheckedChange = { update(settings.copy(magnifier = it)) },
+                thumbContent = if (settings.magnifier) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize)
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -244,7 +293,18 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.showMoveNumbers,
-                onCheckedChange = { update(settings.copy(showMoveNumbers = it)) }
+                onCheckedChange = { update(settings.copy(showMoveNumbers = it)) },
+                thumbContent = if (settings.showMoveNumbers) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize)
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -259,7 +319,18 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.keepScreenOn,
-                onCheckedChange = { update(settings.copy(keepScreenOn = it)) }
+                onCheckedChange = { update(settings.copy(keepScreenOn = it)) },
+                thumbContent = if (settings.keepScreenOn) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize)
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -274,7 +345,18 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.refereeEnabled,
-                onCheckedChange = { update(settings.copy(refereeEnabled = it)) }
+                onCheckedChange = { update(settings.copy(refereeEnabled = it)) },
+                thumbContent = if (settings.refereeEnabled) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize)
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -292,7 +374,18 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.aiBlunders,
-                onCheckedChange = { update(settings.copy(aiBlunders = it)) }
+                onCheckedChange = { update(settings.copy(aiBlunders = it)) },
+                thumbContent = if (settings.aiBlunders) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize)
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -307,7 +400,18 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.autoSaveImage,
-                onCheckedChange = { update(settings.copy(autoSaveImage = it)) }
+                onCheckedChange = { update(settings.copy(autoSaveImage = it)) },
+                thumbContent = if (settings.autoSaveImage) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize)
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
@@ -433,7 +537,18 @@ fun SettingsScreen(
             Text(text = "开启音效", fontSize = 15.sp)
             Switch(
                 checked = settings.soundEnabled,
-                onCheckedChange = { update(settings.copy(soundEnabled = it)) }
+                onCheckedChange = { update(settings.copy(soundEnabled = it)) },
+                thumbContent = if (settings.soundEnabled) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize)
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -448,7 +563,18 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.vibrationEnabled,
-                onCheckedChange = { update(settings.copy(vibrationEnabled = it)) }
+                onCheckedChange = { update(settings.copy(vibrationEnabled = it)) },
+                thumbContent = if (settings.vibrationEnabled) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize)
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
@@ -616,7 +742,18 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.judgeShowDetail,
-                onCheckedChange = { update(settings.copy(judgeShowDetail = it)) }
+                onCheckedChange = { update(settings.copy(judgeShowDetail = it)) },
+                thumbContent = if (settings.judgeShowDetail) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize)
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -631,7 +768,18 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.judgeShowBar,
-                onCheckedChange = { update(settings.copy(judgeShowBar = it)) }
+                onCheckedChange = { update(settings.copy(judgeShowBar = it)) },
+                thumbContent = if (settings.judgeShowBar) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize)
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -646,7 +794,18 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.judgeShowConfidence,
-                onCheckedChange = { update(settings.copy(judgeShowConfidence = it)) }
+                onCheckedChange = { update(settings.copy(judgeShowConfidence = it)) },
+                thumbContent = if (settings.judgeShowConfidence) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize)
+                        )
+                    }
+                } else {
+                    null
+                }
             )
         }
         }

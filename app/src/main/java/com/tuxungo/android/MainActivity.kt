@@ -550,7 +550,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 棋钟六个时段也换成 M3E 连体胶囊组，放不下的收进 ⋮ 菜单里选；读秒次数同款换掉\n· 专注模式、一色棋两个开关打开时，拇指里多了个打勾",
+            whatsNew = "· 设置页 14 个开关、对局页 6 个开关，打开时拇指里都有打勾了\n· 其余全部原样；棋盘、棋子、徽章原样不动",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
