@@ -431,7 +431,8 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             Text(
                 text = "已解 $solvedCountUp / ${TSUMEGO_PROBLEMS.size} 题",
-                fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f)
             )
             TextButton(
@@ -461,7 +462,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                     } else {
                         "限时挑战 · 第 ${challengePos + 1}/${challengeQueue.size} 题 · 已解 $challengeSolved · 剩 $challengeLeft 秒"
                     },
-                    fontSize = 13.sp,
+                    style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF2F7CF6),
                     modifier = Modifier.weight(1f)
@@ -505,7 +506,8 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                 Text(
                     text = "限时挑战：全部题目随机顺序，每题 90 秒" +
                         if (challengeBest > 0) " · 最佳 $challengeBest 题" else "",
-                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f)
                 )
                 TextButton(onClick = {Haptics.click();  startChallenge() }) {
@@ -516,7 +518,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
         if (solvedSet.size == TSUMEGO_PROBLEMS.size) {
             Text(
                 text = "全部 ${TSUMEGO_PROBLEMS.size} 道题都解开了，厉害！新题会陆续加入。",
-                fontSize = 13.sp,
+                style = MaterialTheme.typography.bodyMedium,
                 color = Color(0xFF2E7D32),
                 fontWeight = FontWeight.SemiBold
             )
@@ -573,12 +575,13 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
         }
         Text(
             text = "${problem.title}：${problem.goal}",
-            fontSize = 16.sp, fontWeight = FontWeight.SemiBold
+            style = MaterialTheme.typography.titleMediumEmphasized
         )
         if (problem.level.isNotEmpty()) {
             Text(
                 text = "难度 · ${problem.level}",
-                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         androidx.compose.animation.AnimatedContent(
@@ -599,17 +602,18 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
         ) { status ->
             Text(
                 text = status,
-                fontSize = 13.sp,
+                style = MaterialTheme.typography.bodyMedium,
                 color = if (solved) Color(0xFF2E7D32) else Color(0xFF2F7CF6)
             )
         }
         if (solveInfo.isNotEmpty()) {
-            Text(text = solveInfo, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(text = solveInfo, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (!solved && missTotal > 0) {
             Text(
                 text = "这道题累计错过 $missTotal 次",
-                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Spacer(modifier = Modifier.height(6.dp))
@@ -741,7 +745,8 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                     } else {
                         "答对了！马上进入下一题…"
                     },
-                    fontSize = 14.sp, color = Color(0xFF2E7D32)
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color(0xFF2E7D32)
                 )
             } else if (index < TSUMEGO_PROBLEMS.size - 1) {
                 Button(
@@ -752,7 +757,8 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
             } else {
                 Text(
                     "全部题目都解完了，厉害！",
-                    fontSize = 14.sp, color = Color(0xFF2E7D32)
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color(0xFF2E7D32)
                 )
             }
         } else if (demoMode) {
@@ -824,7 +830,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                                 Text(
                                     text = "第 ${i + 1} 题 · ${p.title}" +
                                         if (i in solvedSet) "（已解）" else "",
-                                    fontSize = 14.sp,
+                                    style = MaterialTheme.typography.bodyMedium,
                                     color = if (i in solvedSet) {
                                         Color(0xFF2E7D32)
                                     } else {
@@ -837,7 +843,8 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                                     } else {
                                         ""
                                     },
-                                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }

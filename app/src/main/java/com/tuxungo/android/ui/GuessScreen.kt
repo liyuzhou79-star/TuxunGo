@@ -460,7 +460,7 @@ fun GuessScreen(onBack: () -> Unit) {
             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
         ) {
-            Text("难度", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("难度", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             for ((v, label) in listOf(100 to "快速", 300 to "标准", 800 to "深度")) {
                 FilterChip(
                     selected = visits == v,
@@ -504,7 +504,8 @@ fun GuessScreen(onBack: () -> Unit) {
         ) { scoreText ->
             Text(
                 text = scoreText,
-                fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.clickable { showSummary = true }
             )
         }
@@ -524,7 +525,7 @@ fun GuessScreen(onBack: () -> Unit) {
                             "最高连对 $bestStreak\n" +
                             "历史最佳：得分 $savedBestScore · 连对 $savedBestStreak\n" +
                             "错题本：${mistakes.size} 题待复习",
-                        fontSize = 14.sp
+                        style = MaterialTheme.typography.bodyMedium
                     )
                 },
                 confirmButton = {
@@ -546,7 +547,8 @@ fun GuessScreen(onBack: () -> Unit) {
         if (savedBestScore > 0 || savedBestStreak > 0) {
             Text(
                 text = "历史最佳：得分 $savedBestScore · 连对 $savedBestStreak",
-                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         if (mistakes.isNotEmpty() || mistakeMode) {
@@ -557,7 +559,7 @@ fun GuessScreen(onBack: () -> Unit) {
                 if (mistakeMode) {
                     Text(
                         text = "错题复习中 · 第 ${mistakeIdx + 1} / ${mistakes.size} 题",
-                        fontSize = 13.sp,
+                        style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = Color(0xFF2F7CF6)
                     )
@@ -587,7 +589,7 @@ fun GuessScreen(onBack: () -> Unit) {
                 horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
             ) {
-                Text("题目来源", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("题目来源", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 androidx.compose.material3.FilterChip(
                     selected = sourceMode == "self",
                     onClick = {
@@ -665,7 +667,7 @@ fun GuessScreen(onBack: () -> Unit) {
         ) { feedbackText ->
             Text(
                 text = feedbackText,
-                fontSize = 13.sp,
+                style = MaterialTheme.typography.bodyMedium,
                 color = if (phase == GuessPhase.REVEALED) Color(0xFF2F7CF6) else MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
@@ -673,7 +675,7 @@ fun GuessScreen(onBack: () -> Unit) {
         if (phase == GuessPhase.REVEALED && humanVertex.isNotEmpty() && humanVertex != "pass") {
             Text(
                 text = "参考：真人高手多半会下 $humanVertex（棋盘上的蓝圈）",
-                fontSize = 13.sp,
+                style = MaterialTheme.typography.bodyMedium,
                 color = Color(0xFF2F7CF6)
             )
         }
@@ -725,11 +727,11 @@ fun GuessScreen(onBack: () -> Unit) {
                 }
             }
             GuessPhase.THINKING -> {
-                Text("正在等 AI 给出候选…", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("正在等 AI 给出候选…", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             GuessPhase.REVEALED -> {
                 if (game.finished) {
-                    Text("这盘棋已经下完了，点「重新开始」再来一局。", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("这盘棋已经下完了，点「重新开始」再来一局。", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else {
                     Button(
                         shapes = ButtonDefaults.shapes(),

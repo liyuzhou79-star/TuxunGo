@@ -14,6 +14,12 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedButton
@@ -68,23 +74,35 @@ fun EditScreen(width: Int, height: Int, onStart: (GameConfig) -> Unit, onBack: (
     }
     @Suppress("UNUSED_EXPRESSION") version
 
+    // 3.0.26: Beta 样子——Scaffold＋TopAppBar（返回箭头），内容左右 16dp、上下 12／32dp。
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text("摆棋", style = MaterialTheme.typography.titleLargeEmphasized)
+                },
+                navigationIcon = {
+                    IconButton(onClick = { Haptics.click(); onBack() }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "返回"
+                        )
+                    }
+                }
+            )
+        }
+    ) { padding ->
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 8.dp, vertical = 12.dp)
+            .padding(padding)
+            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
     ) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(
-                text = "摆棋",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
-            )
-            TextButton(onClick = { Haptics.click(); onBack() }) { Text("‹ 返回") }
-        }
         Text(
             text = "选好棋子颜色后点棋盘放子；点已有的子可以拿掉。",
-            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
         BoardFrame(framed = !settings.boardFill) {
@@ -112,7 +130,8 @@ fun EditScreen(width: Int, height: Int, onStart: (GameConfig) -> Unit, onBack: (
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = "有棋块没有气（活不了），这样摆开不了局，请先调整。",
-                fontSize = 13.sp, color = MaterialTheme.colorScheme.error
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
@@ -128,7 +147,7 @@ fun EditScreen(width: Int, height: Int, onStart: (GameConfig) -> Unit, onBack: (
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(text = "轮到：", fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp))
+                Text(text = "轮到：", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
                 FilterChip(selected = startPlayer == Stone.BLACK, onClick = {Haptics.tick();  startPlayer = Stone.BLACK }, label = { Text("黑下") })
                 FilterChip(selected = startPlayer == Stone.WHITE, onClick = {Haptics.tick();  startPlayer = Stone.WHITE }, label = { Text("白下") })
             }
@@ -150,6 +169,7 @@ fun EditScreen(width: Int, height: Int, onStart: (GameConfig) -> Unit, onBack: (
         ) { Text("摆好了，开始对弈") }
         Spacer(modifier = Modifier.height(8.dp))
         OutlinedButton(onClick = { Haptics.click(); onBack() }, modifier = Modifier.fillMaxWidth()) { Text("取消") }
+    }
     }
 
     if (showStartDialog) {
