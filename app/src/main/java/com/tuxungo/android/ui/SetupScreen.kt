@@ -368,13 +368,15 @@ fun SetupScreen(
                 GameMode.PVE -> "挑战 KataGo"
                 GameMode.EVE -> "看 AI 互搏"
             },
-            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         if (mode == GameMode.EVE) {
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = "两个 AI 使用当前模型轮流落子，可随时暂停，暂停时可分析局面。",
-                fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
@@ -383,10 +385,11 @@ fun SetupScreen(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("专注模式", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text("专注模式", style = MaterialTheme.typography.titleMediumEmphasized)
                 Text(
                     "隐藏胜率、一选提示和形势分析，专心下棋；后台照常算，终局复盘不受影响",
-                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Switch(
@@ -411,10 +414,11 @@ fun SetupScreen(
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("一色棋", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text("一色棋", style = MaterialTheme.typography.titleMediumEmphasized)
                 Text(
                     "双方棋子都显示黑色，全靠记忆下棋；顶栏点「显色」可以偷看一眼",
-                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Switch(
@@ -436,7 +440,7 @@ fun SetupScreen(
         }
         if (mode == GameMode.PVE) {
             Spacer(modifier = Modifier.height(16.dp))
-            Text(text = "你执子", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(text = "你执子", style = MaterialTheme.typography.titleMediumEmphasized)
             Spacer(modifier = Modifier.height(8.dp))
             Box(modifier = Modifier.fillMaxWidth()) {
                 androidx.compose.material3.ButtonGroup(
@@ -455,7 +459,7 @@ fun SetupScreen(
                 }
             }
             Spacer(modifier = Modifier.height(12.dp))
-            Text(text = "AI 难度", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(text = "AI 难度", style = MaterialTheme.typography.titleMediumEmphasized)
             Spacer(modifier = Modifier.height(8.dp))
             Box(modifier = Modifier.fillMaxWidth()) {
                 androidx.compose.material3.ButtonGroup(
@@ -479,7 +483,7 @@ fun SetupScreen(
                 }
             }
             Spacer(modifier = Modifier.height(12.dp))
-            Text(text = "AI 棋力定级", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(text = "AI 棋力定级", style = MaterialTheme.typography.titleMediumEmphasized)
             Spacer(modifier = Modifier.height(8.dp))
             Box(modifier = Modifier.fillMaxWidth()) {
                 androidx.compose.material3.OutlinedButton(
@@ -508,13 +512,14 @@ fun SetupScreen(
             }
             Text(
                 text = "定级后，AI 按这个级别的真人棋风下棋，会犯这个级别常犯的错，不是故意乱下；Max 为全部实力。局内的「AI 托管」面板里也能随时改，AI 对 AI 时双方可以分别定级。",
-                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Spacer(modifier = Modifier.height(24.dp))
 
         if (mode == GameMode.EVE) {
-            Text(text = "系列赛（表演赛）", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            Text(text = "系列赛（表演赛）", style = MaterialTheme.typography.titleMediumEmphasized)
             Spacer(modifier = Modifier.height(8.dp))
             Box(modifier = Modifier.fillMaxWidth()) {
                 androidx.compose.material3.ButtonGroup(
@@ -540,7 +545,8 @@ fun SetupScreen(
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = "开启后两个 AI 交换黑白连打多局，先赢满局数的一方夺冠，每局结束自动开下一局。双方用哪个模型、各自多强，在对局里的 AI 托管面板分别设置。",
-                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         }
@@ -600,7 +606,7 @@ fun SetupScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
             ) {
-                Text(text = "读秒次数", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "读秒次数", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Box(modifier = Modifier.weight(1f)) {
                     androidx.compose.material3.ButtonGroup(
                         overflowIndicator = { menuState -> ButtonGroupDefaults.OverflowIndicator(menuState = menuState) },
@@ -618,7 +624,8 @@ fun SetupScreen(
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = "每方主时间 ${clockMinutes} 分钟，用完进入读秒（${byoyomiPeriods} 次 × 30 秒），读秒也用完判负。第一手落子后开始计时。",
-                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         }
@@ -661,7 +668,7 @@ fun SetupScreen(
             }
         }
         Spacer(modifier = Modifier.height(12.dp))
-        Text(text = "宽：$width 路", fontSize = 14.sp)
+        Text(text = "宽：$width 路", style = MaterialTheme.typography.bodyMedium)
         var lastWidthTick by remember { mutableFloatStateOf(-1f) }
         Slider(
             value = width.toFloat(),
@@ -676,7 +683,7 @@ fun SetupScreen(
             steps = 19,
             modifier = Modifier.fillMaxWidth()
         )
-        Text(text = "高：$height 路", fontSize = 14.sp)
+        Text(text = "高：$height 路", style = MaterialTheme.typography.bodyMedium)
         var lastHeightTick by remember { mutableFloatStateOf(-1f) }
         Slider(
             value = height.toFloat(),
@@ -693,7 +700,7 @@ fun SetupScreen(
         )
         Text(
             text = if (aiSupported) "KataGo 官方支持范围内" else "超出 KataGo 支持范围（7–19 路）：AI 下不了，人对人可以下",
-            fontSize = 13.sp,
+            style = MaterialTheme.typography.bodyMedium,
             color = if (aiSupported) MaterialTheme.colorScheme.onSurfaceVariant
             else MaterialTheme.colorScheme.error
         )
@@ -740,7 +747,8 @@ fun SetupScreen(
             } else {
                 "当前棋盘不支持让子（仅 9 / 13 / 19 路方棋盘可以）。贴目随便填：中国规则常用 7.5，日本规则常用 6.5，不贴目填 0。"
             },
-            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         }
         }
@@ -793,7 +801,8 @@ fun SetupScreen(
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             text = nigiriResult,
-                            fontSize = 13.sp, color = Color(0xFF2F7CF6)
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = Color(0xFF2F7CF6)
                         )
                     }
                 }
@@ -1040,11 +1049,11 @@ private fun SetupSection(
 private fun EggRow(label: String, value: String) {
     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
         Text(
-            text = label, fontSize = 13.sp,
+            text = label, style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f)
         )
-        Text(text = value, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = value, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
     }
 }
 
@@ -1119,7 +1128,8 @@ private fun EggStatsDialog(onDismiss: () -> Unit) {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(
                     text = "连点吉祥物五次找到的隐藏页，记录你在这个 App 里的全部战绩。",
-                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 EggSection("对局")
                 EggRow("累计对局", "${games.size} 局")
@@ -1174,7 +1184,8 @@ private fun EggStatsDialog(onDismiss: () -> Unit) {
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
                     text = "数据来自棋谱库（已结束的对局会自动保存）和训练记录。",
-                    fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         },
