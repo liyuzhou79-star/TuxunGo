@@ -24,6 +24,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.OutlinedButton
@@ -268,9 +270,12 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
 
     // 3.0.23: Beta 样子——Scaffold＋TopAppBar（返回箭头回工具页），
     // 内容左右 16dp、上下 12／32dp。
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
+                scrollBehavior = scrollBehavior,
                 title = {
                     Text("实体棋盘棋钟", style = MaterialTheme.typography.titleLargeEmphasized)
                 },
