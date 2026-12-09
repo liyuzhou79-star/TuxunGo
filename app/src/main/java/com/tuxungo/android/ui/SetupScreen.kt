@@ -36,6 +36,8 @@ import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -218,7 +220,11 @@ fun SetupScreen(
     // 左右 16dp、上下 12／32dp，卡间距 12dp。
     // 3.0.20: 顶栏随状态换——详细页是 TopAppBar＋返回箭头，
     // 首页态保持 LargeTopAppBar。
+    // 3.1.6: home LargeTopAppBar collapses on scroll (official
+    // exitUntilCollapsed behavior); the detail TopAppBar stays fixed.
+    val homeScrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
+        modifier = Modifier.nestedScroll(homeScrollBehavior.nestedScrollConnection),
         topBar = {
             if (showDetail) {
                 TopAppBar(
@@ -241,6 +247,7 @@ fun SetupScreen(
                 )
             } else {
                 LargeTopAppBar(
+                    scrollBehavior = homeScrollBehavior,
                     title = {
                         Column {
                             Text(
