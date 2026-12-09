@@ -566,7 +566,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 对局设置的分组展开动效回来了：点标题，内容从上往下长出来；收起时缩回去",
+            whatsNew = "· 对局页 AI 分析面板的展开动效补上了：点「展开」，选点开关从上往下长出来",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
