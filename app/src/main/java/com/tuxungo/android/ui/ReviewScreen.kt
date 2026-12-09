@@ -669,7 +669,7 @@ fun ReviewScreen(
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 Text(
                     "试下中（从第 $branchBasePly 手分叉，已试 ${branch.moves.size - branchBasePly} 手）",
-                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f)
                 )
                 TextButton(
@@ -683,7 +683,7 @@ fun ReviewScreen(
                 ) { Text("分享局面") }
             }
             if (branchInfo.isNotEmpty()) {
-                Text(branchInfo, fontSize = 13.sp, color = Color(0xFF2F7CF6))
+                Text(branchInfo, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6))
             }
             Spacer(modifier = Modifier.height(4.dp))
             Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
@@ -855,7 +855,7 @@ fun ReviewScreen(
             if (badgeNote.isNotEmpty()) {
                 Text(
                     text = badgeNote,
-                    fontSize = 13.sp,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = Color(0xFF37474F),
                     modifier = Modifier.padding(
                         horizontal = 4.dp, vertical = 2.dp
@@ -872,7 +872,7 @@ fun ReviewScreen(
                 )
                 Text(
                     "第 $ply / $totalMoves 手",
-                    fontSize = 14.sp,
+                    style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier
                         .weight(1f)
                         .padding(top = 10.dp, start = 10.dp)
@@ -995,7 +995,7 @@ fun ReviewScreen(
             }
             Text(
                 "第 $ply 手：${sideName}方胜率 ${fmtPct(wr)} · $leadText",
-                fontSize = 14.sp, fontWeight = FontWeight.SemiBold
+                style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold
             )
             if (ply < totalMoves) {
                 val best = turns?.getOrNull(ply)
@@ -1014,25 +1014,25 @@ fun ReviewScreen(
                     }
                     Text(
                         "AI 一选：$bestText · 实战：$actualText",
-                        fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     if (!best?.bestPv.isNullOrBlank() && ply < totalMoves) {
                         Text(
                             "棋盘上的虚影是 AI 一选之后的推荐变化",
-                            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
                 if (turns?.getOrNull(ply + 1)?.deliberate == true) {
                     Text(
                         "这一手是 AI 故意失误：稳赢时故意放的，已专门标记，不算恶手",
-                        fontSize = 13.sp, color = Color(0xFFC62828)
+                        style = MaterialTheme.typography.bodyMedium, color = Color(0xFFC62828)
                     )
                 }
                 if (turns?.getOrNull(ply + 1)?.vulgar == true) {
                     Text(
                         "这一手是 AI 故意俗手：中盘故意下的，看着自然、其实明显吃亏（胜率亏 15%～24%），已专门标记",
-                        fontSize = 13.sp, color = Color(0xFF1565C0)
+                        style = MaterialTheme.typography.bodyMedium, color = Color(0xFF1565C0)
                     )
                 }
                 decisiveMarks.firstOrNull {
@@ -1057,7 +1057,7 @@ fun ReviewScreen(
                     Text(
                         "这一手是「$markChar」· ${mark.reason.label}：" +
                             mark.reason.detail,
-                        fontSize = 13.sp, color = markColor
+                        style = MaterialTheme.typography.bodyMedium, color = markColor
                     )
                 }
             }
@@ -1110,7 +1110,7 @@ fun ReviewScreen(
                 Spacer(modifier = Modifier.padding(start = 8.dp))
                 Text(
                     "第 $ply 手时的地盘归属（按你的判断设置着色）",
-                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -1139,7 +1139,7 @@ fun ReviewScreen(
                     } else {
                         "白领先约 ${fmtNum(-s.lead)} 目"
                     },
-                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -1187,14 +1187,14 @@ fun ReviewScreen(
                                         "（${if (tpStone == Stone.BLACK) "黑" else "白"}），" +
                                         "黑方胜率 ${fmtPct(summary.turningBeforeBlack)}" +
                                         " → ${fmtPct(summary.turningAfterBlack)}",
-                                    fontSize = 13.sp
+                                    style = MaterialTheme.typography.bodyMedium
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                             }
                             if (summary.blunders.isEmpty()) {
                                 Text(
                                     text = "全场没有大恶手，双方发挥稳定。",
-                                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             } else {
                                 for (b in summary.blunders) {
@@ -1207,7 +1207,7 @@ fun ReviewScreen(
                                             } else {
                                                 ""
                                             } + "（点此跳转）",
-                                        fontSize = 13.sp,
+                                        style = MaterialTheme.typography.bodyMedium,
                                         color = Color(0xFFC62828),
                                         modifier = Modifier
                                             .clickable {
@@ -1223,7 +1223,7 @@ fun ReviewScreen(
                                     text = "AI 故意失误：第 $dm 手" +
                                         "（${if (current.moves[dm - 1].stone == Stone.BLACK) "黑" else "白"}" +
                                         "）——这一手是 AI 稳赢时故意放的，不算恶手（点此跳转）",
-                                    fontSize = 13.sp,
+                                    style = MaterialTheme.typography.bodyMedium,
                                     color = Color(0xFFC62828),
                                     modifier = Modifier
                                         .clickable {
@@ -1238,7 +1238,7 @@ fun ReviewScreen(
                                     text = "AI 故意俗手：第 $vm 手" +
                                         "（${if (current.moves[vm - 1].stone == Stone.BLACK) "黑" else "白"}" +
                                         "）——看着自然、其实明显吃亏的一手（点此跳转）",
-                                    fontSize = 13.sp,
+                                    style = MaterialTheme.typography.bodyMedium,
                                     color = Color(0xFF1565C0),
                                     modifier = Modifier
                                         .clickable {
@@ -1272,7 +1272,7 @@ fun ReviewScreen(
                                     text = "「$markChar」第 ${mark.moveNumber} 手" +
                                         "（${if (current.moves[mark.moveNumber - 1].stone == Stone.BLACK) "黑" else "白"}" +
                                         "）· ${mark.reason.label}：${mark.reason.detail}（点此跳转）",
-                                    fontSize = 13.sp,
+                                    style = MaterialTheme.typography.bodyMedium,
                                     color = markColor,
                                     modifier = Modifier
                                         .clickable {
@@ -1287,7 +1287,7 @@ fun ReviewScreen(
                                 text = "全场统计：黑方恶手 ${summary.blackBlunders} 次" +
                                     " · 白方恶手 ${summary.whiteBlunders} 次" +
                                     " · 妙手 ${summary.brilliantCount} 次",
-                                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -1302,7 +1302,7 @@ fun ReviewScreen(
                     )
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
-                        Text("正在补算缺失的手数…", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text("正在补算缺失的手数…", style = MaterialTheme.typography.titleMediumEmphasized)
                         Spacer(modifier = Modifier.height(8.dp))
                         LinearProgressIndicator(
                             progress = {
@@ -1317,7 +1317,7 @@ fun ReviewScreen(
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             "对局时已算好 ${statsMap.size} 手，只需补算 $progressTotal 手；已完成 $progressDone 手。补完会自动保存，下次打开直接看。",
-                            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -1331,9 +1331,9 @@ fun ReviewScreen(
                     )
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
-                        Text("分析没跑起来", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text("分析没跑起来", style = MaterialTheme.typography.titleMediumEmphasized)
                         Spacer(modifier = Modifier.height(6.dp))
-                        Text(errorText, fontSize = 12.sp, color = MaterialTheme.colorScheme.error)
+                        Text(errorText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                         Spacer(modifier = Modifier.height(10.dp))
                         OutlinedButton(onClick = {Haptics.click();  startAnalysis(60) }) { Text("重新分析") }
                     }
@@ -1348,11 +1348,11 @@ fun ReviewScreen(
                     )
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
-                        Text("这局棋还没有逐手数据", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text("这局棋还没有逐手数据", style = MaterialTheme.typography.titleMediumEmphasized)
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             "共需分析 ${missingTurns.size} 手（以后新打的对局会在对局时就偷偷算好，复盘秒开）。选一种分析方式：",
-                            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(modifier = Modifier.height(10.dp))
                         Button(
@@ -1384,11 +1384,11 @@ fun ReviewScreen(
                     )
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
-                        Text("这局还没有落子记录", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text("这局还没有落子记录", style = MaterialTheme.typography.titleMediumEmphasized)
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             "没法复盘，先去下一盘吧。",
-                            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -1406,16 +1406,16 @@ fun ReviewScreen(
             val sideName = if (perspective == Stone.BLACK) "黑" else "白"
             Text(
                 "本局纪录（${sideName}方）",
-                fontSize = 16.sp, fontWeight = FontWeight.SemiBold
+                style = MaterialTheme.typography.titleMediumEmphasized
             )
             Text(
                 "恶手 $blunders 个 · 妙手 $brilliants 个" +
                     (keyMark?.let { " · 全场波动最大：第 ${it.moveNumber} 手（${fmtDelta(it.deltaPercent)}）" } ?: ""),
-                fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(4.dp))
             if (sideMarks.isEmpty()) {
-                Text("这一方没有被标出的恶手或妙手。", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("这一方没有被标出的恶手或妙手。", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             for (mark in sideMarks.sortedByDescending { abs(it.deltaPercent) }) {
                 val (label, color) = when (mark.kind) {
@@ -1436,10 +1436,10 @@ fun ReviewScreen(
                             .size(10.dp)
                             .background(color, shape = androidx.compose.foundation.shape.CircleShape)
                     )
-                    Text(label, fontSize = 14.sp, color = color, fontWeight = FontWeight.SemiBold)
+                    Text(label, style = MaterialTheme.typography.bodyMedium, color = color, fontWeight = FontWeight.SemiBold)
                     Text(
                         " 第 ${mark.moveNumber} 手 · 胜率 ${fmtDelta(mark.deltaPercent)}",
-                        fontSize = 14.sp
+                        style = MaterialTheme.typography.bodyMedium
                     )
                     Spacer(modifier = Modifier.weight(1f))
                     TextButton(onClick = {Haptics.click();  ply = mark.moveNumber }) { Text("跳到这手") }
@@ -1447,7 +1447,7 @@ fun ReviewScreen(
             }
             Text(
                 "判定：胜率掉 15% 以上为恶手；下出 AI 一选、不亏，且这一选明显甩开其他候选（胜率拉开 5% 以上）才算妙手；全场胜率波动最大的一手为关键手。",
-                fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedButton(
@@ -1751,25 +1751,25 @@ private fun ChartLegend(
                 .size(width = 16.dp, height = 3.dp)
                 .background(Color(0xFFB03A2E))
         )
-        Text(" 胜率  ", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(" 胜率  ", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Box(
             modifier = Modifier
                 .size(width = 16.dp, height = 3.dp)
                 .background(Color(0xFFE6A817))
         )
-        Text(" 目差  ", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(" 目差  ", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Box(
             modifier = Modifier
                 .size(12.dp)
                 .background(Color(0xFF43A047).copy(alpha = 0.40f))
         )
-        Text(" 优势区 ≥75%  ", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(" 优势区 ≥75%  ", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Box(
             modifier = Modifier
                 .size(10.dp)
                 .background(Color(0xFF6A1B9A), shape = androidx.compose.foundation.shape.CircleShape)
         )
-        Text(" 当前手", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(" 当前手", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (showDeliberate) {
             Box(
                 modifier = Modifier
@@ -1777,7 +1777,7 @@ private fun ChartLegend(
                     .size(10.dp)
                     .background(Color(0xFFC62828), shape = androidx.compose.foundation.shape.CircleShape)
             )
-            Text(" AI 故意失误", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(" AI 故意失误", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (showVulgar) {
             Box(
@@ -1786,12 +1786,12 @@ private fun ChartLegend(
                     .size(10.dp)
                     .background(Color(0xFF1565C0), shape = androidx.compose.foundation.shape.CircleShape)
             )
-            Text(" AI 故意俗手", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(" AI 故意俗手", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
     Text(
         "按住曲线左右拖动，可以跳到任意一手",
-        fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
     )
 }
 
