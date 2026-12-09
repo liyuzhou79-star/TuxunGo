@@ -410,7 +410,7 @@ fun SetupScreen(
             Spacer(modifier = Modifier.height(8.dp))
             Box(modifier = Modifier.fillMaxWidth()) {
                 androidx.compose.material3.OutlinedButton(
-                    onClick = { rankMenuOpen = true },
+                    onClick = { Haptics.click(); rankMenuOpen = true },
                     shapes = ButtonDefaults.shapes(),
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("棋力：${com.tuxungo.android.engine.SideAiStore.rankLabel(aiRank)}") }
@@ -423,7 +423,9 @@ fun SetupScreen(
                             text = {
                                 Text(com.tuxungo.android.engine.SideAiStore.rankLabel(r))
                             },
+                            leadingIcon = if (r == aiRank) { { Icon(imageVector = Icons.Filled.Check, contentDescription = null) } } else null,
                             onClick = {
+                                Haptics.tick()
                                 rankMenuOpen = false
                                 aiRank = r
                             }

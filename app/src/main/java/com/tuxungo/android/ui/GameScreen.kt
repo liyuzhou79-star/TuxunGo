@@ -4015,7 +4015,7 @@ fun GameScreen(
             androidx.compose.foundation.layout.Box(modifier = Modifier.weight(1f)) {
                 OutlinedButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = { showMoreMenu = true },
+                    onClick = { Haptics.click(); showMoreMenu = true },
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("更多") }
                 androidx.compose.material3.DropdownMenu(
@@ -4025,6 +4025,7 @@ fun GameScreen(
                     androidx.compose.material3.DropdownMenuItem(
                         text = { Text("导出 SGF 棋谱") },
                         onClick = {
+                            Haptics.tick()
                             showMoreMenu = false
                             val sgf = Sgf.export(
                                 game,
@@ -4042,6 +4043,7 @@ fun GameScreen(
                     androidx.compose.material3.DropdownMenuItem(
                         text = { Text(if (boardFlipped) "恢复棋盘方向" else "翻转棋盘（白方视角）") },
                         onClick = {
+                            Haptics.tick()
                             showMoreMenu = false
                             boardFlipped = !boardFlipped
                             pendingPoint = null
@@ -4058,6 +4060,7 @@ fun GameScreen(
                             )
                         },
                         onClick = {
+                            Haptics.tick()
                             showMoreMenu = false
                             refereeEnabled = !refereeEnabled
                             SettingsStore.save(
@@ -5237,7 +5240,7 @@ private fun AiSideSection(
                 Box(modifier = Modifier.fillMaxWidth()) {
                     OutlinedButton(
                         shapes = ButtonDefaults.shapes(),
-                        onClick = { expanded = true },
+                        onClick = { Haptics.click(); expanded = true },
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
@@ -5263,7 +5266,9 @@ private fun AiSideSection(
                                         }
                                     )
                                 },
+                                leadingIcon = if (m.id == cfg.modelId) { { Icon(imageVector = Icons.Filled.Check, contentDescription = null) } } else null,
                                 onClick = {
+                                    Haptics.tick()
                                     expanded = false
                                     if (needsDownload) {
                                         onDownloadStrong()
@@ -5319,7 +5324,7 @@ private fun AiSideSection(
                 Box(modifier = Modifier.fillMaxWidth()) {
                     OutlinedButton(
                         shapes = ButtonDefaults.shapes(),
-                        onClick = { rankExpanded = true },
+                        onClick = { Haptics.click(); rankExpanded = true },
                         modifier = Modifier.fillMaxWidth(),
                         enabled = humanInstalled
                     ) {
@@ -5332,7 +5337,9 @@ private fun AiSideSection(
                         for (r in SideAiStore.RANKS) {
                             androidx.compose.material3.DropdownMenuItem(
                                 text = { Text(SideAiStore.rankLabel(r)) },
+                                leadingIcon = if (r == cfg.rank) { { Icon(imageVector = Icons.Filled.Check, contentDescription = null) } } else null,
                                 onClick = {
+                                    Haptics.tick()
                                     rankExpanded = false
                                     onCfgChange(cfg.copy(rank = r))
                                 }

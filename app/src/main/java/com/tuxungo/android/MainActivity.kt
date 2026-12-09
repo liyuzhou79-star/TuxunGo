@@ -562,7 +562,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 设置里加了「崩溃记录」：闪退后自动留一份记录，下次打开 App 自动复制到剪贴板\n· 记录只存在本机，不上传；点开能看全文、能复制、能清空",
+            whatsNew = "· 下拉菜单按官方 M3E 样式核了一遍：模型和棋力定级的菜单里，当前选中的那一项前面有打勾\n· 点菜单里的每一项轻震一下，点开菜单的按钮也有轻震",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
