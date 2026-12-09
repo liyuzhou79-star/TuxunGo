@@ -899,10 +899,24 @@ private fun SetupSection(
             modifier = Modifier.rotate(arrowRotation)
         )
     }
-    // 2.89.0：不用 AnimatedVisibility 的高度动画展开——ButtonGroup 在
-    // 变化中的高度里量尺寸是闪退疑点；改成直接出内容，排版条件和进页
-    // 面时完全一样。
-    if (expanded) {
+    // 3.0.4：展开动效回来了——2.89.0 拿掉它是为了避嫌，但 2.99.0
+    // 定罪闪退是 ButtonGroup 溢出量测的 minWidth 问题，和高度动画
+    // 没关系；7 个组包了 Box，动画里量尺寸也不会崩。动效照对局页
+    // MiniTrend 那套：进 220ms 展开＋180ms 淡入，出 180ms 收缩＋
+    // 120ms 淡出。
+    androidx.compose.animation.AnimatedVisibility(
+        visible = expanded,
+        enter = androidx.compose.animation.expandVertically(
+            animationSpec = androidx.compose.animation.core.tween(220)
+        ) + androidx.compose.animation.fadeIn(
+            animationSpec = androidx.compose.animation.core.tween(180)
+        ),
+        exit = androidx.compose.animation.shrinkVertically(
+            animationSpec = androidx.compose.animation.core.tween(180)
+        ) + androidx.compose.animation.fadeOut(
+            animationSpec = androidx.compose.animation.core.tween(120)
+        )
+    ) {
         Column {
             Spacer(modifier = Modifier.height(6.dp))
             content()

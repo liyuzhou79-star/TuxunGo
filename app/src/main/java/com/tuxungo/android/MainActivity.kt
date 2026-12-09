@@ -566,7 +566,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 回首页的滑动方向修了：按返回时首页从左边滑回来，像后退；进二级页还是从右边滑入",
+            whatsNew = "· 对局设置的分组展开动效回来了：点标题，内容从上往下长出来；收起时缩回去",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
