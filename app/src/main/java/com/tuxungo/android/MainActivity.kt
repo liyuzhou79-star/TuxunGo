@@ -550,7 +550,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 按压回弹统一：主按钮、导航卡、菜单卡、模式卡全走同一套 0.97 按压＋弹簧回弹，之前各写各的按压、有的还不会弹\n· 主按钮按下仍缩到 0.97、松手弹回；渐变、描边、选中态、圆角原样不动",
+            whatsNew = "· 分析中／判断中按钮里的转圈换成 M3E 的 LoadingIndicator，大小和位置原样\n· 「AI 思考中」的蓝色转圈和跳点原样不动；棋盘、棋子、徽章原样不动",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
