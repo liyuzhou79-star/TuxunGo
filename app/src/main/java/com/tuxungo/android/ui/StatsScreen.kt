@@ -181,6 +181,8 @@ fun StatsScreen(onBack: () -> Unit) {
                     Text(text = "最近对局手数", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
                     val maxMoves = recent.maxOf { it.moves.size }.coerceAtLeast(1)
+                    val barReveal = remember { Animatable(0f) }
+                    LaunchedEffect(Unit) { barReveal.animateTo(1f, tween(600)) }
                     Canvas(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -189,7 +191,7 @@ fun StatsScreen(onBack: () -> Unit) {
                         val gap = 4.dp.toPx()
                         val barW = (size.width - gap * (recent.size - 1)) / recent.size
                         recent.forEachIndexed { i, g ->
-                            val h = size.height * g.moves.size / maxMoves
+                            val h = size.height * g.moves.size / maxMoves * barReveal.value
                             drawRect(
                                 color = Color(0xFF607D8B),
                                 topLeft = Offset(i * (barW + gap), size.height - h),
