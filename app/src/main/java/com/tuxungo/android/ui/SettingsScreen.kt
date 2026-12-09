@@ -30,6 +30,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material3.Slider
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material.icons.Icons
@@ -137,10 +139,19 @@ fun SettingsScreen(
 
     // 3.0.21: Beta 样子——Scaffold＋顶栏：首页大顶栏，子页
     // TopAppBar＋返回箭头；内容左右 16dp、上下 12／32dp。
+    // 3.1.7: home LargeTopAppBar collapses on scroll; sub-page
+    // TopAppBar hides on scroll down and returns on scroll up
+    // (enterAlways, so the back arrow is never far away).
+    val homeScrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val subScrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
+        modifier = Modifier
+            .nestedScroll(homeScrollBehavior.nestedScrollConnection)
+            .nestedScroll(subScrollBehavior.nestedScrollConnection),
         topBar = {
             if (page == "home") {
                 LargeTopAppBar(
+                    scrollBehavior = homeScrollBehavior,
                     title = {
                         Column {
                             Text(
@@ -156,6 +167,7 @@ fun SettingsScreen(
                 )
             } else {
                 TopAppBar(
+                    scrollBehavior = subScrollBehavior,
                     title = {
                         Text(
                             pageTitle,
