@@ -33,6 +33,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import androidx.compose.ui.tooling.preview.Preview
 import com.tuxungo.android.go.Move
+import com.tuxungo.android.go.Stone
 import com.tuxungo.android.ui.CrashLog
 import com.tuxungo.android.ui.EditScreen
 import com.tuxungo.android.ui.GameConfig
