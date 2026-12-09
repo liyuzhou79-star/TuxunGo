@@ -22,16 +22,20 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material.icons.Icons
+import androidx.activity.compose.BackHandler
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -206,24 +210,51 @@ fun SetupScreen(
     val configSummary = modeLabel + " · ${width}×${height} · " +
         if (clockMinutes > 0) "${clockMinutes} 分钟" else "不限时"
 
+    // 3.0.20: 详细页的手势补洞——3.0.18 只管了 MainActivity 层，
+    // 这个内部状态没接，手势在详细页会被全局 handler 吃掉、
+    // 什么都不发生；这里接住，先回首页态。
+    BackHandler(enabled = showDetail) { Haptics.click(); showDetail = false }
     // 3.0.19: Beta 样子——Scaffold＋大顶栏（大标题＋副标题），内容
     // 左右 16dp、上下 12／32dp，卡间距 12dp。
+    // 3.0.20: 顶栏随状态换——详细页是 TopAppBar＋返回箭头，
+    // 首页态保持 LargeTopAppBar。
     Scaffold(
         topBar = {
-            LargeTopAppBar(
-                title = {
-                    Column {
+            if (showDetail) {
+                TopAppBar(
+                    title = {
                         Text(
-                            "TuxunGo",
-                            style = MaterialTheme.typography.headlineLargeEmphasized
+                            "对局设置",
+                            style = MaterialTheme.typography.titleLargeEmphasized
                         )
-                        Text(
-                            "免费开源的围棋对弈与 AI 分析",
-                            style = MaterialTheme.typography.bodyMedium
-                        )
+                    },
+                    navigationIcon = {
+                        IconButton(
+                            onClick = { Haptics.click(); showDetail = false }
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = "返回"
+                            )
+                        }
                     }
-                }
-            )
+                )
+            } else {
+                LargeTopAppBar(
+                    title = {
+                        Column {
+                            Text(
+                                "TuxunGo",
+                                style = MaterialTheme.typography.headlineLargeEmphasized
+                            )
+                            Text(
+                                "免费开源的围棋对弈与 AI 分析",
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        }
+                    }
+                )
+            }
         }
     ) { padding ->
     Column(
@@ -298,22 +329,14 @@ fun SetupScreen(
         Spacer(modifier = Modifier.height(12.dp))
 
         if (showDetail) {
-        M3eEnter(0) {
-        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-            TextButton(
-                onClick = {Haptics.click();  showDetail = false },
-                shapes = ButtonDefaults.shapes()
-            ) { Text("‹ 返回", fontSize = 15.sp) }
-            Text(
-                text = "对局设置",
-                style = MaterialTheme.typography.titleLarge
-            )
-        }
-        }
-        Spacer(modifier = Modifier.height(8.dp))
         M3eEnter(1) {
-        GameCard(
-            modifier = Modifier.fillMaxWidth()
+        // 3.0.20: 详细页的组一张卡——surfaceContainer 底、large 形状。
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
         ) {
         Column(modifier = Modifier.padding(16.dp)) {
         SetupSection(title = "对弈模式", expanded = secMode, onToggle = { secMode = !secMode }) {
@@ -521,8 +544,17 @@ fun SetupScreen(
             )
         }
         }
-        Spacer(modifier = Modifier.height(16.dp))
-
+        }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
         SetupSection(title = "用时（棋钟）", expanded = secClock, onToggle = { secClock = !secClock }) {
         Box(modifier = Modifier.fillMaxWidth()) {
             androidx.compose.material3.ButtonGroup(
@@ -590,8 +622,17 @@ fun SetupScreen(
             )
         }
         }
-        Spacer(modifier = Modifier.height(16.dp))
-
+        }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
         SetupSection(title = "棋盘大小", expanded = secBoard, onToggle = { secBoard = !secBoard }) {
         Box(modifier = Modifier.fillMaxWidth()) {
             androidx.compose.material3.ButtonGroup(
@@ -657,8 +698,17 @@ fun SetupScreen(
             else MaterialTheme.colorScheme.error
         )
         }
-        Spacer(modifier = Modifier.height(16.dp))
-
+        }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
         SetupSection(title = "让子与贴目", expanded = secHandicap, onToggle = { secHandicap = !secHandicap }) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             androidx.compose.material3.OutlinedTextField(
@@ -701,14 +751,21 @@ fun SetupScreen(
             M3eEnter(2) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.large
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text(text = "猜先（随机）", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        text = "猜先（随机）",
+                        style = MaterialTheme.typography.titleMediumEmphasized
+                    )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "不用真的抓子猜单双：点一下，黑白立刻随机分好，开局直接生效。",
-                        fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     androidx.compose.material3.OutlinedButton(
@@ -943,8 +1000,7 @@ private fun SetupSection(
     ) {
         Text(
             text = title,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
+            style = MaterialTheme.typography.titleMediumEmphasized,
             modifier = Modifier.weight(1f)
         )
         Icon(
