@@ -1276,8 +1276,15 @@ fun ReviewScreen(
                 }
             }
             errorText.isNotEmpty() -> {
-                Text(errorText, fontSize = 13.sp, color = Color(0xFFB3261E))
-                OutlinedButton(onClick = {Haptics.click();  startAnalysis(60) }) { Text("重新分析") }
+                GameCard(modifier = Modifier.fillMaxWidth()) {
+                    Column(modifier = Modifier.padding(14.dp)) {
+                        Text("分析没跑起来", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(errorText, fontSize = 12.sp, color = Color(0xFFB3261E))
+                        Spacer(modifier = Modifier.height(10.dp))
+                        OutlinedButton(onClick = {Haptics.click();  startAnalysis(60) }) { Text("重新分析") }
+                    }
+                }
             }
             missingTurns.size > 30 -> {
                 GameCard(modifier = Modifier.fillMaxWidth()) {
@@ -1310,7 +1317,16 @@ fun ReviewScreen(
                 }
             }
             totalMoves == 0 -> {
-                Text("这局还没有落子记录，没法复盘。", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                GameCard(modifier = Modifier.fillMaxWidth()) {
+                    Column(modifier = Modifier.padding(14.dp)) {
+                        Text("这局还没有落子记录", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            "没法复盘，先去下一盘吧。",
+                            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
             }
         }
 

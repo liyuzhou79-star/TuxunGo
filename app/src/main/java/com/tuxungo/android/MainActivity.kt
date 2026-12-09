@@ -562,7 +562,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 震动补全了：现在全 App 每个按钮、每个选项点下去都有轻震，之前只有一部分有\n· 关掉设置里的「震动反馈」总开关，全部静默",
+            whatsNew = "· 复盘页最后两处裸文字收进卡片了：零手数的对局和分析报错，现在都是一张正经卡片",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
