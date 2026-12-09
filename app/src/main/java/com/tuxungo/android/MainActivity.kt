@@ -36,6 +36,7 @@ import com.tuxungo.android.go.Move
 import com.tuxungo.android.ui.EditScreen
 import com.tuxungo.android.ui.GameConfig
 import com.tuxungo.android.ui.GameScreen
+import com.tuxungo.android.ui.Haptics
 import com.tuxungo.android.ui.LibraryScreen
 import com.tuxungo.android.ui.ModelsScreen
 import com.tuxungo.android.ui.OnboardingScreen
@@ -161,6 +162,9 @@ private val IndigoDarkColors = darkColorScheme(
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 震动唯一入口：初始化马达，按「震动反馈」总开关同步一次。
+        Haptics.init(this)
+        Haptics.enabled = SettingsStore.load(this).vibrationEnabled
         // Full-screen gesture navigation: draw edge to edge with
         // transparent system bars (icon brightness follows the
         // active light/dark appearance via a SideEffect in the
@@ -550,7 +554,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 设置页 14 个开关、对局页 6 个开关，打开时拇指里都有打勾了\n· 其余全部原样；棋盘、棋子、徽章原样不动",
+            whatsNew = "· 全 App 震动统一成一个入口：点主按钮、拨开关、选胶囊、落子提子都有轻震\n· 「落子震动」改名「震动反馈」，关掉后全部震动都停",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false

@@ -111,7 +111,7 @@ fun GameButton(
                 interactionSource = interaction,
                 indication = null,
                 enabled = enabled,
-                onClick = onClick
+                onClick = { Haptics.click(); onClick() }
             )
             .padding(vertical = 13.dp, horizontal = 16.dp),
         contentAlignment = Alignment.Center

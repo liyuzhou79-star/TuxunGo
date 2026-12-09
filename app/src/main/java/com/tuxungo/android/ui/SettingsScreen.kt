@@ -73,6 +73,7 @@ fun SettingsScreen(
     fun update(next: AppSettings) {
         settings = next
         SettingsStore.save(context, next)
+        Haptics.enabled = next.vibrationEnabled
     }
 
     // Settings are grouped into sub-pages so the screen is not one
@@ -189,7 +190,7 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.confirmMove,
-                onCheckedChange = { update(settings.copy(confirmMove = it)) },
+                onCheckedChange = { Haptics.tick(); update(settings.copy(confirmMove = it)) },
                 thumbContent = if (settings.confirmMove) {
                     {
                         Icon(
@@ -215,7 +216,7 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.showCoordinates,
-                onCheckedChange = { update(settings.copy(showCoordinates = it)) },
+                onCheckedChange = { Haptics.tick(); update(settings.copy(showCoordinates = it)) },
                 thumbContent = if (settings.showCoordinates) {
                     {
                         Icon(
@@ -241,7 +242,7 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.boardFill,
-                onCheckedChange = { update(settings.copy(boardFill = it)) },
+                onCheckedChange = { Haptics.tick(); update(settings.copy(boardFill = it)) },
                 thumbContent = if (settings.boardFill) {
                     {
                         Icon(
@@ -267,7 +268,7 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.magnifier,
-                onCheckedChange = { update(settings.copy(magnifier = it)) },
+                onCheckedChange = { Haptics.tick(); update(settings.copy(magnifier = it)) },
                 thumbContent = if (settings.magnifier) {
                     {
                         Icon(
@@ -293,7 +294,7 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.showMoveNumbers,
-                onCheckedChange = { update(settings.copy(showMoveNumbers = it)) },
+                onCheckedChange = { Haptics.tick(); update(settings.copy(showMoveNumbers = it)) },
                 thumbContent = if (settings.showMoveNumbers) {
                     {
                         Icon(
@@ -319,7 +320,7 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.keepScreenOn,
-                onCheckedChange = { update(settings.copy(keepScreenOn = it)) },
+                onCheckedChange = { Haptics.tick(); update(settings.copy(keepScreenOn = it)) },
                 thumbContent = if (settings.keepScreenOn) {
                     {
                         Icon(
@@ -345,7 +346,7 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.refereeEnabled,
-                onCheckedChange = { update(settings.copy(refereeEnabled = it)) },
+                onCheckedChange = { Haptics.tick(); update(settings.copy(refereeEnabled = it)) },
                 thumbContent = if (settings.refereeEnabled) {
                     {
                         Icon(
@@ -374,7 +375,7 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.aiBlunders,
-                onCheckedChange = { update(settings.copy(aiBlunders = it)) },
+                onCheckedChange = { Haptics.tick(); update(settings.copy(aiBlunders = it)) },
                 thumbContent = if (settings.aiBlunders) {
                     {
                         Icon(
@@ -400,7 +401,7 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.autoSaveImage,
-                onCheckedChange = { update(settings.copy(autoSaveImage = it)) },
+                onCheckedChange = { Haptics.tick(); update(settings.copy(autoSaveImage = it)) },
                 thumbContent = if (settings.autoSaveImage) {
                     {
                         Icon(
@@ -537,7 +538,7 @@ fun SettingsScreen(
             Text(text = "开启音效", fontSize = 15.sp)
             Switch(
                 checked = settings.soundEnabled,
-                onCheckedChange = { update(settings.copy(soundEnabled = it)) },
+                onCheckedChange = { Haptics.tick(); update(settings.copy(soundEnabled = it)) },
                 thumbContent = if (settings.soundEnabled) {
                     {
                         Icon(
@@ -558,12 +559,12 @@ fun SettingsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column {
-                Text(text = "落子震动", fontSize = 15.sp)
-                Text(text = "落子时轻震一下，提子时震两下", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "震动反馈", fontSize = 15.sp)
+                Text(text = "落子、提子、按钮、开关都有轻震", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.vibrationEnabled,
-                onCheckedChange = { update(settings.copy(vibrationEnabled = it)) },
+                onCheckedChange = { Haptics.tick(); update(settings.copy(vibrationEnabled = it)) },
                 thumbContent = if (settings.vibrationEnabled) {
                     {
                         Icon(
@@ -742,7 +743,7 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.judgeShowDetail,
-                onCheckedChange = { update(settings.copy(judgeShowDetail = it)) },
+                onCheckedChange = { Haptics.tick(); update(settings.copy(judgeShowDetail = it)) },
                 thumbContent = if (settings.judgeShowDetail) {
                     {
                         Icon(
@@ -768,7 +769,7 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.judgeShowBar,
-                onCheckedChange = { update(settings.copy(judgeShowBar = it)) },
+                onCheckedChange = { Haptics.tick(); update(settings.copy(judgeShowBar = it)) },
                 thumbContent = if (settings.judgeShowBar) {
                     {
                         Icon(
@@ -794,7 +795,7 @@ fun SettingsScreen(
             }
             Switch(
                 checked = settings.judgeShowConfidence,
-                onCheckedChange = { update(settings.copy(judgeShowConfidence = it)) },
+                onCheckedChange = { Haptics.tick(); update(settings.copy(judgeShowConfidence = it)) },
                 thumbContent = if (settings.judgeShowConfidence) {
                     {
                         Icon(

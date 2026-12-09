@@ -348,29 +348,12 @@ fun GameScreen(
         soundPool.play(ids.random(), 0.9f, 0.9f, 1, 0, rate)
     }
 
-    val vibrator = remember {
-        if (android.os.Build.VERSION.SDK_INT >= 31) {
-            (context.getSystemService(android.content.Context.VIBRATOR_MANAGER_SERVICE)
-                as android.os.VibratorManager).defaultVibrator
-        } else {
-            @Suppress("DEPRECATION")
-            context.getSystemService(android.content.Context.VIBRATOR_SERVICE) as android.os.Vibrator
-        }
-    }
-
+    // 落子／提子震动走全 App 唯一入口 Haptics（时长原样，振幅走强度映射）。
     fun vibrateMove(wasCapture: Boolean) {
-        if (!settings.vibrationEnabled) return
-        try {
-            if (wasCapture) {
-                vibrator.vibrate(
-                    android.os.VibrationEffect.createWaveform(longArrayOf(0, 16, 45, 16), -1)
-                )
-            } else {
-                vibrator.vibrate(
-                    android.os.VibrationEffect.createOneShot(16, android.os.VibrationEffect.DEFAULT_AMPLITUDE)
-                )
-            }
-        } catch (_: Exception) {
+        if (wasCapture) {
+            Haptics.waveform(longArrayOf(0, 16, 45, 16))
+        } else {
+            Haptics.oneShot(16)
         }
     }
 
@@ -3494,7 +3477,7 @@ fun GameScreen(
                     Text(text = "连续分析", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Switch(
                         checked = continuousAnalysis,
-                        onCheckedChange = { continuousAnalysis = it },
+                        onCheckedChange = { Haptics.tick(); continuousAnalysis = it },
                         thumbContent = if (continuousAnalysis) {
                             {
                                 Icon(
@@ -4161,6 +4144,7 @@ fun GameScreen(
                         Switch(
                             checked = refereeEnabled,
                             onCheckedChange = {
+                                Haptics.tick()
                                 refereeEnabled = it
                                 SettingsStore.save(
                                     context,
@@ -4210,6 +4194,7 @@ fun GameScreen(
                         Switch(
                             checked = aiBlunders,
                             onCheckedChange = {
+                                Haptics.tick()
                                 aiBlunders = it
                                 SettingsStore.save(
                                     context,
@@ -5215,19 +5200,21 @@ private fun AiSideSection(
                 )
                 Text(text = "AI 托管", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(modifier = Modifier.padding(start = 6.dp))
-                Switch(checked = takenOver, onCheckedChange = onToggle,
-thumbContent = if (takenOver) {
-    {
-        Icon(
-            imageVector = Icons.Filled.Check,
-            contentDescription = null,
-            modifier = Modifier.size(SwitchDefaults.IconSize)
-        )
-    }
-} else {
-    null
-}
-)
+                Switch(
+                    checked = takenOver,
+                    onCheckedChange = { Haptics.tick(); onToggle(it) },
+                    thumbContent = if (takenOver) {
+                        {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null,
+                                modifier = Modifier.size(SwitchDefaults.IconSize)
+                            )
+                        }
+                    } else {
+                        null
+                    }
+                )
             }
             if (takenOver) {
                 Spacer(modifier = Modifier.height(8.dp))
@@ -5366,7 +5353,7 @@ thumbContent = if (takenOver) {
                     Switch(
                         checked = cfg.humanLike && humanInstalled && cfg.rank == "max",
                         enabled = humanInstalled && cfg.rank == "max",
-                        onCheckedChange = { onCfgChange(cfg.copy(humanLike = it)) },
+                        onCheckedChange = { Haptics.tick(); onCfgChange(cfg.copy(humanLike = it)) },
                         thumbContent = if (cfg.humanLike && humanInstalled && cfg.rank == "max") {
                             {
                                 Icon(
@@ -5395,7 +5382,7 @@ thumbContent = if (takenOver) {
                     }
                     Switch(
                         checked = cfg.vulgar,
-                        onCheckedChange = { onCfgChange(cfg.copy(vulgar = it)) },
+                        onCheckedChange = { Haptics.tick(); onCfgChange(cfg.copy(vulgar = it)) },
                         thumbContent = if (cfg.vulgar) {
                             {
                                 Icon(

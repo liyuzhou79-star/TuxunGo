@@ -272,17 +272,17 @@ fun SetupScreen(
             toggleableItem(
                 checked = mode == GameMode.PVP,
                 label = "人对人",
-                onCheckedChange = { if (it) mode = GameMode.PVP }
+                onCheckedChange = { if (it) { Haptics.tick(); mode = GameMode.PVP } }
             )
             toggleableItem(
                 checked = mode == GameMode.PVE,
                 label = "人对 AI",
-                onCheckedChange = { if (it) mode = GameMode.PVE }
+                onCheckedChange = { if (it) { Haptics.tick(); mode = GameMode.PVE } }
             )
             toggleableItem(
                 checked = mode == GameMode.EVE,
                 label = "AI 对 AI",
-                onCheckedChange = { if (it) mode = GameMode.EVE }
+                onCheckedChange = { if (it) { Haptics.tick(); mode = GameMode.EVE } }
             )
         }
         Spacer(modifier = Modifier.height(6.dp))
@@ -315,7 +315,7 @@ fun SetupScreen(
             }
             Switch(
                         checked = focusMode,
-                        onCheckedChange = { focusMode = it },
+                        onCheckedChange = { Haptics.tick(); focusMode = it },
                         thumbContent = if (focusMode) {
                             {
                                 Icon(
@@ -343,7 +343,7 @@ fun SetupScreen(
             }
             Switch(
                         checked = oneColor,
-                        onCheckedChange = { oneColor = it },
+                        onCheckedChange = { Haptics.tick(); oneColor = it },
                         thumbContent = if (oneColor) {
                             {
                                 Icon(
@@ -369,12 +369,12 @@ fun SetupScreen(
                 toggleableItem(
                     checked = humanStone == com.tuxungo.android.go.Stone.BLACK,
                     label = "执黑",
-                    onCheckedChange = { if (it) humanStone = com.tuxungo.android.go.Stone.BLACK }
+                    onCheckedChange = { if (it) { Haptics.tick(); humanStone = com.tuxungo.android.go.Stone.BLACK } }
                 )
                 toggleableItem(
                     checked = humanStone == com.tuxungo.android.go.Stone.WHITE,
                     label = "执白",
-                    onCheckedChange = { if (it) humanStone = com.tuxungo.android.go.Stone.WHITE }
+                    onCheckedChange = { if (it) { Haptics.tick(); humanStone = com.tuxungo.android.go.Stone.WHITE } }
                 )
             }
             Spacer(modifier = Modifier.height(12.dp))
@@ -387,17 +387,17 @@ fun SetupScreen(
                 toggleableItem(
                     checked = aiVisits == 50,
                     label = "简单",
-                    onCheckedChange = { if (it) aiVisits = 50 }
+                    onCheckedChange = { if (it) { Haptics.tick(); aiVisits = 50 } }
                 )
                 toggleableItem(
                     checked = aiVisits == 200,
                     label = "中等",
-                    onCheckedChange = { if (it) aiVisits = 200 }
+                    onCheckedChange = { if (it) { Haptics.tick(); aiVisits = 200 } }
                 )
                 toggleableItem(
                     checked = aiVisits == 800,
                     label = "困难",
-                    onCheckedChange = { if (it) aiVisits = 800 }
+                    onCheckedChange = { if (it) { Haptics.tick(); aiVisits = 800 } }
                 )
             }
             Spacer(modifier = Modifier.height(12.dp))
@@ -443,17 +443,17 @@ fun SetupScreen(
                 toggleableItem(
                     checked = seriesTarget == 0,
                     label = "不开启",
-                    onCheckedChange = { if (it) seriesTarget = 0 }
+                    onCheckedChange = { if (it) { Haptics.tick(); seriesTarget = 0 } }
                 )
                 toggleableItem(
                     checked = seriesTarget == 2,
                     label = "三局两胜",
-                    onCheckedChange = { if (it) seriesTarget = 2 }
+                    onCheckedChange = { if (it) { Haptics.tick(); seriesTarget = 2 } }
                 )
                 toggleableItem(
                     checked = seriesTarget == 3,
                     label = "五局三胜",
-                    onCheckedChange = { if (it) seriesTarget = 3 }
+                    onCheckedChange = { if (it) { Haptics.tick(); seriesTarget = 3 } }
                 )
             }
             Spacer(modifier = Modifier.height(6.dp))
@@ -480,32 +480,32 @@ fun SetupScreen(
             toggleableItem(
                 checked = clockMinutes == 0,
                 label = "不限时",
-                onCheckedChange = { if (it) clockMinutes = 0 }
+                onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 0 } }
             )
             toggleableItem(
                 checked = clockMinutes == 5,
                 label = "5 分钟",
-                onCheckedChange = { if (it) clockMinutes = 5 }
+                onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 5 } }
             )
             toggleableItem(
                 checked = clockMinutes == 10,
                 label = "10 分钟",
-                onCheckedChange = { if (it) clockMinutes = 10 }
+                onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 10 } }
             )
             toggleableItem(
                 checked = clockMinutes == 20,
                 label = "20 分钟",
-                onCheckedChange = { if (it) clockMinutes = 20 }
+                onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 20 } }
             )
             toggleableItem(
                 checked = clockMinutes == 30,
                 label = "30 分钟",
-                onCheckedChange = { if (it) clockMinutes = 30 }
+                onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 30 } }
             )
             toggleableItem(
                 checked = clockMinutes == 60,
                 label = "60 分钟",
-                onCheckedChange = { if (it) clockMinutes = 60 }
+                onCheckedChange = { if (it) { Haptics.tick(); clockMinutes = 60 } }
             )
         }
         if (clockMinutes > 0) {
@@ -523,7 +523,7 @@ fun SetupScreen(
                         toggleableItem(
                             checked = byoyomiPeriods == n,
                             label = "$n 次",
-                            onCheckedChange = { if (it) byoyomiPeriods = n }
+                            onCheckedChange = { if (it) { Haptics.tick(); byoyomiPeriods = n } }
                         )
                     }
                 }
@@ -545,22 +545,22 @@ fun SetupScreen(
             toggleableItem(
                 checked = width == 19 && height == 19,
                 label = "19×19",
-                onCheckedChange = { if (it) { width = 19; height = 19 } }
+                onCheckedChange = { if (it) { Haptics.tick(); { width = 19; height = 19 } } }
             )
             toggleableItem(
                 checked = width == 13 && height == 13,
                 label = "13×13",
-                onCheckedChange = { if (it) { width = 13; height = 13 } }
+                onCheckedChange = { if (it) { Haptics.tick(); { width = 13; height = 13 } } }
             )
             toggleableItem(
                 checked = width == 9 && height == 9,
                 label = "9×9",
-                onCheckedChange = { if (it) { width = 9; height = 9 } }
+                onCheckedChange = { if (it) { Haptics.tick(); { width = 9; height = 9 } } }
             )
             toggleableItem(
                 checked = width == 13 && height == 9,
                 label = "13×9",
-                onCheckedChange = { if (it) { width = 13; height = 9 } }
+                onCheckedChange = { if (it) { Haptics.tick(); { width = 13; height = 9 } } }
             )
         }
         Spacer(modifier = Modifier.height(12.dp))

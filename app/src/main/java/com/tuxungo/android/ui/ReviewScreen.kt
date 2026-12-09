@@ -143,19 +143,6 @@ fun ReviewScreen(
     androidx.compose.runtime.DisposableEffect(Unit) {
         onDispose { scrubPool.release() }
     }
-    val scrubVibrator = remember {
-        if (android.os.Build.VERSION.SDK_INT >= 31) {
-            val vm = context.getSystemService(
-                android.os.VibratorManager::class.java
-            )
-            vm?.defaultVibrator
-        } else {
-            @Suppress("DEPRECATION")
-            context.getSystemService(android.content.Context.VIBRATOR_SERVICE)
-                as? android.os.Vibrator
-        }
-    }
-
     fun scrubTo(newPly: Int) {
         if (newPly == ply) return
         ply = newPly
@@ -165,14 +152,7 @@ fun ReviewScreen(
                 1.15f + kotlin.random.Random.nextFloat() * 0.1f
             )
         }
-        if (settings.vibrationEnabled) {
-            scrubVibrator?.vibrate(
-                android.os.VibrationEffect.createOneShot(
-                    12,
-                    android.os.VibrationEffect.DEFAULT_AMPLITUDE
-                )
-            )
-        }
+        Haptics.oneShot(12)
     }
     // Branch ("what-if") exploration: a scratch game forked at the
     // current ply. The main line is never touched.

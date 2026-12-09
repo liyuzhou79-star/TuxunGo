@@ -71,16 +71,6 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
         SettingsStore.placeSoundResList(settings.placeSound)
             .map { soundPool.load(context, it, 1) }
     }
-    val vibrator = remember {
-        if (android.os.Build.VERSION.SDK_INT >= 31) {
-            (context.getSystemService(android.content.Context.VIBRATOR_MANAGER_SERVICE)
-                as android.os.VibratorManager).defaultVibrator
-        } else {
-            @Suppress("DEPRECATION")
-            context.getSystemService(android.content.Context.VIBRATOR_SERVICE)
-                as android.os.Vibrator
-        }
-    }
     DisposableEffect(Unit) {
         onDispose { soundPool.release() }
     }
@@ -91,15 +81,7 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
     }
 
     fun buzz() {
-        if (!settings.vibrationEnabled) return
-        try {
-            vibrator.vibrate(
-                android.os.VibrationEffect.createOneShot(
-                    60, android.os.VibrationEffect.DEFAULT_AMPLITUDE
-                )
-            )
-        } catch (_: Exception) {
-        }
+        Haptics.oneShot(60)
     }
 
     // ---- Clock state ----
