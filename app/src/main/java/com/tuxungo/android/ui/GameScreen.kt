@@ -2936,7 +2936,7 @@ fun GameScreen(
             } else if (!focusMode) {
                 Text(
                     text = "形势：等待分析…",
-                    fontSize = 12.sp, color = Color.LightGray
+                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -3982,7 +3982,7 @@ fun GameScreen(
                                 .verticalScroll(feedScroll)
                         ) {
                             feedLines.takeLast(40).forEach { line ->
-                                Text(line, fontSize = 12.5.sp, color = Color(0xFF444444))
+                                Text(line, fontSize = 12.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }

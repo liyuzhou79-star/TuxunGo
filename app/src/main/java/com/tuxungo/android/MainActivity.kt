@@ -562,7 +562,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 下拉菜单按官方 M3E 样式核了一遍：模型和棋力定级的菜单里，当前选中的那一项前面有打勾\n· 点菜单里的每一项轻震一下，点开菜单的按钮也有轻震",
+            whatsNew = "· 深色模式修了三处看不清的灰色：对局页走子记录、「形势：等待分析…」那行、棋谱库加载时的占位条\n· 现在都跟主题走，深色浅色都清楚",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false

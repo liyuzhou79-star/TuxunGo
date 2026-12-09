@@ -958,7 +958,7 @@ private fun SkeletonCards() {
                             .fillMaxWidth(0.55f)
                             .height(15.dp)
                             .background(
-                                Color.LightGray.copy(alpha = alpha),
+                                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = alpha),
                                 MaterialTheme.shapes.extraSmall
                             )
                     )
@@ -968,7 +968,7 @@ private fun SkeletonCards() {
                             .fillMaxWidth(0.85f)
                             .height(12.dp)
                             .background(
-                                Color.LightGray.copy(alpha = alpha),
+                                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = alpha),
                                 MaterialTheme.shapes.extraSmall
                             )
                     )
