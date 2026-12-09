@@ -1,19 +1,32 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
+    // AGP 9 has Kotlin built in: applying
+    // org.jetbrains.kotlin.android is rejected outright
+    // ("Cannot add extension with name 'kotlin'") — only the
+    // Compose compiler plugin stays.
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
     namespace = "com.tuxungo.android"
-    compileSdk = 35
+    // BOM 2026.11.01 (Compose 1.13, material3 1.5.0) requires
+    // compileSdk 37.1: AGP 8.6.1 + compileSdk 35 failed the CI
+    // config phase on TuxunQR (run 47558898390), and API 37.1
+    // needs AGP >= 9.3.1, so AGP and the Gradle wrapper move with
+    // it. Kotlin stays 2.2.21, targetSdk stays 35 (no behaviour
+    // change), minSdk stays 29.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.tuxungo.android"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1050
-        versionName = "2.74.0"
+        versionCode = 1060
+        versionName = "2.75.0"
     }
 
     // Release signing is injected by CI from repository secrets (the
@@ -68,8 +81,13 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
+    // AGP 9 built-in Kotlin: kotlinOptions is gone with the
+    // kotlin-android plugin — use the kotlin compilerOptions
+    // block AGP itself registers (TuxunQR CI run 47560254267).
+    kotlin {
+        compilerOptions {
+            jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+        }
     }
     buildFeatures {
         compose = true
@@ -77,7 +95,7 @@ android {
 }
 
 dependencies {
-    val composeBom = platform("androidx.compose:compose-bom:2024.09.00")
+    val composeBom = platform("androidx.compose:compose-bom:2026.11.01")
     implementation(composeBom)
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.activity:activity-compose:1.9.2")

@@ -12,7 +12,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -224,7 +226,15 @@ class MainActivity : ComponentActivity() {
                 controller.isAppearanceLightStatusBars = !dark
                 controller.isAppearanceLightNavigationBars = !dark
             }
-            MaterialTheme(colorScheme = colors) {
+            // M3E（2.75.0）：整 App 的主题入口。配色沿用用户自选的三套
+            // 强调色（樱粉／抹茶／靛蓝，浅＋深），形状、字阶与动效走
+            // M3E 规范；棋盘、棋子、标记等游戏场景颜色不在这套里。
+            MaterialExpressiveTheme(
+                colorScheme = colors,
+                motionScheme = MotionScheme.expressive(),
+                shapes = com.tuxungo.android.ui.AppShapes,
+                typography = com.tuxungo.android.ui.ExpressiveTypography
+            ) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
@@ -358,10 +368,16 @@ fun TuxunGoApp(
                     animationSpec = androidx.compose.animation.core.tween(200)
                 )
             } else {
+                // M3E（2.75.0）：次级页面进场是淡入＋带 expressive
+                // 弹簧的轻滑（微微回弹，不拖沓）；退场保持干脆的
+                // tween，不拖尾。进出对局只淡入的规矩不变。
                 (androidx.compose.animation.fadeIn(
                     animationSpec = androidx.compose.animation.core.tween(220)
                 ) + androidx.compose.animation.slideInHorizontally(
-                    animationSpec = androidx.compose.animation.core.tween(220)
+                    animationSpec = androidx.compose.animation.core.spring(
+                        dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy,
+                        stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow
+                    )
                 ) { it / 8 }) togetherWith
                     (androidx.compose.animation.fadeOut(
                         animationSpec = androidx.compose.animation.core.tween(180)
@@ -534,7 +550,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· AI 分析更稳了：分析引擎偶尔会在中途自己停掉，以前会直接报分析失败、要你再点一次；现在它会自动换一个新引擎重跑一次，基本不用你动手\n· 只有重跑也失败时才会显示报错",
+            whatsNew = "· 界面换上最新 M3E：首页按最新 Material 3 Expressive 重画——大圆角、加粗标题、内容一块一块交错入场、按钮全是胶囊形\n· 页面切换更顺滑：进次级页面带一点回弹的轻滑，进出对局还是只淡入\n· 工具链跟上最新版：Compose BOM 2026.11.01、material3 1.5.0，棋盘和棋子原样不动",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
@@ -547,7 +563,12 @@ fun TuxunGoApp(
 @Preview(showBackground = true)
 @Composable
 fun AppPreview() {
-    MaterialTheme(colorScheme = SakuraColors) {
+    MaterialExpressiveTheme(
+        colorScheme = SakuraColors,
+        motionScheme = MotionScheme.expressive(),
+        shapes = com.tuxungo.android.ui.AppShapes,
+        typography = com.tuxungo.android.ui.ExpressiveTypography
+    ) {
         TuxunGoApp()
     }
 }

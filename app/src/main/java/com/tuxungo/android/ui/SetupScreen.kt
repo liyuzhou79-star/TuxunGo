@@ -19,9 +19,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -204,6 +204,9 @@ fun SetupScreen(
             .verticalScroll(rememberScrollState())
             .padding(20.dp)
     ) {
+        // M3E（2.75.0）：首页品牌卡交错入场（第 0 块），标题走
+        // M3E 强调字阶，副文案走 onSurfaceVariant。
+        M3eEnter(0) {
         GameCard(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.padding(16.dp),
@@ -230,26 +233,33 @@ fun SetupScreen(
             )
             Spacer(modifier = Modifier.width(14.dp))
             Column {
-                Text(text = "TuxunGo", fontSize = 27.sp, fontWeight = FontWeight.Bold)
+                Text(text = "TuxunGo", style = MaterialTheme.typography.headlineMedium)
                 Text(
                     text = "免费开源的围棋对弈与 AI 分析",
-                    fontSize = 13.sp, color = Color.Gray
+                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
                     text = "内置 KataGo 引擎 · 完全离线",
-                    fontSize = 13.sp, color = Color.Gray
+                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+        }
         }
         }
         Spacer(modifier = Modifier.height(20.dp))
 
         if (showDetail) {
+        M3eEnter(0) {
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-            TextButton(onClick = { showDetail = false }) { Text("‹ 返回", fontSize = 15.sp) }
+            TextButton(
+                onClick = { showDetail = false },
+                shapes = ButtonDefaults.shapes()
+            ) { Text("‹ 返回", fontSize = 15.sp) }
             Text(text = "对局设置", fontSize = 19.sp, fontWeight = FontWeight.Bold)
         }
+        }
         Spacer(modifier = Modifier.height(8.dp))
+        M3eEnter(1) {
         GameCard(
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -279,7 +289,7 @@ fun SetupScreen(
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = "两个 AI 使用当前模型轮流落子，可随时暂停，暂停时可分析局面。",
-                fontSize = 13.sp, color = Color.Gray
+                fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
@@ -291,7 +301,7 @@ fun SetupScreen(
                 Text("专注模式", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                 Text(
                     "隐藏胜率、一选提示和形势分析，专心下棋；后台照常算，终局复盘不受影响",
-                    fontSize = 12.sp, color = Color.Gray
+                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Switch(checked = focusMode, onCheckedChange = { focusMode = it })
@@ -305,7 +315,7 @@ fun SetupScreen(
                 Text("一色棋", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                 Text(
                     "双方棋子都显示黑色，全靠记忆下棋；顶栏点「显色」可以偷看一眼",
-                    fontSize = 12.sp, color = Color.Gray
+                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Switch(checked = oneColor, onCheckedChange = { oneColor = it })
@@ -333,6 +343,7 @@ fun SetupScreen(
             Box(modifier = Modifier.fillMaxWidth()) {
                 androidx.compose.material3.OutlinedButton(
                     onClick = { rankMenuOpen = true },
+                    shapes = ButtonDefaults.shapes(),
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("棋力：${com.tuxungo.android.engine.SideAiStore.rankLabel(aiRank)}") }
                 androidx.compose.material3.DropdownMenu(
@@ -354,7 +365,7 @@ fun SetupScreen(
             }
             Text(
                 text = "定级后，AI 按这个级别的真人棋风下棋，会犯这个级别常犯的错，不是故意乱下；Max 为全部实力。局内的「AI 托管」面板里也能随时改，AI 对 AI 时双方可以分别定级。",
-                fontSize = 12.sp, color = Color.Gray
+                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Spacer(modifier = Modifier.height(24.dp))
@@ -370,7 +381,7 @@ fun SetupScreen(
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = "开启后两个 AI 交换黑白连打多局，先赢满局数的一方夺冠，每局结束自动开下一局。双方用哪个模型、各自多强，在对局里的 AI 托管面板分别设置。",
-                fontSize = 12.sp, color = Color.Gray
+                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         }
@@ -391,7 +402,7 @@ fun SetupScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
             ) {
-                Text(text = "读秒次数", fontSize = 13.sp, color = Color.Gray)
+                Text(text = "读秒次数", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 for (n in listOf(3, 5)) {
                     SetupChip(
                         selected = byoyomiPeriods == n,
@@ -403,7 +414,7 @@ fun SetupScreen(
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = "每方主时间 ${clockMinutes} 分钟，用完进入读秒（${byoyomiPeriods} 次 × 30 秒），读秒也用完判负。第一手落子后开始计时。",
-                fontSize = 12.sp, color = Color.Gray
+                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         }
@@ -435,7 +446,9 @@ fun SetupScreen(
         )
         Text(
             text = if (aiSupported) "KataGo 官方支持范围内" else "超出 KataGo 支持范围（7–19 路）：AI 下不了，人对人可以下",
-            fontSize = 13.sp, color = if (aiSupported) Color.Gray else Color(0xFFC62828)
+            fontSize = 13.sp,
+            color = if (aiSupported) MaterialTheme.colorScheme.onSurfaceVariant
+            else Color(0xFFC62828)
         )
         }
         Spacer(modifier = Modifier.height(16.dp))
@@ -471,20 +484,25 @@ fun SetupScreen(
             } else {
                 "当前棋盘不支持让子（仅 9 / 13 / 19 路方棋盘可以）。贴目随便填：中国规则常用 7.5，日本规则常用 6.5，不贴目填 0。"
             },
-            fontSize = 13.sp, color = Color.Gray
+            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        }
         }
         }
         }
         if (mode != GameMode.EVE) {
             Spacer(modifier = Modifier.height(16.dp))
-            Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
+            M3eEnter(2) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.large
+            ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(text = "猜先（随机）", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "不用真的抓子猜单双：点一下，黑白立刻随机分好，开局直接生效。",
-                        fontSize = 13.sp, color = Color.Gray
+                        fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     androidx.compose.material3.OutlinedButton(
@@ -505,6 +523,7 @@ fun SetupScreen(
                                 nigiriResult = "分好了：本局黑白随机决定，黑方先行"
                             }
                         },
+                        shapes = ButtonDefaults.shapes(),
                         modifier = Modifier.fillMaxWidth()
                     ) { Text("随机分黑白") }
                     if (nigiriResult.isNotEmpty()) {
@@ -516,25 +535,32 @@ fun SetupScreen(
                     }
                 }
             }
+            }
         }
         }
         Spacer(modifier = Modifier.height(20.dp))
 
+        M3eEnter(if (showDetail) 3 else 1) {
         GameButton(
             text = if (blocked) "开始对局（AI 不支持此棋盘）" else "开始对局",
             onClick = { startGame() },
             danger = blocked,
             modifier = Modifier.fillMaxWidth()
         )
+        }
         if (showDetail) {
             Spacer(modifier = Modifier.height(10.dp))
+            M3eEnter(4) {
             androidx.compose.material3.OutlinedButton(
                 onClick = { onOpenEditor(width, height) },
+                shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.fillMaxWidth()
             ) { Text("摆棋（自己摆局面开局）") }
+            }
         }
         if (!showDetail) {
         Spacer(modifier = Modifier.height(20.dp))
+        M3eEnter(2) {
         MenuCard(
             title = "对局设置",
             desc = "模式 · 棋盘 · 让子贴目 · 棋钟 · 猜先",
@@ -542,7 +568,9 @@ fun SetupScreen(
             icon = AppIconKind.SETTINGS,
             onClick = { showDetail = true }
         )
+        }
         Spacer(modifier = Modifier.height(12.dp))
+        M3eEnter(3) {
         MenuCard(
             title = "训练",
             desc = "猜一选 · 死活题，慢慢涨棋",
@@ -550,7 +578,9 @@ fun SetupScreen(
             icon = AppIconKind.TRAINING,
             onClick = onOpenTraining
         )
+        }
         Spacer(modifier = Modifier.height(12.dp))
+        M3eEnter(4) {
         MenuCard(
             title = "资料与工具",
             desc = "棋谱库 · 我的数据 · AI 模型 · 实体棋盘棋钟",
@@ -558,9 +588,14 @@ fun SetupScreen(
             icon = AppIconKind.LIBRARY,
             onClick = onOpenTools
         )
+        }
         if (recentGames.isNotEmpty()) {
             Spacer(modifier = Modifier.height(12.dp))
-            Card(modifier = Modifier.fillMaxWidth()) {
+            M3eEnter(5) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.large
+            ) {
             Column(modifier = Modifier.padding(16.dp)) {
             Text(text = "最近棋谱", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
             Spacer(modifier = Modifier.height(4.dp))
@@ -591,7 +626,7 @@ fun SetupScreen(
                                     ""
                                 },
                             fontSize = 12.sp,
-                            color = androidx.compose.ui.graphics.Color.Gray,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
@@ -600,9 +635,11 @@ fun SetupScreen(
             }
             }
             }
+            }
         }
         }
         Spacer(modifier = Modifier.height(12.dp))
+        M3eEnter(6) {
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             Text(
                 text = "版本 " + remember {
@@ -614,10 +651,17 @@ fun SetupScreen(
                         ""
                     }
                 },
-                fontSize = 12.sp, color = Color.Gray
+                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            TextButton(onClick = onOpenSettings) { Text("设置", fontSize = 12.sp) }
-            TextButton(onClick = onOpenGuide) { Text("新手指南", fontSize = 12.sp) }
+            TextButton(
+                onClick = onOpenSettings,
+                shapes = ButtonDefaults.shapes()
+            ) { Text("设置", fontSize = 12.sp) }
+            TextButton(
+                onClick = onOpenGuide,
+                shapes = ButtonDefaults.shapes()
+            ) { Text("新手指南", fontSize = 12.sp) }
+        }
         }
     }
 
@@ -636,13 +680,19 @@ fun SetupScreen(
                 )
             },
             confirmButton = {
-                TextButton(onClick = {
-                    showUnsupportedDialog = false
-                    mode = GameMode.PVP
-                }) { Text("改下人对人") }
+                TextButton(
+                    onClick = {
+                        showUnsupportedDialog = false
+                        mode = GameMode.PVP
+                    },
+                    shapes = ButtonDefaults.shapes()
+                ) { Text("改下人对人") }
             },
             dismissButton = {
-                TextButton(onClick = { showUnsupportedDialog = false }) { Text("去改棋盘") }
+                TextButton(
+                    onClick = { showUnsupportedDialog = false },
+                    shapes = ButtonDefaults.shapes()
+                ) { Text("去改棋盘") }
             }
         )
     }
@@ -665,12 +715,14 @@ private fun SetupSection(
             .padding(vertical = 6.dp)
     ) {
         Text(
-            text = title, fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
             modifier = Modifier.weight(1f)
         )
         Text(
             text = if (expanded) "▾" else "▸",
-            fontSize = 16.sp, color = Color.Gray
+            fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
     androidx.compose.animation.AnimatedVisibility(visible = expanded) {
@@ -732,7 +784,7 @@ private fun ModeOption(
         modifier = modifier.graphicsLayer { scaleX = scale; scaleY = scale },
         onClick = onClick,
         interactionSource = interaction,
-        shape = RoundedCornerShape(14.dp),
+        shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(
             containerColor = if (selected) {
                 colors.primaryContainer
@@ -788,7 +840,11 @@ private fun ModeOption(
 @Composable
 private fun EggRow(label: String, value: String) {
     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
-        Text(text = label, fontSize = 13.sp, color = Color.Gray, modifier = Modifier.weight(1f))
+        Text(
+            text = label, fontSize = 13.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f)
+        )
         Text(text = value, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
     }
 }
@@ -796,7 +852,10 @@ private fun EggRow(label: String, value: String) {
 @Composable
 private fun EggSection(title: String) {
     Spacer(modifier = Modifier.height(12.dp))
-    Text(text = title, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color(0xFFD64F7C))
+    Text(
+        text = title, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.primary
+    )
     Spacer(modifier = Modifier.height(2.dp))
 }
 
@@ -855,7 +914,7 @@ private fun EggStatsDialog(onDismiss: () -> Unit) {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(
                     text = "连点吉祥物五次找到的隐藏页，记录你在这个 App 里的全部战绩。",
-                    fontSize = 12.sp, color = Color.Gray
+                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 EggSection("对局")
                 EggRow("累计对局", "${games.size} 局")
@@ -910,12 +969,15 @@ private fun EggStatsDialog(onDismiss: () -> Unit) {
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
                     text = "数据来自棋谱库（已结束的对局会自动保存）和训练记录。",
-                    fontSize = 11.sp, color = Color.Gray
+                    fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("关闭") }
+            TextButton(
+                onClick = onDismiss,
+                shapes = ButtonDefaults.shapes()
+            ) { Text("关闭") }
         }
     )
 }

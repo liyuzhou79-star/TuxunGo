@@ -40,6 +40,7 @@
 
 - `MainActivity.kt` — 导航总调度、主题、首次启动引导与「本版更新」、桌面长按快捷入口、空闲预热分析引擎
 - `ui/SetupScreen.kt` — 主页：开局设置、最近棋谱、每日一题卡；连点吉祥物五次打开个人统计页
+- `ui/Theme.kt` — M3E 主题档（2.75.0）：AppShapes（只用 shapes token，不手写 dp 圆角）、ExpressiveTypography（加粗大字阶）、`M3eEnter`（交错入场：淡入＋短上浮，300ms、每块多等 60ms，只动绘制不改布局，绝不塌版）、`rememberExpressivePressScale`（按压 0.97＋expressive 弹簧）；棋盘、棋子、标记等游戏场景颜色不在这套里
 - `ui/GameScreen.kt` — 对局页（全项目最大的文件）：对局驱动、AI 托管、分析/形势判断/数目、智能裁判、AI 认输、走势小图、表演赛解说流、系列赛、结果弹窗都在这里
 - `ui/BoardView.kt` — 棋盘绘制：皮肤纹理、领地着色、候选标记（扁平纯色圆点：人类一选紫、AI 一选淡黄、双一选橙、其余白）、选中点悬浮标签在 GameScreen（普通与全屏都有）、棋子角书法徽章 `StoneBadge`（绝红/定蓝/恶红/俗蓝/销绿，调用方按优先级合并到一子一徽）、分析俗手候选点角蓝色「俗」小徽（`vulgarPoint`，不查展示候选集——出俗手时展示已简化为一选+俗徽）、落子放大镜、手数、涟漪与落子沉降动画
 - `ui/GameUi.kt` — 游戏级视觉组件（2.60.0）：渐变质感按钮 GameButton、深度卡片 GameCard、棋盘胡桃木框 BoardFrame、棋子头像 StoneAvatar、几何图标 GameIcon
