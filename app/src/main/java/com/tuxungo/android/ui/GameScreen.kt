@@ -37,6 +37,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -2956,18 +2958,21 @@ fun GameScreen(
                 val whiteTotal = est.whiteTerritory + aliveW + game.komi
                 Text(
                     text = "形势：黑约 ${blackTotal} 目 · 白约 ${formatNum(whiteTotal)} 目 · 黑胜率 ${formatPercent(liveRes.rootWinrateBlack)}（点开详情）",
-                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.clickable { showScoreDetail = true }
                 )
             } else if (!focusMode && stickyScore != null) {
                 Text(
                     text = "形势：黑约 ${stickyScore!!.second} 目 · 白约 ${formatNum(stickyScore!!.third)} 目 · 黑胜率 ${formatPercent(stickyScore!!.first.toDouble())}",
-                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             } else if (!focusMode) {
                 Text(
                     text = "形势：等待分析…",
-                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -3385,10 +3390,16 @@ fun GameScreen(
             val blackScore = terr.blackScore
             val whiteScore = terr.whiteScore
             val diff = terr.diff
-            GameCard(modifier = Modifier.fillMaxWidth()) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {
             Column(modifier = Modifier.padding(12.dp)) {
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                Text(text = "形势判断", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = Rose)
+                Text(text = "形势判断", style = MaterialTheme.typography.titleMediumEmphasized, color = Rose)
                 Spacer(modifier = Modifier.weight(1f))
                 Text(
                     text = when {
@@ -3396,8 +3407,8 @@ fun GameScreen(
                         diff < -0.25 -> "白胜约 ${formatNum(-diff)} 目"
                         else -> "局势接近"
                     },
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold, color = Rose
+                    style = MaterialTheme.typography.titleMediumEmphasized,
+                    color = Rose
                 )
             }
             // Score share bar: black share vs white share.
@@ -3495,18 +3506,24 @@ fun GameScreen(
                 Spacer(modifier = Modifier.height(8.dp))
             }
             if (currentAnalysis != null) {
-                GameCard(modifier = Modifier.fillMaxWidth()) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.large,
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                    )
+                ) {
                 Column(modifier = Modifier.padding(12.dp)) {
                 Row(
                     verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
                 ) {
                     Text(
                         text = "AI 分析",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold, color = Rose
+                        style = MaterialTheme.typography.titleMediumEmphasized,
+                        color = Rose
                     )
                     Spacer(modifier = Modifier.weight(1f))
-                    Text(text = "连续分析", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(text = "连续分析", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Switch(
                         checked = continuousAnalysis,
                         onCheckedChange = { Haptics.tick(); continuousAnalysis = it },
@@ -3982,13 +3999,20 @@ fun GameScreen(
             }
             if (feedLines.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(8.dp))
-                androidx.compose.material3.Card(modifier = Modifier.fillMaxWidth()) {
+                androidx.compose.material3.Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.large,
+                    colors = androidx.compose.material3.CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                    )
+                ) {
                     Column(modifier = Modifier.padding(10.dp)) {
                         Row(
                             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
                         ) {
                             Text(
-                                "解说", fontSize = 14.sp,
+                                "解说",
+                                style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFFD64F7C),
                                 modifier = Modifier.weight(1f)
@@ -4030,7 +4054,7 @@ fun GameScreen(
                                 .verticalScroll(feedScroll)
                         ) {
                             feedLines.takeLast(40).forEach { line ->
-                                Text(line, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -5485,21 +5509,19 @@ private fun PlayerCard(
     val colors = androidx.compose.material3.MaterialTheme.colorScheme
     androidx.compose.material3.Card(
         modifier = modifier,
-        shape = MaterialTheme.shapes.medium,
+        shape = MaterialTheme.shapes.large,
         colors = androidx.compose.material3.CardDefaults.cardColors(
             containerColor = if (active) {
                 colors.primaryContainer
             } else {
-                colors.surfaceVariant
+                colors.surfaceContainer
             }
         ),
         border = if (active) {
             BorderStroke(1.5.dp, colors.primary)
         } else {
             BorderStroke(1.dp, colors.outline.copy(alpha = 0.5f))
-        },
-        elevation = androidx.compose.material3.CardDefaults
-            .cardElevation(defaultElevation = 2.dp)
+        }
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
@@ -5513,14 +5535,14 @@ private fun PlayerCard(
             Column {
                 Text(
                     text = title,
-                    fontSize = 13.sp,
+                    style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                 )
                 Text(
                     text = detail,
-                    fontSize = 11.sp,
+                    style = MaterialTheme.typography.bodySmall,
                     color = if (alert) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis

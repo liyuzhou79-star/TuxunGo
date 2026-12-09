@@ -113,14 +113,14 @@ fun OnboardingScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(24.dp)
+                .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Mascot(modifier = Modifier.size(46.dp))
                 Spacer(modifier = Modifier.size(12.dp))
                 Text(
                     text = "TuxunGo",
-                    style = MaterialTheme.typography.headlineMedium
+                    style = MaterialTheme.typography.headlineLargeEmphasized
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 if (!lastPage) {
@@ -143,10 +143,10 @@ fun OnboardingScreen(
                 ) {
                     Text(
                         text = p.title,
-                        style = MaterialTheme.typography.headlineMedium
+                        style = MaterialTheme.typography.titleLargeEmphasized
                     )
                     Spacer(modifier = Modifier.height(16.dp))
-                    Text(text = p.body, fontSize = 15.sp, lineHeight = 24.sp)
+                    Text(text = p.body, style = MaterialTheme.typography.bodyLarge)
                 }
             }
             Row(
