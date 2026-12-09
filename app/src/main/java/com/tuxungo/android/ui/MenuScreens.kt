@@ -21,7 +21,9 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -268,14 +270,33 @@ fun TrainingScreen(
             unsolved[day % unsolved.size]
         }
     }
+    // 3.0.22: Beta 样子——Scaffold＋大顶栏（和设置首页同级，
+    // 顶栏不放返回箭头，手势回首页）。
+    Scaffold(
+        topBar = {
+            LargeTopAppBar(
+                title = {
+                    Column {
+                        Text(
+                            "训练",
+                            style = MaterialTheme.typography.headlineLargeEmphasized
+                        )
+                        Text(
+                            "两种练棋方式，慢慢涨棋",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                }
+            )
+        }
+    ) { padding ->
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .padding(padding)
+            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
     ) {
-        ScreenHeader("训练", "两种练棋方式，慢慢涨棋", onBack)
-        Spacer(modifier = Modifier.height(8.dp))
         M3eEnter(0) {
         Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
             NavCard(
@@ -306,9 +327,11 @@ fun TrainingScreen(
         M3eEnter(1) {
         Text(
             text = "猜一选猜错的题会进错题本，可以专门复习；死活题每天推荐一道没解过的。",
-            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         }
+    }
     }
 }
 
@@ -328,14 +351,32 @@ fun ToolsScreen(
         val activeId = com.tuxungo.android.engine.ModelStore.activeId(context)
         models.firstOrNull { it.id == activeId }?.displayName ?: "轻量模型"
     }
+    // 3.0.22: Beta 样子——Scaffold＋大顶栏（和设置首页同级）。
+    Scaffold(
+        topBar = {
+            LargeTopAppBar(
+                title = {
+                    Column {
+                        Text(
+                            "资料与工具",
+                            style = MaterialTheme.typography.headlineLargeEmphasized
+                        )
+                        Text(
+                            "棋谱、数据、模型和棋钟",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                }
+            )
+        }
+    ) { padding ->
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .padding(padding)
+            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
     ) {
-        ScreenHeader("资料与工具", "棋谱、数据、模型和棋钟", onBack)
-        Spacer(modifier = Modifier.height(8.dp))
         M3eEnter(0) {
         Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
             NavCard(
@@ -376,5 +417,6 @@ fun ToolsScreen(
             onClick = onOpenPhysicalClock
         )
         }
+    }
     }
 }
