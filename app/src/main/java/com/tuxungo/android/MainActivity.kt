@@ -334,6 +334,9 @@ fun TuxunGoApp(
     var restoreTimeoutBy by remember {
         mutableStateOf(restored?.timeoutBy)
     }
+    var restoreResignedBy by remember { mutableStateOf<Stone?>(null) }
+    var restoreScoringDead by remember { mutableStateOf<Set<Int>?>(null) }
+    var restoreFinished by remember { mutableStateOf(false) }
     var restartNonce by remember { mutableIntStateOf(0) }
     var editSize by remember { mutableStateOf(19 to 19) }
     var reviewGame by remember { mutableStateOf<LibraryGame?>(null) }
@@ -424,6 +427,9 @@ fun TuxunGoApp(
                 restoreStats = emptyMap()
                 restoreClock = null
                 restoreTimeoutBy = null
+                restoreResignedBy = null
+                restoreScoringDead = null
+                restoreFinished = false
                 screen = Screen.GAME
             },
             onOpenTraining = { screen = Screen.TRAINING },
@@ -480,6 +486,13 @@ fun TuxunGoApp(
                             // Rebuild the finished board from its moves.
                             restoreMoves = g.moves
                             restoreStats = com.tuxungo.android.engine.ReviewMath.decodeSparse(g.statsCache)
+                            // 只还棋谱不还终局状态，棋局会被当成进行中的
+                            // 棋：终局数目还能再点、AI 还会再走（3.0.9）。
+                            // 从局内进复盘的只可能是终局棋局。
+                            restoreTimeoutBy = g.timeoutBy
+                            restoreResignedBy = g.resignedBy
+                            restoreScoringDead = g.scoringDead
+                            restoreFinished = true
                             screen = Screen.GAME
                         } else {
                             screen = screenBeforeReview
@@ -491,6 +504,9 @@ fun TuxunGoApp(
                 restoreStats = emptyMap()
                 restoreClock = null
                         restoreTimeoutBy = null
+                        restoreResignedBy = null
+                        restoreScoringDead = null
+                        restoreFinished = false
                         screen = Screen.GAME
                     }
                 )
@@ -520,6 +536,9 @@ fun TuxunGoApp(
                 restoreStats = emptyMap()
                 restoreClock = null
                 restoreTimeoutBy = null
+                restoreResignedBy = null
+                restoreScoringDead = null
+                restoreFinished = false
                 screen = Screen.GAME
             },
             onBack = { screen = Screen.SETUP }
@@ -539,6 +558,9 @@ fun TuxunGoApp(
                             restoreStats = emptyMap()
                             restoreClock = null
                             restoreTimeoutBy = null
+                            restoreResignedBy = null
+                            restoreScoringDead = null
+                            restoreFinished = false
                             restartNonce++
                         },
                         onReview = {
@@ -555,7 +577,10 @@ fun TuxunGoApp(
                         },
                         initialStats = restoreStats,
                         initialClock = restoreClock,
-                        initialTimeoutBy = restoreTimeoutBy
+                        initialTimeoutBy = restoreTimeoutBy,
+                        initialResignedBy = restoreResignedBy,
+                        initialScoringDead = restoreScoringDead,
+                        initialFinished = restoreFinished
                     )
                 }
             }

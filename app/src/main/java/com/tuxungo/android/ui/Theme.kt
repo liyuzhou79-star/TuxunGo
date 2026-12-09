@@ -8,6 +8,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
@@ -66,7 +67,12 @@ fun M3eEnter(
             translationY = (1f - progress.value) * size.height.toFloat() / 4f
         }
     ) {
-        content()
+        // Box 会把多个子项叠在同一位置上（2.94.0 把整组包进来后，
+        // 设置页的标题/说明/开关全叠在一起）。子项改由 Column 竖排，
+        // 整块仍一起淡入上浮；单子项的调用点布局不变。
+        Column {
+            content()
+        }
     }
 }
 

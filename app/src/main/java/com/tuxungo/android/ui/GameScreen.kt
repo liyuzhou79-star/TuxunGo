@@ -107,7 +107,10 @@ fun GameScreen(
     onRestart: () -> Unit = {},
     initialStats: Map<Int, com.tuxungo.android.engine.TurnStat> = emptyMap(),
     initialClock: GameStore.ClockSnapshot? = null,
-    initialTimeoutBy: Stone? = null
+    initialTimeoutBy: Stone? = null,
+    initialResignedBy: Stone? = null,
+    initialScoringDead: Set<Int>? = null,
+    initialFinished: Boolean = false
 ) {
     val context = LocalContext.current
     val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
@@ -136,7 +139,15 @@ fun GameScreen(
             for (m in initialMoves) {
                 if (m.isPass) g.pass() else g.play(m.x, m.y)
             }
-            if (initialTimeoutBy != null) g.timeout(initialTimeoutBy)
+            // 复盘返回时重建终局棋局：只重放棋谱不够，终局状态
+            // 也要一起回来，否则重建的棋局会被当成进行中的棋，
+            // 终局数目还能再点、AI 还会再走（3.0.9）。
+            when {
+                initialTimeoutBy != null -> g.timeout(initialTimeoutBy)
+                initialResignedBy != null -> g.resign(initialResignedBy)
+                initialScoringDead != null -> g.finishScoringWith(initialScoringDead)
+                initialFinished -> g.markFinished()
+            }
         }
     }
     var version by remember { mutableIntStateOf(0) }
@@ -1871,6 +1882,9 @@ fun GameScreen(
             startPlayer = config.startPlayer,
             moves = game.moves.toList(),
             resultText = if (game.finished) resultSummary() else "",
+            scoringDead = game.scoringDead,
+            resignedBy = game.resignedBy,
+            timeoutBy = game.timeoutBy,
             statsCache = if (liveStats.isNotEmpty()) {
                 // Bake the decisive marks （绝 / 定 / 销） and any
                 // vulgar flags into the stored stats, so review can

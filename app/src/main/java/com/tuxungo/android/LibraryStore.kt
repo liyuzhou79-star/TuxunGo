@@ -23,7 +23,13 @@ data class LibraryGame(
     val moves: List<Move>,
     val resultText: String,
     /** Cached full-game analysis ("wr,lead,bx,by;..."), if computed. */
-    val statsCache: String?
+    val statsCache: String?,
+    /** Dead stones agreed at scoring (board indices), if the game was counted. */
+    val scoringDead: Set<Int>? = null,
+    /** Side that resigned, if the game ended by resignation. */
+    val resignedBy: Stone? = null,
+    /** Side that ran out of time, if the game ended by timeout. */
+    val timeoutBy: Stone? = null
 )
 
 data class LibraryFolder(val id: String, val name: String)
@@ -161,6 +167,18 @@ object LibraryStore {
         o.put("moves", encodeMoves(game.moves))
         o.put("resultText", game.resultText)
         o.put("statsCache", game.statsCache ?: JSONObject.NULL)
+        o.put(
+            "scoringDead",
+            game.scoringDead?.let { org.json.JSONArray(it.toList()) } ?: JSONObject.NULL
+        )
+        o.put(
+            "resignedBy",
+            game.resignedBy?.let { if (it == Stone.BLACK) "B" else "W" } ?: JSONObject.NULL
+        )
+        o.put(
+            "timeoutBy",
+            game.timeoutBy?.let { if (it == Stone.BLACK) "B" else "W" } ?: JSONObject.NULL
+        )
         File(gamesDir(context), "${game.id}.json").writeText(o.toString())
     }
 
@@ -180,7 +198,24 @@ object LibraryStore {
                 startPlayer = if (o.optString("startPlayer") == "W") Stone.WHITE else Stone.BLACK,
                 moves = decodeMoves(o.optString("moves")),
                 resultText = o.optString("resultText"),
-                statsCache = if (o.isNull("statsCache")) null else o.optString("statsCache")
+                statsCache = if (o.isNull("statsCache")) null else o.optString("statsCache"),
+                scoringDead = o.optJSONArray("scoringDead")?.let { arr ->
+                    (0 until arr.length()).map { arr.optInt(it) }.toSet()
+                },
+                resignedBy = if (o.isNull("resignedBy")) {
+                    null
+                } else if (o.optString("resignedBy") == "W") {
+                    Stone.WHITE
+                } else {
+                    Stone.BLACK
+                },
+                timeoutBy = if (o.isNull("timeoutBy")) {
+                    null
+                } else if (o.optString("timeoutBy") == "W") {
+                    Stone.WHITE
+                } else {
+                    Stone.BLACK
+                }
             )
         } catch (_: Exception) {
             null
