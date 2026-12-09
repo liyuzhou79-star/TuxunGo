@@ -124,7 +124,7 @@ fun OnboardingScreen(
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 if (!lastPage) {
-                    TextButton(onClick = onFinish) { Text("跳过") }
+                    TextButton(onClick = { Haptics.click(); onFinish() }) { Text("跳过") }
                 }
             }
             Spacer(modifier = Modifier.height(24.dp))

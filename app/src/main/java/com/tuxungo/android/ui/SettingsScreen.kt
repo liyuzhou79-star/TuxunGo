@@ -170,7 +170,7 @@ fun SettingsScreen(
             )
             }        } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = { page = "home" }) {
+                TextButton(onClick = {Haptics.click();  page = "home" }) {
                     Text("‹ 返回", fontSize = 15.sp)
                 }
                 Text(

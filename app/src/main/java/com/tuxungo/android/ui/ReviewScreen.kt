@@ -574,10 +574,10 @@ fun ReviewScreen(
     ) {
         M3eEnter(0) {
         Row {
-            TextButton(onClick = { requestReviewExit() }) { Text("‹ 返回") }
+            TextButton(onClick = {Haptics.click();  requestReviewExit() }) { Text("‹ 返回") }
             Spacer(modifier = Modifier.weight(1f))
             if (current.id.isBlank()) {
-                TextButton(onClick = { showSaveDialog = true }) { Text("收藏棋谱") }
+                TextButton(onClick = {Haptics.click();  showSaveDialog = true }) { Text("收藏棋谱") }
             } else if (savedNote) {
                 Text("已收藏", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -638,7 +638,7 @@ fun ReviewScreen(
                 )
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = {
+                    onClick = {Haptics.click(); 
                         PositionShare.share(
                             context, branch,
                             "试下 · 第 $branchBasePly 手起"
@@ -653,13 +653,13 @@ fun ReviewScreen(
             Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
                 Button(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = { branchAnalyze() },
+                    onClick = {Haptics.click();  branchAnalyze() },
                     enabled = !branchBusy,
                     modifier = Modifier.weight(1f)
                 ) { Text(if (branchBusy) "分析中…" else "分析这条分支") }
                 OutlinedButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = {
+                    onClick = {Haptics.click(); 
                         if (branch.moves.size > branchBasePly) {
                             branch.undo()
                             branchPending = null
@@ -675,7 +675,7 @@ fun ReviewScreen(
             Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = {
+                    onClick = {Haptics.click(); 
                         branch.pass()
                         branchPending = null
                         branchResult = null
@@ -685,12 +685,12 @@ fun ReviewScreen(
                 ) { Text("停一手") }
                 OutlinedButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = { showBranchSave = true },
+                    onClick = {Haptics.click();  showBranchSave = true },
                     modifier = Modifier.weight(1f)
                 ) { Text("存为棋谱") }
                 OutlinedButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = { exitBranch() },
+                    onClick = {Haptics.click();  exitBranch() },
                     modifier = Modifier.weight(1f)
                 ) { Text("退出试下") }
             }
@@ -858,13 +858,13 @@ fun ReviewScreen(
             ) {
                 OutlinedButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = { autoPlaying = !autoPlaying },
+                    onClick = {Haptics.click();  autoPlaying = !autoPlaying },
                     modifier = Modifier.weight(1f)
                 ) { Text(if (autoPlaying) "暂停" else "自动播放") }
                 for ((ms, label) in listOf(600 to "0.6 秒", 1200 to "1.2 秒", 2000 to "2.0 秒")) {
                     FilterChip(
                         selected = autoSpeedMs == ms,
-                        onClick = {
+                        onClick = {Haptics.tick(); 
                             autoSpeedMs = ms
                             reviewPrefs.edit().putInt("autoMs", ms).apply()
                         },
@@ -878,12 +878,12 @@ fun ReviewScreen(
             ) {
                 OutlinedButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = { enterBranch() },
+                    onClick = {Haptics.click();  enterBranch() },
                     modifier = Modifier.weight(1f)
                 ) { Text("试下") }
                 OutlinedButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = {
+                    onClick = {Haptics.click(); 
                         val stat = turns?.getOrNull(ply)
                         val cap = if (stat != null) {
                             "复盘 · 第 $ply / $totalMoves 手 · 黑胜率 " +
@@ -899,7 +899,7 @@ fun ReviewScreen(
             Row {
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = {
+                    onClick = {Haptics.click(); 
                         Thread {
                             val ok = PositionShare.saveToGallery(
                                 context, replayGame,
@@ -926,7 +926,7 @@ fun ReviewScreen(
                 ) {
                     OutlinedButton(
                         shapes = ButtonDefaults.shapes(),
-                        onClick = {
+                        onClick = {Haptics.click(); 
                             markPlys.lastOrNull { it < ply }?.let { ply = it }
                         },
                         enabled = markPlys.any { it < ply },
@@ -934,7 +934,7 @@ fun ReviewScreen(
                     ) { Text("‹ 上个关键点") }
                     OutlinedButton(
                         shapes = ButtonDefaults.shapes(),
-                        onClick = {
+                        onClick = {Haptics.click(); 
                             markPlys.firstOrNull { it > ply }?.let { ply = it }
                         },
                         enabled = markPlys.any { it > ply },
@@ -1031,25 +1031,25 @@ fun ReviewScreen(
         Row {
             FilterChip(
                 selected = perspective == Stone.BLACK,
-                onClick = { perspective = Stone.BLACK },
+                onClick = {Haptics.tick();  perspective = Stone.BLACK },
                 label = { Text("黑方视角") }
             )
             Spacer(modifier = Modifier.padding(start = 8.dp))
             FilterChip(
                 selected = perspective == Stone.WHITE,
-                onClick = { perspective = Stone.WHITE },
+                onClick = {Haptics.tick();  perspective = Stone.WHITE },
                 label = { Text("白方视角") }
             )
             Spacer(modifier = Modifier.padding(start = 8.dp))
             FilterChip(
                 selected = showBest,
-                onClick = { showBest = !showBest },
+                onClick = {Haptics.tick();  showBest = !showBest },
                 label = { Text("显示一选") }
             )
             Spacer(modifier = Modifier.padding(start = 8.dp))
             FilterChip(
                 selected = showLead,
-                onClick = { showLead = !showLead },
+                onClick = {Haptics.tick();  showLead = !showLead },
                 label = { Text("显示目差") }
             )
         }
@@ -1058,7 +1058,7 @@ fun ReviewScreen(
         ) {
             FilterChip(
                 selected = territoryPly == ply && territory != null,
-                onClick = { toggleTerritory() },
+                onClick = {Haptics.tick();  toggleTerritory() },
                 label = {
                     Text(
                         when {
@@ -1277,7 +1277,7 @@ fun ReviewScreen(
             }
             errorText.isNotEmpty() -> {
                 Text(errorText, fontSize = 13.sp, color = Color(0xFFB3261E))
-                OutlinedButton(onClick = { startAnalysis(60) }) { Text("重新分析") }
+                OutlinedButton(onClick = {Haptics.click();  startAnalysis(60) }) { Text("重新分析") }
             }
             missingTurns.size > 30 -> {
                 GameCard(modifier = Modifier.fillMaxWidth()) {
@@ -1291,19 +1291,19 @@ fun ReviewScreen(
                         Spacer(modifier = Modifier.height(10.dp))
                         Button(
                             shapes = ButtonDefaults.shapes(),
-                            onClick = { startAnalysis(40) },
+                            onClick = {Haptics.click();  startAnalysis(40) },
                             modifier = Modifier.fillMaxWidth()
                         ) { Text("快速分析（够看恶手妙手）") }
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedButton(
                             shapes = ButtonDefaults.shapes(),
-                            onClick = { startAnalysis(100) },
+                            onClick = {Haptics.click();  startAnalysis(100) },
                             modifier = Modifier.fillMaxWidth()
                         ) { Text("精准分析（更慢，数字更准）") }
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedButton(
                             shapes = ButtonDefaults.shapes(),
-                            onClick = { startAnalysis(250) },
+                            onClick = {Haptics.click();  startAnalysis(250) },
                             modifier = Modifier.fillMaxWidth()
                         ) { Text("高精度分析（最慢，胜率和目差最可靠）") }
                     }
@@ -1361,7 +1361,7 @@ fun ReviewScreen(
                         fontSize = 14.sp
                     )
                     Spacer(modifier = Modifier.weight(1f))
-                    TextButton(onClick = { ply = mark.moveNumber }) { Text("跳到这手") }
+                    TextButton(onClick = {Haptics.click();  ply = mark.moveNumber }) { Text("跳到这手") }
                 }
             }
             Text(
@@ -1371,7 +1371,7 @@ fun ReviewScreen(
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedButton(
                 shapes = ButtonDefaults.shapes(),
-                onClick = {
+                onClick = {Haptics.click(); 
                     val t = turns!!
                     val comments = HashMap<Int, String>()
                     for (i in current.moves.indices) {
@@ -1410,7 +1410,7 @@ fun ReviewScreen(
         Spacer(modifier = Modifier.height(12.dp))
         Button(
             shapes = ButtonDefaults.shapes(),
-            onClick = {
+            onClick = {Haptics.click(); 
                 val stones = mutableListOf<Move>()
                 for (y in 0 until current.size.height) {
                     for (x in 0 until current.size.width) {
@@ -1727,7 +1727,7 @@ private fun RepeatStepButton(
     }
     Button(
         shapes = ButtonDefaults.shapes(),
-        onClick = onStep,
+        onClick = { Haptics.click(); onStep() },
         enabled = enabled,
         modifier = Modifier.pointerInput(enabled) {
             detectTapGestures(

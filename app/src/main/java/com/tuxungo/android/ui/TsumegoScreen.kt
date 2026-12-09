@@ -388,7 +388,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.weight(1f)
             )
-            TextButton(onClick = onBack) { Text("‹ 返回") }
+            TextButton(onClick = { Haptics.click(); onBack() }) { Text("‹ 返回") }
         }
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             Text(
@@ -398,7 +398,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
             )
             TextButton(
                 shapes = ButtonDefaults.shapes(),
-                onClick = {
+                onClick = {Haptics.click(); 
                     val unsolved = TSUMEGO_PROBLEMS.indices.filter { it !in solvedSet }
                     val pool = unsolved.ifEmpty { TSUMEGO_PROBLEMS.indices.toList() }
                     val pick = pool.random()
@@ -408,7 +408,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
             ) { Text("随机一题") }
             TextButton(
                 shapes = ButtonDefaults.shapes(),
-                onClick = { showPicker = true },
+                onClick = {Haptics.click();  showPicker = true },
                 enabled = !challengeMode
             ) { Text("选题") }
         }
@@ -430,7 +430,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                 )
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = {
+                    onClick = {Haptics.click(); 
                         if (challengeOver) {
                             startChallenge()
                         } else {
@@ -470,7 +470,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                     fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f)
                 )
-                TextButton(onClick = { startChallenge() }) {
+                TextButton(onClick = {Haptics.click();  startChallenge() }) {
                     Text("开始挑战")
                 }
             }
@@ -493,12 +493,12 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
         ) {
             FilterChip(
                 selected = unsolvedOnly,
-                onClick = { unsolvedOnly = !unsolvedOnly },
+                onClick = {Haptics.tick();  unsolvedOnly = !unsolvedOnly },
                 label = { Text("只看未解") }
             )
             FilterChip(
                 selected = mistakesOnly,
-                onClick = { mistakesOnly = !mistakesOnly },
+                onClick = {Haptics.tick();  mistakesOnly = !mistakesOnly },
                 label = { Text("只看错题") }
             )
             val missCounts = remember(index, solvedSet) {
@@ -515,7 +515,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                 }
                 FilterChip(
                     selected = index == i,
-                    onClick = { if (index != i && !challengeMode) reset(i) },
+                    onClick = {Haptics.tick();  if (index != i && !challengeMode) reset(i) },
                     label = { Text("第 ${i + 1} 题" + if (i in solvedSet) " ✓" else "") }
                 )
             }
@@ -523,13 +523,13 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
         Row(modifier = Modifier.fillMaxWidth()) {
             TextButton(
                 shapes = ButtonDefaults.shapes(),
-                onClick = { reset(index - 1) },
+                onClick = {Haptics.click();  reset(index - 1) },
                 enabled = index > 0 && !challengeMode
             ) { Text("‹ 上一题") }
             Spacer(modifier = Modifier.weight(1f))
             TextButton(
                 shapes = ButtonDefaults.shapes(),
-                onClick = { reset(index + 1) },
+                onClick = {Haptics.click();  reset(index + 1) },
                 enabled = index < TSUMEGO_PROBLEMS.size - 1 && !challengeMode
             ) { Text("下一题 ›") }
         }
@@ -691,7 +691,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
             } else if (index < TSUMEGO_PROBLEMS.size - 1) {
                 Button(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = { reset(index + 1) },
+                    onClick = {Haptics.click();  reset(index + 1) },
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("下一题") }
             } else {
@@ -703,7 +703,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
         } else if (demoMode) {
             Button(
                 shapes = ButtonDefaults.shapes(),
-                onClick = { reset(index) },
+                onClick = {Haptics.click();  reset(index) },
                 modifier = Modifier.fillMaxWidth()
             ) { Text("自己试一次") }
         } else {
@@ -712,7 +712,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
             ) {
                 OutlinedButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = {
+                    onClick = {Haptics.click(); 
                         hintPoint = problem.steps.getOrNull(step)?.accept?.firstOrNull()
                         statusText = "提示：${problem.hint}（棋盘上发光的点就是关键位置）"
                     },
@@ -724,7 +724,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                 ) { Text("提示") }
                 OutlinedButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = {
+                    onClick = {Haptics.click(); 
                         game = buildProblemGame(problem)
                         version++
                         step = 0
@@ -737,7 +737,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                 ) { Text("演示正解") }
                 OutlinedButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = { reset(index) },
+                    onClick = {Haptics.click();  reset(index) },
                     modifier = Modifier.weight(1f)
                 ) { Text("重开") }
             }

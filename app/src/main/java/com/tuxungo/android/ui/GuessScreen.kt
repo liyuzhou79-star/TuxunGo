@@ -408,7 +408,7 @@ fun GuessScreen(onBack: () -> Unit) {
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.weight(1f)
             )
-            TextButton(onClick = onBack) { Text("‹ 返回") }
+            TextButton(onClick = { Haptics.click(); onBack() }) { Text("‹ 返回") }
         }
         Text(
             text = "AI 自对弈逐手推进，每一手先由你猜 KataGo 的一选：猜中一选 +3 分，猜中二、三选 +1 分。",
@@ -435,7 +435,7 @@ fun GuessScreen(onBack: () -> Unit) {
                     }
                 )
             }
-            OutlinedButton(onClick = { restart(boardSize) }) { Text("重新开始") }
+            OutlinedButton(onClick = {Haptics.click();  restart(boardSize) }) { Text("重新开始") }
         }
         Spacer(modifier = Modifier.height(4.dp))
         Row(
@@ -526,11 +526,11 @@ fun GuessScreen(onBack: () -> Unit) {
                         fontWeight = FontWeight.SemiBold,
                         color = Color(0xFF2F7CF6)
                     )
-                    TextButton(onClick = { restart(boardSize) }) { Text("退出复习") }
+                    TextButton(onClick = {Haptics.click();  restart(boardSize) }) { Text("退出复习") }
                 } else {
                     OutlinedButton(
                         shapes = ButtonDefaults.shapes(),
-                        onClick = {
+                        onClick = {Haptics.click(); 
                             mistakeMode = true
                             loadMistake(0)
                         },
@@ -538,7 +538,7 @@ fun GuessScreen(onBack: () -> Unit) {
                     ) { Text("错题本（${mistakes.size} 题待复习）") }
                     TextButton(
                         shapes = ButtonDefaults.shapes(),
-                        onClick = {
+                        onClick = {Haptics.click(); 
                             mistakes = emptyList()
                             saveMistakes()
                         },
@@ -662,12 +662,12 @@ fun GuessScreen(onBack: () -> Unit) {
                 Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(
                         shapes = ButtonDefaults.shapes(),
-                        onClick = { reveal(null, isPass = true, skipped = false) },
+                        onClick = {Haptics.click();  reveal(null, isPass = true, skipped = false) },
                         modifier = Modifier.weight(1f)
                     ) { Text("猜停一手") }
                     OutlinedButton(
                         shapes = ButtonDefaults.shapes(),
-                        onClick = { reveal(null, isPass = false, skipped = true) },
+                        onClick = {Haptics.click();  reveal(null, isPass = false, skipped = true) },
                         modifier = Modifier.weight(1f)
                     ) { Text("跳过这题") }
                 }
@@ -681,7 +681,7 @@ fun GuessScreen(onBack: () -> Unit) {
                 } else {
                     Button(
                         shapes = ButtonDefaults.shapes(),
-                        onClick = { nextQuestion() },
+                        onClick = {Haptics.click();  nextQuestion() },
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(

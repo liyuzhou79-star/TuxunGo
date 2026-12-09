@@ -254,7 +254,7 @@ fun SetupScreen(
         M3eEnter(0) {
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             TextButton(
-                onClick = { showDetail = false },
+                onClick = {Haptics.click();  showDetail = false },
                 shapes = ButtonDefaults.shapes()
             ) { Text("‹ 返回", fontSize = 15.sp) }
             Text(
@@ -806,11 +806,11 @@ fun SetupScreen(
                 fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             TextButton(
-                onClick = onOpenSettings,
+                onClick = { Haptics.click(); onOpenSettings() },
                 shapes = ButtonDefaults.shapes()
             ) { Text("设置", fontSize = 12.sp) }
             TextButton(
-                onClick = onOpenGuide,
+                onClick = { Haptics.click(); onOpenGuide() },
                 shapes = ButtonDefaults.shapes()
             ) { Text("新手指南", fontSize = 12.sp) }
         }

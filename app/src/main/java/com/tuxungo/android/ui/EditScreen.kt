@@ -80,7 +80,7 @@ fun EditScreen(width: Int, height: Int, onStart: (GameConfig) -> Unit, onBack: (
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
-            TextButton(onClick = onBack) { Text("‹ 返回") }
+            TextButton(onClick = { Haptics.click(); onBack() }) { Text("‹ 返回") }
         }
         Text(
             text = "选好棋子颜色后点棋盘放子；点已有的子可以拿掉。",
@@ -117,9 +117,9 @@ fun EditScreen(width: Int, height: Int, onStart: (GameConfig) -> Unit, onBack: (
         }
         Spacer(modifier = Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = tool == EditTool.BLACK, onClick = { tool = EditTool.BLACK }, label = { Text("放黑子") })
-            FilterChip(selected = tool == EditTool.WHITE, onClick = { tool = EditTool.WHITE }, label = { Text("放白子") })
-            FilterChip(selected = tool == EditTool.ERASE, onClick = { tool = EditTool.ERASE }, label = { Text("拿子") })
+            FilterChip(selected = tool == EditTool.BLACK, onClick = {Haptics.tick();  tool = EditTool.BLACK }, label = { Text("放黑子") })
+            FilterChip(selected = tool == EditTool.WHITE, onClick = {Haptics.tick();  tool = EditTool.WHITE }, label = { Text("放白子") })
+            FilterChip(selected = tool == EditTool.ERASE, onClick = {Haptics.tick();  tool = EditTool.ERASE }, label = { Text("拿子") })
         }
         Spacer(modifier = Modifier.height(12.dp))
         Row(
@@ -129,15 +129,15 @@ fun EditScreen(width: Int, height: Int, onStart: (GameConfig) -> Unit, onBack: (
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(text = "轮到：", fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp))
-                FilterChip(selected = startPlayer == Stone.BLACK, onClick = { startPlayer = Stone.BLACK }, label = { Text("黑下") })
-                FilterChip(selected = startPlayer == Stone.WHITE, onClick = { startPlayer = Stone.WHITE }, label = { Text("白下") })
+                FilterChip(selected = startPlayer == Stone.BLACK, onClick = {Haptics.tick();  startPlayer = Stone.BLACK }, label = { Text("黑下") })
+                FilterChip(selected = startPlayer == Stone.WHITE, onClick = {Haptics.tick();  startPlayer = Stone.WHITE }, label = { Text("白下") })
             }
-            TextButton(onClick = { stones = emptyMap(); version++ }) { Text("清空") }
+            TextButton(onClick = {Haptics.click();  stones = emptyMap(); version++ }) { Text("清空") }
         }
         Spacer(modifier = Modifier.height(16.dp))
         Button(
             shapes = ButtonDefaults.shapes(),
-            onClick = {
+            onClick = {Haptics.click(); 
                 val list = stones.map { (p, s) -> Move(s, p.first, p.second) }
                 val probe = GoGame(BoardSize(width, height), 7.5)
                 if (!probe.loadPosition(list, startPlayer)) {
@@ -149,7 +149,7 @@ fun EditScreen(width: Int, height: Int, onStart: (GameConfig) -> Unit, onBack: (
             modifier = Modifier.fillMaxWidth()
         ) { Text("摆好了，开始对弈") }
         Spacer(modifier = Modifier.height(8.dp))
-        OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("取消") }
+        OutlinedButton(onClick = { Haptics.click(); onBack() }, modifier = Modifier.fillMaxWidth()) { Text("取消") }
     }
 
     if (showStartDialog) {

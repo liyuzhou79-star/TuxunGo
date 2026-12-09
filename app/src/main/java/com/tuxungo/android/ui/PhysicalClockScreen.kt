@@ -273,7 +273,7 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f)
             )
-            TextButton(onClick = onBack) { Text("‹ 返回") }
+            TextButton(onClick = { Haptics.click(); onBack() }) { Text("‹ 返回") }
         }
         Text(
             text = "两个人用真棋盘下棋，手机当棋钟：下完一步，点自己这边的钟。",
@@ -289,7 +289,7 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
                 for (m in listOf(5, 10, 20, 30, 60)) {
                     FilterChip(
                         selected = minutes == m,
-                        onClick = { minutes = m },
+                        onClick = {Haptics.tick();  minutes = m },
                         label = { Text("$m 分钟") }
                     )
                 }
@@ -300,12 +300,12 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(
                     selected = periods == 3,
-                    onClick = { periods = 3 },
+                    onClick = {Haptics.tick();  periods = 3 },
                     label = { Text("3 次") }
                 )
                 FilterChip(
                     selected = periods == 5,
-                    onClick = { periods = 5 },
+                    onClick = {Haptics.tick();  periods = 5 },
                     label = { Text("5 次") }
                 )
             }
@@ -317,7 +317,7 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
             Spacer(modifier = Modifier.height(16.dp))
             Button(
                 shapes = ButtonDefaults.shapes(),
-                onClick = { startClock() },
+                onClick = {Haptics.click();  startClock() },
                 modifier = Modifier.fillMaxWidth().height(54.dp)
             ) { Text("开始计时（黑方先行）", fontSize = 17.sp) }
         } else {
@@ -369,13 +369,13 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = { paused = !paused },
+                    onClick = {Haptics.click();  paused = !paused },
                     enabled = winner == null,
                     modifier = Modifier.weight(1f)
                 ) { Text(if (paused) "继续" else "暂停") }
                 OutlinedButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = { resetClock() },
+                    onClick = {Haptics.click();  resetClock() },
                     modifier = Modifier.weight(1f)
                 ) { Text("重置") }
             }

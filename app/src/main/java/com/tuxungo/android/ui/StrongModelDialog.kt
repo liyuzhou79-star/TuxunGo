@@ -151,14 +151,14 @@ fun StrongModelDialog(
                     "info" -> {
                         Button(
                             shapes = ButtonDefaults.shapes(),
-                            onClick = { startDownload() },
+                            onClick = {Haptics.click();  startDownload() },
                             enabled = enoughSpace,
                             modifier = Modifier.fillMaxWidth().height(52.dp)
                         ) { Text("开始下载（约 ${fmtMb(needBytes)}）", fontSize = 16.sp) }
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedButton(
                             shapes = ButtonDefaults.shapes(),
-                            onClick = onDismiss,
+                            onClick = { Haptics.click(); onDismiss() },
                             modifier = Modifier.fillMaxWidth()
                         ) { Text("以后再说") }
                     }
@@ -176,7 +176,7 @@ fun StrongModelDialog(
                         Spacer(modifier = Modifier.height(12.dp))
                         OutlinedButton(
                             shapes = ButtonDefaults.shapes(),
-                            onClick = {
+                            onClick = {Haptics.click(); 
                                 ModelDownload.cancel()
                                 onDismiss()
                             },
@@ -192,7 +192,7 @@ fun StrongModelDialog(
                         Spacer(modifier = Modifier.height(12.dp))
                         Button(
                             shapes = ButtonDefaults.shapes(),
-                            onClick = onDismiss,
+                            onClick = { Haptics.click(); onDismiss() },
                             modifier = Modifier.fillMaxWidth().height(52.dp)
                         ) { Text("完成", fontSize = 16.sp) }
                     }
@@ -201,13 +201,13 @@ fun StrongModelDialog(
                         Spacer(modifier = Modifier.height(12.dp))
                         Button(
                             shapes = ButtonDefaults.shapes(),
-                            onClick = { startDownload() },
+                            onClick = {Haptics.click();  startDownload() },
                             modifier = Modifier.fillMaxWidth().height(52.dp)
                         ) { Text("重试", fontSize = 16.sp) }
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedButton(
                             shapes = ButtonDefaults.shapes(),
-                            onClick = onDismiss,
+                            onClick = { Haptics.click(); onDismiss() },
                             modifier = Modifier.fillMaxWidth()
                         ) { Text("关闭") }
                     }
@@ -220,13 +220,13 @@ fun StrongModelDialog(
                         if (!confirmDelete) {
                             OutlinedButton(
                                 shapes = ButtonDefaults.shapes(),
-                                onClick = { confirmDelete = true },
+                                onClick = {Haptics.click();  confirmDelete = true },
                                 modifier = Modifier.fillMaxWidth()
                             ) { Text("删除强力模型，腾出空间") }
                             Spacer(modifier = Modifier.height(8.dp))
                             Button(
                                 shapes = ButtonDefaults.shapes(),
-                                onClick = onDismiss,
+                                onClick = { Haptics.click(); onDismiss() },
                                 modifier = Modifier.fillMaxWidth().height(52.dp)
                             ) { Text("完成", fontSize = 16.sp) }
                         } else {
@@ -237,7 +237,7 @@ fun StrongModelDialog(
                             Spacer(modifier = Modifier.height(8.dp))
                             Button(
                                 shapes = ButtonDefaults.shapes(),
-                                onClick = {
+                                onClick = {Haptics.click(); 
                                     ModelStore.delete(context, ModelStore.STRONG_ID)
                                     onChanged()
                                     onDismiss()
@@ -247,14 +247,14 @@ fun StrongModelDialog(
                             Spacer(modifier = Modifier.height(8.dp))
                             OutlinedButton(
                                 shapes = ButtonDefaults.shapes(),
-                                onClick = { confirmDelete = false },
+                                onClick = {Haptics.click();  confirmDelete = false },
                                 modifier = Modifier.fillMaxWidth()
                             ) { Text("不删了") }
                         }
                     }
                 }
                 Spacer(modifier = Modifier.height(16.dp))
-                TextButton(onClick = {
+                TextButton(onClick = {Haptics.click(); 
                     if (phase == "downloading") ModelDownload.cancel()
                     onDismiss()
                 }) { Text("‹ 关闭") }

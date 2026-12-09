@@ -159,7 +159,7 @@ fun ModelsScreen(onBack: () -> Unit) {
         M3eEnter(0) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(text = "模型库", style = MaterialTheme.typography.headlineMedium)
-            TextButton(onClick = onBack) { Text("‹ 返回") }
+            TextButton(onClick = { Haptics.click(); onBack() }) { Text("‹ 返回") }
         }
         Spacer(modifier = Modifier.height(4.dp))
         Text(
@@ -178,7 +178,7 @@ fun ModelsScreen(onBack: () -> Unit) {
         M3eEnter(1) {
         Button(
             shapes = ButtonDefaults.shapes(),
-            onClick = { picker.launch(arrayOf("*/*")) },
+            onClick = {Haptics.click();  picker.launch(arrayOf("*/*")) },
             enabled = !importing,
             modifier = Modifier.fillMaxWidth()
         ) { Text(if (importing) "正在校验…" else "上传模型文件") }
@@ -220,22 +220,22 @@ fun ModelsScreen(onBack: () -> Unit) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         when {
                             model.id == ModelStore.STRONG_ID && !model.installed -> {
-                                Button(onClick = { showStrongDownload = true }) {
+                                Button(onClick = {Haptics.click();  showStrongDownload = true }) {
                                     Text("下载强力模型")
                                 }
-                                OutlinedButton(onClick = { renameTarget = model }) { Text("改名") }
+                                OutlinedButton(onClick = {Haptics.click();  renameTarget = model }) { Text("改名") }
                             }
                             !model.installed -> {
-                                OutlinedButton(onClick = {
+                                OutlinedButton(onClick = {Haptics.click(); 
                                     ModelStore.restore(context, model.id)
                                     refresh++
                                     Toast.makeText(context, "已恢复：${model.displayName}", Toast.LENGTH_SHORT).show()
                                 }) { Text("恢复") }
-                                OutlinedButton(onClick = { renameTarget = model }) { Text("改名") }
+                                OutlinedButton(onClick = {Haptics.click();  renameTarget = model }) { Text("改名") }
                             }
                             else -> {
                                 if (model.id != activeId && !model.isHumanOnly) {
-                                    OutlinedButton(onClick = {
+                                    OutlinedButton(onClick = {Haptics.click(); 
                                         ModelStore.setActive(context, model.id)
                                         refresh++
                                         Toast.makeText(context, "已切换为：${model.displayName}", Toast.LENGTH_SHORT).show()
@@ -244,12 +244,12 @@ fun ModelsScreen(onBack: () -> Unit) {
                                 if (!model.isHumanOnly) {
                                     OutlinedButton(
                                         shapes = ButtonDefaults.shapes(),
-                                        onClick = { runSpeedTest(model) },
+                                        onClick = {Haptics.click();  runSpeedTest(model) },
                                         enabled = testingId == null
                                     ) { Text(if (testingId == model.id) "测速中…" else "测速") }
                                 }
-                                OutlinedButton(onClick = { renameTarget = model }) { Text("改名") }
-                                OutlinedButton(onClick = { deleteTarget = model }) { Text("删除") }
+                                OutlinedButton(onClick = {Haptics.click();  renameTarget = model }) { Text("改名") }
+                                OutlinedButton(onClick = {Haptics.click();  deleteTarget = model }) { Text("删除") }
                             }
                         }
                     }

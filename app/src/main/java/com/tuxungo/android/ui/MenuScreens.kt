@@ -45,7 +45,7 @@ fun ScreenHeader(title: String, subtitle: String = "", onBack: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         TextButton(
-            onClick = onBack,
+            onClick = { Haptics.click(); onBack() },
             shapes = ButtonDefaults.shapes()
         ) { Text("‹ 返回", fontSize = 15.sp) }
         Spacer(modifier = Modifier.width(2.dp))

@@ -331,11 +331,11 @@ fun LibraryScreen(
     ) {
         M3eEnter(0) {
         Row {
-            TextButton(onClick = onBack) { Text("‹ 返回") }
+            TextButton(onClick = { Haptics.click(); onBack() }) { Text("‹ 返回") }
             Spacer(modifier = Modifier.weight(1f))
-            TextButton(onClick = { showImportDialog = true }) { Text("导入") }
-            TextButton(onClick = { exportAllSgf() }) { Text("导出全部") }
-            TextButton(onClick = { showNewFolder = true }) { Text("新建文件夹") }
+            TextButton(onClick = {Haptics.click();  showImportDialog = true }) { Text("导入") }
+            TextButton(onClick = {Haptics.click();  exportAllSgf() }) { Text("导出全部") }
+            TextButton(onClick = {Haptics.click();  showNewFolder = true }) { Text("新建文件夹") }
         }
         Text("棋谱库", style = MaterialTheme.typography.headlineMedium)
         Text(
@@ -518,16 +518,16 @@ fun LibraryScreen(
             Row {
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = {
+                    onClick = {Haptics.click(); 
                         renameFolderTarget = selectedFolder
                         renameFolderText = selectedFolder.name
                     }
                 ) { Text("重命名文件夹", fontSize = 12.sp) }
-                TextButton(onClick = { deleteFolderTarget = selectedFolder.id }) {
+                TextButton(onClick = {Haptics.click();  deleteFolderTarget = selectedFolder.id }) {
                     Text("删除文件夹（棋谱移到未分类）", fontSize = 12.sp)
                 }
                 if (selectedFolder.name == "自动保存") {
-                    TextButton(onClick = { clearAutoTarget = selectedFolder }) {
+                    TextButton(onClick = {Haptics.click();  clearAutoTarget = selectedFolder }) {
                         Text("清空自动保存", fontSize = 12.sp)
                     }
                 }
@@ -538,7 +538,7 @@ fun LibraryScreen(
             if (!selectionMode) {
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = {
+                    onClick = {Haptics.click(); 
                         selectionMode = true
                         selectedIds = emptySet()
                     },
@@ -549,15 +549,15 @@ fun LibraryScreen(
                     text = "已选 ${selectedIds.size} 项",
                     fontSize = 13.sp, fontWeight = FontWeight.SemiBold
                 )
-                TextButton(onClick = {
+                TextButton(onClick = {Haptics.click(); 
                     selectedIds = shown.map { it.id }.toSet()
                 }) { Text("全选", fontSize = 12.sp) }
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = { showBatchDelete = true },
+                    onClick = {Haptics.click();  showBatchDelete = true },
                     enabled = selectedIds.isNotEmpty()
                 ) { Text("删除所选", fontSize = 12.sp) }
-                TextButton(onClick = {
+                TextButton(onClick = {Haptics.click(); 
                     selectionMode = false
                     selectedIds = emptySet()
                 }) { Text("取消", fontSize = 12.sp) }
@@ -671,24 +671,24 @@ fun LibraryScreen(
                         }
                     }
                     Row {
-                        TextButton(onClick = { onOpenGame(g) }) { Text("打开复盘") }
+                        TextButton(onClick = {Haptics.click();  onOpenGame(g) }) { Text("打开复盘") }
                         TextButton(
                             shapes = ButtonDefaults.shapes(),
-                            onClick = {
+                            onClick = {Haptics.click(); 
                                 renameTarget = g
                                 renameText = g.title
                             }
                         ) { Text("改名") }
-                        TextButton(onClick = { moveTarget = g }) { Text("移动") }
+                        TextButton(onClick = {Haptics.click();  moveTarget = g }) { Text("移动") }
                         TextButton(
                             shapes = ButtonDefaults.shapes(),
-                            onClick = {
+                            onClick = {Haptics.click(); 
                                 LibraryStore.duplicateGame(context, g)
                                 refresh()
                             }
                         ) { Text("复制") }
-                        TextButton(onClick = { exportSgf(g) }) { Text("导出") }
-                        TextButton(onClick = { deleteTarget = g }) { Text("删除") }
+                        TextButton(onClick = {Haptics.click();  exportSgf(g) }) { Text("导出") }
+                        TextButton(onClick = {Haptics.click();  deleteTarget = g }) { Text("删除") }
                     }
                     }
                 }

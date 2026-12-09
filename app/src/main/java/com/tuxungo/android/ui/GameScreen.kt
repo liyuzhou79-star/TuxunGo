@@ -2197,21 +2197,21 @@ fun GameScreen(
                 )
                 Row {
                     if (clockEnabled && !finished) {
-                        TextButton(onClick = { userPaused = !userPaused }) {
+                        TextButton(onClick = {Haptics.click();  userPaused = !userPaused }) {
                             Text(if (userPaused) "继续" else "暂停")
                         }
                     }
-                    TextButton(onClick = {
+                    TextButton(onClick = {Haptics.click(); 
                         PositionShare.share(
                             context, game,
                             "对局 · 第 ${game.moves.size} 手 · " +
                                 if (game.current == Stone.BLACK) "黑方行棋" else "白方行棋"
                         )
                     }) { Text("分享", maxLines = 1, softWrap = false) }
-                    TextButton(onClick = { focusMode = !focusMode }) {
+                    TextButton(onClick = {Haptics.click();  focusMode = !focusMode }) {
                     Text(if (focusMode) "退出专注" else "专注")
                 }
-                TextButton(onClick = { fullscreen = false }) { Text("退出全屏") }
+                TextButton(onClick = {Haptics.click();  fullscreen = false }) { Text("退出全屏") }
                 }
             }
             val fsA = analysis
@@ -2518,7 +2518,7 @@ fun GameScreen(
                             Text("分析中…", maxLines = 1, softWrap = false)
                         }
                         analysisFreshFs -> Button(
-                            onClick = {
+                            onClick = {Haptics.click(); 
                                 analysis = null
                                 analysisKey = -1
                                 selectedCandidate = 0
@@ -2529,7 +2529,7 @@ fun GameScreen(
                             modifier = Modifier.weight(1f)
                         ) { Text("关闭分析", maxLines = 1, softWrap = false) }
                         else -> Button(
-                            onClick = { runAnalysis(false, userInitiated = true) },
+                            onClick = {Haptics.click();  runAnalysis(false, userInitiated = true) },
                             enabled = analysisAllowed && !finished,
                             modifier = Modifier.weight(1f)
                         ) {
@@ -2555,11 +2555,11 @@ fun GameScreen(
                             Text("判断中…", maxLines = 1, softWrap = false)
                         }
                         judgmentFreshFs -> Button(
-                            onClick = { judgment = null; judgmentKey = -1 },
+                            onClick = {Haptics.click();  judgment = null; judgmentKey = -1 },
                             modifier = Modifier.weight(1f)
                         ) { Text("关闭形势判断", maxLines = 1, softWrap = false) }
                         else -> Button(
-                            onClick = { runJudgment() },
+                            onClick = {Haptics.click();  runJudgment() },
                             enabled = analysisAllowed && !finished,
                             modifier = Modifier.weight(1f)
                         ) {
@@ -2574,7 +2574,7 @@ fun GameScreen(
                 }
                 OutlinedButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = { fullscreen = false },
+                    onClick = {Haptics.click();  fullscreen = false },
                     modifier = Modifier.weight(1f)
                 ) { Text("退出全屏") }
             }
@@ -2586,7 +2586,7 @@ fun GameScreen(
                 ) {
                     OutlinedButton(
                         shapes = ButtonDefaults.shapes(),
-                        onClick = {
+                        onClick = {Haptics.click(); 
                             if (game.pass()) {
                                 version++
                                 resultDismissed = false
@@ -2604,7 +2604,7 @@ fun GameScreen(
                     }
                     OutlinedButton(
                         shapes = ButtonDefaults.shapes(),
-                        onClick = { doUndo() },
+                        onClick = {Haptics.click();  doUndo() },
                         enabled = game.moves.isNotEmpty() &&
                             (!bothAi || !eveRunning),
                         modifier = Modifier.weight(1f),
@@ -2616,7 +2616,7 @@ fun GameScreen(
                     }
                     OutlinedButton(
                         shapes = ButtonDefaults.shapes(),
-                        onClick = { showResignConfirm = true },
+                        onClick = {Haptics.click();  showResignConfirm = true },
                         enabled = !finished && anyHumanSide,
                         modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
@@ -2629,7 +2629,7 @@ fun GameScreen(
             }
             if (analyzing || judging) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    TextButton(onClick = { cancelAnalysis() }) { Text("取消分析", maxLines = 1, softWrap = false) }
+                    TextButton(onClick = {Haptics.click();  cancelAnalysis() }) { Text("取消分析", maxLines = 1, softWrap = false) }
                 }
             }
         }
@@ -2644,7 +2644,7 @@ fun GameScreen(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
         ) {
-            TextButton(onClick = { requestExit() }) { Text("‹ 返回") }
+            TextButton(onClick = {Haptics.click();  requestExit() }) { Text("‹ 返回") }
             Text(
                 text = if (userPaused) "已暂停" else status,
                 fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
@@ -2653,14 +2653,14 @@ fun GameScreen(
                 modifier = Modifier.weight(1f)
             )
             if (clockEnabled && !finished) {
-                TextButton(onClick = { userPaused = !userPaused }) {
+                TextButton(onClick = {Haptics.click();  userPaused = !userPaused }) {
                     Text(if (userPaused) "继续" else "暂停")
                 }
             }
-            TextButton(onClick = { focusMode = !focusMode }) {
+            TextButton(onClick = {Haptics.click();  focusMode = !focusMode }) {
                 Text(if (focusMode) "退出专注" else "专注")
             }
-            TextButton(onClick = {
+            TextButton(onClick = {Haptics.click(); 
                 PositionShare.share(
                     context, game,
                     "对局 · 第 ${game.moves.size} 手 · " +
@@ -2668,16 +2668,16 @@ fun GameScreen(
                 )
             }) { Text("分享", maxLines = 1, softWrap = false) }
             if (config.oneColor) {
-                TextButton(onClick = { showTrueColors = !showTrueColors }) {
+                TextButton(onClick = {Haptics.click();  showTrueColors = !showTrueColors }) {
                     Text(if (showTrueColors) "一色" else "显色")
                 }
             }
             if (finished && resultDismissed) {
-                TextButton(onClick = { resultDismissed = false }) {
+                TextButton(onClick = {Haptics.click();  resultDismissed = false }) {
                     Text("结果")
                 }
             }
-            TextButton(onClick = { fullscreen = true }) { Text("全屏", maxLines = 1, softWrap = false) }
+            TextButton(onClick = {Haptics.click();  fullscreen = true }) { Text("全屏", maxLines = 1, softWrap = false) }
         }
         // Player cards: who plays each side, captures and that
         // side's remaining clock. The side to move is tinted and
@@ -3014,13 +3014,13 @@ fun GameScreen(
             ) {
                 Button(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = { onReview(buildLibraryGame()) },
+                    onClick = {Haptics.click();  onReview(buildLibraryGame()) },
                     modifier = Modifier.weight(1f),
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                 ) { Text("查看复盘") }
                 OutlinedButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = { showSaveToLibrary = true },
+                    onClick = {Haptics.click();  showSaveToLibrary = true },
                     modifier = Modifier.weight(1f),
                     enabled = !savedToLibrary
                 ) { Text(if (savedToLibrary) "已收藏" else "收藏棋谱") }
@@ -3029,7 +3029,7 @@ fun GameScreen(
         }
         if (anyEngineFailed) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = { startEngine() }) { Text("重试引擎") }
+                TextButton(onClick = {Haptics.click();  startEngine() }) { Text("重试引擎") }
                 Text(
                     text = "引擎不可用时可先手动对下",
                     fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -3051,7 +3051,7 @@ fun GameScreen(
                 ) {
                     Text("走势（已隐藏）", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(modifier = Modifier.weight(1f))
-                    TextButton(onClick = { trendHidden = false }) {
+                    TextButton(onClick = {Haptics.click();  trendHidden = false }) {
                         Text("显示", fontSize = 12.sp)
                     }
                 }
@@ -3315,7 +3315,7 @@ fun GameScreen(
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = {
+                    onClick = {Haptics.click(); 
                         game.finishScoringWith(deadSet)
                         scoringMode = false
                         version++
@@ -3327,7 +3327,7 @@ fun GameScreen(
                 ) { Text("确认数目") }
                 OutlinedButton(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = {
+                    onClick = {Haptics.click(); 
                         scoringMode = false
                         scoringNote = ""
                         if (game.finished && game.scoringDead == null) {
@@ -3491,7 +3491,7 @@ fun GameScreen(
                             null
                         }
                     )
-                    TextButton(onClick = { analysisExpanded = !analysisExpanded }) {
+                    TextButton(onClick = {Haptics.click();  analysisExpanded = !analysisExpanded }) {
                         Text(if (analysisExpanded) "收起" else "展开")
                     }
                 }
@@ -3606,16 +3606,16 @@ fun GameScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(
                         selected = showTerritory,
-                        onClick = { showTerritory = !showTerritory },
+                        onClick = {Haptics.tick();  showTerritory = !showTerritory },
                         label = { Text("地盘显示") }
                     )
-                    OutlinedButton(onClick = { runAnalysis(deep = true, userInitiated = true) }, enabled = !analyzing) {
+                    OutlinedButton(onClick = {Haptics.click();  runAnalysis(deep = true, userInitiated = true) }, enabled = !analyzing) {
                         Text("深度分析")
                     }
                     if (selected != null && !bothAi) {
                         Button(
                             shapes = ButtonDefaults.shapes(),
-                            onClick = {
+                            onClick = {Haptics.click(); 
                                 val cand = selected
                                 val capsBefore = totalCaptures()
                                 val applied = when {
@@ -3643,7 +3643,7 @@ fun GameScreen(
                     Text(text = "显示", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     FilterChip(
                         selected = humanMarks,
-                        onClick = {
+                        onClick = {Haptics.tick(); 
                             humanMarks = !humanMarks
                             SettingsStore.save(
                                 context,
@@ -3671,7 +3671,7 @@ fun GameScreen(
                     )
                     FilterChip(
                         selected = topThreeOnly,
-                        onClick = {
+                        onClick = {Haptics.tick(); 
                             topThreeOnly = !topThreeOnly
                             SettingsStore.save(
                                 context,
@@ -3695,7 +3695,7 @@ fun GameScreen(
                         Text(text = "分析范围", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         FilterChip(
                             selected = autoSide == "both",
-                            onClick = {
+                            onClick = {Haptics.tick(); 
                                 autoSide = "both"
                                 SettingsStore.save(context, settings.copy(autoAnalysisSide = "both", humanMarks = humanMarks, topThreeOnly = topThreeOnly, refereeEnabled = refereeEnabled, aiBlunders = aiBlunders))
                             },
@@ -3703,7 +3703,7 @@ fun GameScreen(
                         )
                         FilterChip(
                             selected = autoSide == "B",
-                            onClick = {
+                            onClick = {Haptics.tick(); 
                                 autoSide = "B"
                                 SettingsStore.save(context, settings.copy(autoAnalysisSide = "B", humanMarks = humanMarks, topThreeOnly = topThreeOnly, refereeEnabled = refereeEnabled, aiBlunders = aiBlunders))
                             },
@@ -3711,7 +3711,7 @@ fun GameScreen(
                         )
                         FilterChip(
                             selected = autoSide == "W",
-                            onClick = {
+                            onClick = {Haptics.tick(); 
                                 autoSide = "W"
                                 SettingsStore.save(context, settings.copy(autoAnalysisSide = "W", humanMarks = humanMarks, topThreeOnly = topThreeOnly, refereeEnabled = refereeEnabled, aiBlunders = aiBlunders))
                             },
@@ -3792,7 +3792,7 @@ fun GameScreen(
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(
                 shapes = ButtonDefaults.shapes(),
-                onClick = {
+                onClick = {Haptics.click(); 
                     if (game.pass()) {
                         version++
                         resultDismissed = false
@@ -3810,7 +3810,7 @@ fun GameScreen(
             }
             OutlinedButton(
                 shapes = ButtonDefaults.shapes(),
-                onClick = { doUndo() },
+                onClick = {Haptics.click();  doUndo() },
                 enabled = game.moves.isNotEmpty() && (!bothAi || !eveRunning),
                 modifier = Modifier.weight(1f),
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
@@ -3821,7 +3821,7 @@ fun GameScreen(
             }
             OutlinedButton(
                 shapes = ButtonDefaults.shapes(),
-                onClick = { showResignConfirm = true },
+                onClick = {Haptics.click();  showResignConfirm = true },
                 enabled = !finished && anyHumanSide,
                 modifier = Modifier.weight(1f),
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
@@ -3849,7 +3849,7 @@ fun GameScreen(
                         Text("分析中…", maxLines = 1, softWrap = false)
                     }
                     analysisFresh -> Button(
-                        onClick = {
+                        onClick = {Haptics.click(); 
                             analysis = null
                             analysisKey = -1
                             selectedCandidate = 0
@@ -3861,7 +3861,7 @@ fun GameScreen(
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                     ) { Text("关闭分析", maxLines = 1, softWrap = false) }
                     else -> OutlinedButton(
-                        onClick = { runAnalysis(deep = false, userInitiated = true) },
+                        onClick = {Haptics.click();  runAnalysis(deep = false, userInitiated = true) },
                         enabled = analysisAllowed && !finished,
                         modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
@@ -3886,12 +3886,12 @@ fun GameScreen(
                         Text("判断中…", maxLines = 1, softWrap = false)
                     }
                     judgmentFresh -> Button(
-                        onClick = { judgment = null; judgmentKey = -1 },
+                        onClick = {Haptics.click();  judgment = null; judgmentKey = -1 },
                         modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                     ) { Text("关闭形势判断", maxLines = 1, softWrap = false) }
                     else -> OutlinedButton(
-                        onClick = { runJudgment() },
+                        onClick = {Haptics.click();  runJudgment() },
                         enabled = !analyzing && !aiThinking && !finished,
                         modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
@@ -3904,7 +3904,7 @@ fun GameScreen(
             }
             OutlinedButton(
                 shapes = ButtonDefaults.shapes(),
-                onClick = { enterScoring() },
+                onClick = {Haptics.click();  enterScoring() },
                 enabled = !scoringBusy && !aiThinking && (!bothAi || !eveRunning) &&
                     (!finished || (game.resignedBy == null &&
                         game.timeoutBy == null && game.scoringDead == null)),
@@ -3918,7 +3918,7 @@ fun GameScreen(
         }
         if (analyzing || judging) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = { cancelAnalysis() }) { Text("取消分析", maxLines = 1, softWrap = false) }
+                TextButton(onClick = {Haptics.click();  cancelAnalysis() }) { Text("取消分析", maxLines = 1, softWrap = false) }
             }
         }
         if ((takeoverBlack || takeoverWhite) && !isPve && !isEve) {
@@ -3947,7 +3947,7 @@ fun GameScreen(
                             )
                             TextButton(
                                 shapes = ButtonDefaults.shapes(),
-                                onClick = {
+                                onClick = {Haptics.click(); 
                                     val intent = android.content.Intent(
                                         android.content.Intent.ACTION_SEND
                                     ).apply {
@@ -3994,7 +3994,7 @@ fun GameScreen(
             if (bothAi) {
                 Button(
                     shapes = ButtonDefaults.shapes(),
-                    onClick = {
+                    onClick = {Haptics.click(); 
                         if (eveRunning) {
                             cancelAi()
                             eveRunning = false
@@ -4008,7 +4008,7 @@ fun GameScreen(
             }
             OutlinedButton(
                 shapes = ButtonDefaults.shapes(),
-                onClick = { showAiPanel = true },
+                onClick = {Haptics.click();  showAiPanel = true },
                 enabled = !finished,
                 modifier = Modifier.weight(1f)
             ) { Text("AI 托管") }
@@ -4666,7 +4666,7 @@ private fun MiniTrend(
                 modifier = Modifier.clickable { onSideChange(false) }
                     .padding(horizontal = 4.dp)
             )
-            TextButton(onClick = onHide) {
+            TextButton(onClick = { Haptics.click(); onHide() }) {
                 Text("隐藏", fontSize = 12.sp)
             }
         }
@@ -5285,7 +5285,7 @@ private fun AiSideSection(
                     for ((v, label) in listOf(50 to "简单", 200 to "中等", 800 to "困难", 2000 to "超强")) {
                         FilterChip(
                             selected = cfg.visits == v,
-                            onClick = { onCfgChange(cfg.copy(visits = v)) },
+                            onClick = {Haptics.tick();  onCfgChange(cfg.copy(visits = v)) },
                             label = { Text(label, maxLines = 1) },
                             modifier = Modifier.weight(1f)
                         )

@@ -562,7 +562,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 字阶和间距统一了一遍：设置子页标题、棋谱库标题都改成官方字阶，崩溃记录行的箭头和菜单卡片一样大\n· 设置子页的大分组间距统一成 16dp",
+            whatsNew = "· 震动补全了：现在全 App 每个按钮、每个选项点下去都有轻震，之前只有一部分有\n· 关掉设置里的「震动反馈」总开关，全部静默",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
