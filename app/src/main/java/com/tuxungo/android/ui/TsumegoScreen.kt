@@ -13,6 +13,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -379,11 +381,11 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 8.dp, vertical = 12.dp)
     ) {
+        M3eEnter(0) {
         Row(modifier = Modifier.fillMaxWidth()) {
             Text(
                 text = "死活题训练",
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.weight(1f)
             )
             TextButton(onClick = onBack) { Text("‹ 返回") }
@@ -391,10 +393,11 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             Text(
                 text = "已解 ${solvedSet.size} / ${TSUMEGO_PROBLEMS.size} 题",
-                fontSize = 13.sp, color = Color.Gray,
+                fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f)
             )
             TextButton(
+                shapes = ButtonDefaults.shapes(),
                 onClick = {
                     val unsolved = TSUMEGO_PROBLEMS.indices.filter { it !in solvedSet }
                     val pool = unsolved.ifEmpty { TSUMEGO_PROBLEMS.indices.toList() }
@@ -404,9 +407,11 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                 enabled = !challengeMode
             ) { Text("随机一题") }
             TextButton(
+                shapes = ButtonDefaults.shapes(),
                 onClick = { showPicker = true },
                 enabled = !challengeMode
             ) { Text("选题") }
+        }
         }
         if (challengeMode) {
             Row(
@@ -424,6 +429,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                     modifier = Modifier.weight(1f)
                 )
                 TextButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         if (challengeOver) {
                             startChallenge()
@@ -437,7 +443,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
             if (!challengeOver) {
                 Box(
                     modifier = Modifier.fillMaxWidth().height(6.dp)
-                        .background(Color.Gray.copy(alpha = 0.25f))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
                 ) {
                     Box(
                         modifier = Modifier
@@ -461,7 +467,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                 Text(
                     text = "限时挑战：全部题目随机顺序，每题 90 秒" +
                         if (challengeBest > 0) " · 最佳 $challengeBest 题" else "",
-                    fontSize = 12.sp, color = Color.Gray,
+                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f)
                 )
                 TextButton(onClick = { startChallenge() }) {
@@ -516,11 +522,13 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
         }
         Row(modifier = Modifier.fillMaxWidth()) {
             TextButton(
+                shapes = ButtonDefaults.shapes(),
                 onClick = { reset(index - 1) },
                 enabled = index > 0 && !challengeMode
             ) { Text("‹ 上一题") }
             Spacer(modifier = Modifier.weight(1f))
             TextButton(
+                shapes = ButtonDefaults.shapes(),
                 onClick = { reset(index + 1) },
                 enabled = index < TSUMEGO_PROBLEMS.size - 1 && !challengeMode
             ) { Text("下一题 ›") }
@@ -532,7 +540,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
         if (problem.level.isNotEmpty()) {
             Text(
                 text = "难度 · ${problem.level}",
-                fontSize = 12.sp, color = Color.Gray
+                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Text(
@@ -541,12 +549,12 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
             color = if (solved) Color(0xFF2E7D32) else Color(0xFF2F7CF6)
         )
         if (solveInfo.isNotEmpty()) {
-            Text(text = solveInfo, fontSize = 12.sp, color = Color.Gray)
+            Text(text = solveInfo, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (!solved && missTotal > 0) {
             Text(
                 text = "这道题累计错过 $missTotal 次",
-                fontSize = 12.sp, color = Color.Gray
+                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Spacer(modifier = Modifier.height(6.dp))
@@ -682,6 +690,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                 )
             } else if (index < TSUMEGO_PROBLEMS.size - 1) {
                 Button(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = { reset(index + 1) },
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("下一题") }
@@ -693,6 +702,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
             }
         } else if (demoMode) {
             Button(
+                shapes = ButtonDefaults.shapes(),
                 onClick = { reset(index) },
                 modifier = Modifier.fillMaxWidth()
             ) { Text("自己试一次") }
@@ -701,6 +711,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                 horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)
             ) {
                 OutlinedButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         hintPoint = problem.steps.getOrNull(step)?.accept?.firstOrNull()
                         statusText = "提示：${problem.hint}（棋盘上发光的点就是关键位置）"
@@ -712,6 +723,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                     enabled = !replyPending
                 ) { Text("提示") }
                 OutlinedButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         game = buildProblemGame(problem)
                         version++
@@ -724,6 +736,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                     enabled = !challengeMode && !replyPending
                 ) { Text("演示正解") }
                 OutlinedButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = { reset(index) },
                     modifier = Modifier.weight(1f)
                 ) { Text("重开") }
@@ -743,6 +756,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                     TSUMEGO_PROBLEMS.forEachIndexed { i, p ->
                         val bestSec = prefs.getInt("best_$i", Int.MAX_VALUE)
                         TextButton(
+                            shapes = ButtonDefaults.shapes(),
                             onClick = {
                                 showPicker = false
                                 if (i != index) reset(i) else reset(index)
@@ -766,7 +780,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                                     } else {
                                         ""
                                     },
-                                    fontSize = 12.sp, color = Color.Gray
+                                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }

@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -83,11 +85,12 @@ fun StatsScreen(onBack: () -> Unit) {
                 TSUMEGO_PROBLEMS.size
             )
         }
+        M3eEnter(0) {
         GameCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
                     text = "棋力自测",
-                    fontSize = 16.sp, fontWeight = FontWeight.SemiBold
+                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 if (rankEstimate == null) {
@@ -95,7 +98,7 @@ fun StatsScreen(onBack: () -> Unit) {
                         text = "数据还不够：去打一盘定级对局（开局设置里给 AI " +
                             "选个段位），或者先做几道死活题，这里就能估出" +
                             "你的大致棋力。",
-                        fontSize = 13.sp, color = Color.Gray
+                        fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 } else {
                     Text(
@@ -109,21 +112,23 @@ fun StatsScreen(onBack: () -> Unit) {
                     for (line in rankEstimate.basis) {
                         Text(
                             text = "· $line",
-                            fontSize = 12.sp, color = Color.Gray
+                            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     Text(
                         text = "按 App 内的定级 AI 和训练数据粗估，只是个参考区间。",
-                        fontSize = 12.sp, color = Color.Gray
+                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
         }
+        }
         Spacer(modifier = Modifier.height(12.dp))
 
+        M3eEnter(1) {
         GameCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text(text = "对局总览", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                Text(text = "对局总览", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(8.dp))
                 if (games.isEmpty()) {
                     EmptyState(
@@ -142,12 +147,13 @@ fun StatsScreen(onBack: () -> Unit) {
                 }
             }
         }
+        }
         Spacer(modifier = Modifier.height(12.dp))
 
         if (finished.isNotEmpty()) {
             GameCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text(text = "胜负分布", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                    Text(text = "胜负分布", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
                     val pct = blackWins * 100 / finished.size
                     StatRow("黑胜", "$blackWins 局（$pct%）")
@@ -165,7 +171,7 @@ fun StatsScreen(onBack: () -> Unit) {
         if (recent.size >= 2) {
             GameCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text(text = "最近对局手数", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                    Text(text = "最近对局手数", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
                     val maxMoves = recent.maxOf { it.moves.size }.coerceAtLeast(1)
                     Canvas(
@@ -187,7 +193,7 @@ fun StatsScreen(onBack: () -> Unit) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "最近 ${recent.size} 局，最长 ${recent.maxOf { it.moves.size }} 手",
-                        fontSize = 12.sp, color = Color.Gray
+                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -196,7 +202,7 @@ fun StatsScreen(onBack: () -> Unit) {
 
         GameCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text(text = "训练进度", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                Text(text = "训练进度", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(8.dp))
                 StatRow("死活题已解", "$tsumegoSolved / ${TSUMEGO_PROBLEMS.size} 题")
                 StatRow(
@@ -216,7 +222,7 @@ fun StatsScreen(onBack: () -> Unit) {
         Spacer(modifier = Modifier.height(16.dp))
         Text(
             text = "数据只来自保存在本机的棋谱库和训练记录，不联网、不上传。",
-            fontSize = 12.sp, color = Color.Gray
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
@@ -228,7 +234,7 @@ private fun StatRow(label: String, value: String) {
             .fillMaxWidth()
             .padding(vertical = 2.dp)
     ) {
-        Text(text = label, fontSize = 14.sp, color = Color.Gray, modifier = Modifier.weight(1f))
+        Text(text = label, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
         Text(text = value, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
     }
 }

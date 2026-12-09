@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
@@ -590,22 +592,28 @@ fun ReviewScreen(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 12.dp, vertical = 8.dp)
     ) {
+        M3eEnter(0) {
         Row {
             TextButton(onClick = { requestReviewExit() }) { Text("‹ 返回") }
             Spacer(modifier = Modifier.weight(1f))
             if (current.id.isBlank()) {
                 TextButton(onClick = { showSaveDialog = true }) { Text("收藏棋谱") }
             } else if (savedNote) {
-                Text("已收藏", fontSize = 13.sp, color = Color.Gray)
+                Text("已收藏", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        Text(current.title, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        Text(
+            current.title,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold
+        )
         Text(
             "${current.modeLabel} · ${current.resultText.ifBlank { "无结果记录" }} · 共 $totalMoves 手 · " +
                 java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault())
                     .format(java.util.Date(current.createdAt)),
-            fontSize = 13.sp, color = Color.Gray
+            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        }
         Spacer(modifier = Modifier.height(8.dp))
 
         val branch = branchGame
@@ -645,10 +653,11 @@ fun ReviewScreen(
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 Text(
                     "试下中（从第 $branchBasePly 手分叉，已试 ${branch.moves.size - branchBasePly} 手）",
-                    fontSize = 13.sp, color = Color.Gray,
+                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f)
                 )
                 TextButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         PositionShare.share(
                             context, branch,
@@ -663,11 +672,13 @@ fun ReviewScreen(
             Spacer(modifier = Modifier.height(4.dp))
             Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
                 Button(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = { branchAnalyze() },
                     enabled = !branchBusy,
                     modifier = Modifier.weight(1f)
                 ) { Text(if (branchBusy) "分析中…" else "分析这条分支") }
                 OutlinedButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         if (branch.moves.size > branchBasePly) {
                             branch.undo()
@@ -683,6 +694,7 @@ fun ReviewScreen(
             Spacer(modifier = Modifier.height(6.dp))
             Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         branch.pass()
                         branchPending = null
@@ -692,10 +704,12 @@ fun ReviewScreen(
                     modifier = Modifier.weight(1f)
                 ) { Text("停一手") }
                 OutlinedButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = { showBranchSave = true },
                     modifier = Modifier.weight(1f)
                 ) { Text("存为棋谱") }
                 OutlinedButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = { exitBranch() },
                     modifier = Modifier.weight(1f)
                 ) { Text("退出试下") }
@@ -863,6 +877,7 @@ fun ReviewScreen(
                 horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)
             ) {
                 OutlinedButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = { autoPlaying = !autoPlaying },
                     modifier = Modifier.weight(1f)
                 ) { Text(if (autoPlaying) "暂停" else "自动播放") }
@@ -882,10 +897,12 @@ fun ReviewScreen(
                 horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)
             ) {
                 OutlinedButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = { enterBranch() },
                     modifier = Modifier.weight(1f)
                 ) { Text("试下") }
                 OutlinedButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         val stat = turns?.getOrNull(ply)
                         val cap = if (stat != null) {
@@ -901,6 +918,7 @@ fun ReviewScreen(
             }
             Row {
                 TextButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         Thread {
                             val ok = PositionShare.saveToGallery(
@@ -927,6 +945,7 @@ fun ReviewScreen(
                     horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)
                 ) {
                     OutlinedButton(
+                        shapes = ButtonDefaults.shapes(),
                         onClick = {
                             markPlys.lastOrNull { it < ply }?.let { ply = it }
                         },
@@ -934,6 +953,7 @@ fun ReviewScreen(
                         modifier = Modifier.weight(1f)
                     ) { Text("‹ 上个关键点") }
                     OutlinedButton(
+                        shapes = ButtonDefaults.shapes(),
                         onClick = {
                             markPlys.firstOrNull { it > ply }?.let { ply = it }
                         },
@@ -978,12 +998,12 @@ fun ReviewScreen(
                     }
                     Text(
                         "AI 一选：$bestText · 实战：$actualText",
-                        fontSize = 13.sp, color = Color.Gray
+                        fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     if (!best?.bestPv.isNullOrBlank() && ply < totalMoves) {
                         Text(
                             "棋盘上的虚影是 AI 一选之后的推荐变化",
-                            fontSize = 12.sp, color = Color.Gray
+                            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -1074,7 +1094,7 @@ fun ReviewScreen(
                 Spacer(modifier = Modifier.padding(start = 8.dp))
                 Text(
                     "第 $ply 手时的地盘归属（按你的判断设置着色）",
-                    fontSize = 12.sp, color = Color.Gray
+                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -1103,13 +1123,14 @@ fun ReviewScreen(
                     } else {
                         "白领先约 ${fmtNum(-s.lead)} 目"
                     },
-                fontSize = 12.sp, color = Color.Gray
+                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
 
         when {
             turns != null -> {
+                M3eEnter(1) {
                 WinrateChart(
                     turns = turns!!,
                     perspective = perspective,
@@ -1122,6 +1143,7 @@ fun ReviewScreen(
                     showDeliberate = marks.any { it.kind == MarkKind.DELIBERATE },
                     showVulgar = marks.any { it.kind == MarkKind.VULGAR }
                 )
+                }
                 val summary = ReviewMath.gameSummary(
                     current.moves, turns!!, current.size
                 )
@@ -1131,7 +1153,7 @@ fun ReviewScreen(
                         Column(modifier = Modifier.padding(14.dp)) {
                             Text(
                                 text = "整局讲评",
-                                fontSize = 15.sp,
+                                style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.SemiBold
                             )
                             Spacer(modifier = Modifier.height(6.dp))
@@ -1151,7 +1173,7 @@ fun ReviewScreen(
                             if (summary.blunders.isEmpty()) {
                                 Text(
                                     text = "全场没有大恶手，双方发挥稳定。",
-                                    fontSize = 13.sp, color = Color.Gray
+                                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             } else {
                                 for (b in summary.blunders) {
@@ -1244,7 +1266,7 @@ fun ReviewScreen(
                                 text = "全场统计：黑方恶手 ${summary.blackBlunders} 次" +
                                     " · 白方恶手 ${summary.whiteBlunders} 次" +
                                     " · 妙手 ${summary.brilliantCount} 次",
-                                fontSize = 12.sp, color = Color.Gray
+                                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -1268,7 +1290,7 @@ fun ReviewScreen(
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             "对局时已算好 ${statsMap.size} 手，只需补算 $progressTotal 手；已完成 $progressDone 手。补完会自动保存，下次打开直接看。",
-                            fontSize = 12.sp, color = Color.Gray
+                            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -1284,20 +1306,23 @@ fun ReviewScreen(
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             "共需分析 ${missingTurns.size} 手（以后新打的对局会在对局时就偷偷算好，复盘秒开）。选一种分析方式：",
-                            fontSize = 12.sp, color = Color.Gray
+                            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(modifier = Modifier.height(10.dp))
                         Button(
+                            shapes = ButtonDefaults.shapes(),
                             onClick = { startAnalysis(40) },
                             modifier = Modifier.fillMaxWidth()
                         ) { Text("快速分析（够看恶手妙手）") }
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedButton(
+                            shapes = ButtonDefaults.shapes(),
                             onClick = { startAnalysis(100) },
                             modifier = Modifier.fillMaxWidth()
                         ) { Text("精准分析（更慢，数字更准）") }
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedButton(
+                            shapes = ButtonDefaults.shapes(),
                             onClick = { startAnalysis(250) },
                             modifier = Modifier.fillMaxWidth()
                         ) { Text("高精度分析（最慢，胜率和目差最可靠）") }
@@ -1305,7 +1330,7 @@ fun ReviewScreen(
                 }
             }
             totalMoves == 0 -> {
-                Text("这局还没有落子记录，没法复盘。", fontSize = 13.sp, color = Color.Gray)
+                Text("这局还没有落子记录，没法复盘。", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
 
@@ -1325,11 +1350,11 @@ fun ReviewScreen(
             Text(
                 "恶手 $blunders 个 · 妙手 $brilliants 个" +
                     (keyMark?.let { " · 全场波动最大：第 ${it.moveNumber} 手（${fmtDelta(it.deltaPercent)}）" } ?: ""),
-                fontSize = 13.sp, color = Color.Gray
+                fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(4.dp))
             if (sideMarks.isEmpty()) {
-                Text("这一方没有被标出的恶手或妙手。", fontSize = 13.sp, color = Color.Gray)
+                Text("这一方没有被标出的恶手或妙手。", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             for (mark in sideMarks.sortedByDescending { abs(it.deltaPercent) }) {
                 val (label, color) = when (mark.kind) {
@@ -1361,10 +1386,11 @@ fun ReviewScreen(
             }
             Text(
                 "判定：胜率掉 15% 以上为恶手；下出 AI 一选、不亏，且这一选明显甩开其他候选（胜率拉开 5% 以上）才算妙手；全场胜率波动最大的一手为关键手。",
-                fontSize = 11.sp, color = Color.Gray
+                fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedButton(
+                shapes = ButtonDefaults.shapes(),
                 onClick = {
                     val t = turns!!
                     val comments = HashMap<Int, String>()
@@ -1403,6 +1429,7 @@ fun ReviewScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
         Button(
+            shapes = ButtonDefaults.shapes(),
             onClick = {
                 val stones = mutableListOf<Move>()
                 for (y in 0 until current.size.height) {
@@ -1480,7 +1507,7 @@ fun WinrateChart(
     val winColor = Color(0xFFB03A2E)
     val leadColor = Color(0xFFE6A817)
     val greenFill = Color(0xFF43A047).copy(alpha = 0.30f)
-    val gridColor = Color.Gray.copy(alpha = 0.35f)
+    val gridColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
     val cursorColor = Color(0xFF6A1B9A)
     // Single-side mode (winSide != null, used by the in-game trend
     // dialog since 2.64.0): only that side's win-rate line is drawn
@@ -1650,25 +1677,25 @@ private fun ChartLegend(
                 .size(width = 16.dp, height = 3.dp)
                 .background(Color(0xFFB03A2E))
         )
-        Text(" 胜率  ", fontSize = 11.sp, color = Color.Gray)
+        Text(" 胜率  ", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Box(
             modifier = Modifier
                 .size(width = 16.dp, height = 3.dp)
                 .background(Color(0xFFE6A817))
         )
-        Text(" 目差  ", fontSize = 11.sp, color = Color.Gray)
+        Text(" 目差  ", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Box(
             modifier = Modifier
                 .size(12.dp)
                 .background(Color(0xFF43A047).copy(alpha = 0.40f))
         )
-        Text(" 优势区 ≥75%  ", fontSize = 11.sp, color = Color.Gray)
+        Text(" 优势区 ≥75%  ", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Box(
             modifier = Modifier
                 .size(10.dp)
                 .background(Color(0xFF6A1B9A), shape = androidx.compose.foundation.shape.CircleShape)
         )
-        Text(" 当前手", fontSize = 11.sp, color = Color.Gray)
+        Text(" 当前手", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (showDeliberate) {
             Box(
                 modifier = Modifier
@@ -1676,7 +1703,7 @@ private fun ChartLegend(
                     .size(10.dp)
                     .background(Color(0xFFC62828), shape = androidx.compose.foundation.shape.CircleShape)
             )
-            Text(" AI 故意失误", fontSize = 11.sp, color = Color.Gray)
+            Text(" AI 故意失误", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (showVulgar) {
             Box(
@@ -1685,12 +1712,12 @@ private fun ChartLegend(
                     .size(10.dp)
                     .background(Color(0xFF1565C0), shape = androidx.compose.foundation.shape.CircleShape)
             )
-            Text(" AI 故意俗手", fontSize = 11.sp, color = Color.Gray)
+            Text(" AI 故意俗手", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
     Text(
         "按住曲线左右拖动，可以跳到任意一手",
-        fontSize = 11.sp, color = Color.Gray
+        fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
     )
 }
 
@@ -1717,6 +1744,7 @@ private fun RepeatStepButton(
         }
     }
     Button(
+        shapes = ButtonDefaults.shapes(),
         onClick = onStep,
         enabled = enabled,
         modifier = Modifier.pointerInput(enabled) {

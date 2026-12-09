@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -395,19 +397,20 @@ fun GuessScreen(onBack: () -> Unit) {
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 8.dp, vertical = 12.dp)
     ) {
+        M3eEnter(0) {
         Row(modifier = Modifier.fillMaxWidth()) {
             Text(
                 text = "猜一选训练",
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.weight(1f)
             )
             TextButton(onClick = onBack) { Text("‹ 返回") }
         }
         Text(
             text = "AI 自对弈逐手推进，每一手先由你猜 KataGo 的一选：猜中一选 +3 分，猜中二、三选 +1 分。",
-            fontSize = 13.sp, color = Color.Gray
+            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        }
         Spacer(modifier = Modifier.height(8.dp))
         Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
             for (s in listOf(9, 13, 19)) {
@@ -424,7 +427,7 @@ fun GuessScreen(onBack: () -> Unit) {
             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
         ) {
-            Text("难度", fontSize = 13.sp, color = Color.Gray)
+            Text("难度", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             for ((v, label) in listOf(100 to "快速", 300 to "标准", 800 to "深度")) {
                 FilterChip(
                     selected = visits == v,
@@ -467,6 +470,7 @@ fun GuessScreen(onBack: () -> Unit) {
                 },
                 dismissButton = {
                     TextButton(
+                        shapes = ButtonDefaults.shapes(),
                         onClick = {
                             showSummary = false
                             restart(boardSize)
@@ -478,7 +482,7 @@ fun GuessScreen(onBack: () -> Unit) {
         if (savedBestScore > 0 || savedBestStreak > 0) {
             Text(
                 text = "历史最佳：得分 $savedBestScore · 连对 $savedBestStreak",
-                fontSize = 12.sp, color = Color.Gray
+                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         if (mistakes.isNotEmpty() || mistakeMode) {
@@ -496,6 +500,7 @@ fun GuessScreen(onBack: () -> Unit) {
                     TextButton(onClick = { restart(boardSize) }) { Text("退出复习") }
                 } else {
                     OutlinedButton(
+                        shapes = ButtonDefaults.shapes(),
                         onClick = {
                             mistakeMode = true
                             loadMistake(0)
@@ -503,6 +508,7 @@ fun GuessScreen(onBack: () -> Unit) {
                         enabled = phase != GuessPhase.THINKING
                     ) { Text("错题本（${mistakes.size} 题待复习）") }
                     TextButton(
+                        shapes = ButtonDefaults.shapes(),
                         onClick = {
                             mistakes = emptyList()
                             saveMistakes()
@@ -517,7 +523,7 @@ fun GuessScreen(onBack: () -> Unit) {
                 horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
             ) {
-                Text("题目来源", fontSize = 13.sp, color = Color.Gray)
+                Text("题目来源", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 androidx.compose.material3.FilterChip(
                     selected = sourceMode == "self",
                     onClick = {
@@ -556,7 +562,7 @@ fun GuessScreen(onBack: () -> Unit) {
                 GuessPhase.REVEALED -> feedback
             },
             fontSize = 13.sp,
-            color = if (phase == GuessPhase.REVEALED) Color(0xFF2F7CF6) else Color.Gray
+            color = if (phase == GuessPhase.REVEALED) Color(0xFF2F7CF6) else MaterialTheme.colorScheme.onSurfaceVariant
         )
         val humanVertex = result?.humanTopVertex ?: ""
         if (phase == GuessPhase.REVEALED && humanVertex.isNotEmpty() && humanVertex != "pass") {
@@ -602,23 +608,26 @@ fun GuessScreen(onBack: () -> Unit) {
             GuessPhase.GUESSING -> {
                 Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(
+                        shapes = ButtonDefaults.shapes(),
                         onClick = { reveal(null, isPass = true, skipped = false) },
                         modifier = Modifier.weight(1f)
                     ) { Text("猜停一手") }
                     OutlinedButton(
+                        shapes = ButtonDefaults.shapes(),
                         onClick = { reveal(null, isPass = false, skipped = true) },
                         modifier = Modifier.weight(1f)
                     ) { Text("跳过这题") }
                 }
             }
             GuessPhase.THINKING -> {
-                Text("正在等 AI 给出候选…", fontSize = 13.sp, color = Color.Gray)
+                Text("正在等 AI 给出候选…", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             GuessPhase.REVEALED -> {
                 if (game.finished) {
-                    Text("这盘棋已经下完了，点「重新开始」再来一局。", fontSize = 13.sp, color = Color.Gray)
+                    Text("这盘棋已经下完了，点「重新开始」再来一局。", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else {
                     Button(
+                        shapes = ButtonDefaults.shapes(),
                         onClick = { nextQuestion() },
                         modifier = Modifier.fillMaxWidth()
                     ) {
