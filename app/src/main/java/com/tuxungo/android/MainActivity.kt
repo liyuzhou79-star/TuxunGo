@@ -550,7 +550,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 收尾扫一遍：首页「对局设置」、彩蛋档案、摆棋页、对局形势标题这些漏网的标题也走主题字阶\n· 全 App 自查完成：说明文字再无散落的灰色，标题全走字阶 token，棋盘、棋子、徽章原样不动",
+            whatsNew = "· 按压回弹统一：主按钮、导航卡、菜单卡、模式卡全走同一套 0.97 按压＋弹簧回弹，之前各写各的按压、有的还不会弹\n· 主按钮按下仍缩到 0.97、松手弹回；渐变、描边、选中态、圆角原样不动",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false

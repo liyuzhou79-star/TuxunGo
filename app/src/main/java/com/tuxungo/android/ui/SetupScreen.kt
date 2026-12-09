@@ -4,7 +4,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -778,11 +777,9 @@ private fun ModeOption(
 ) {
     val colors = MaterialTheme.colorScheme
     val interaction = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    val scale by androidx.compose.animation.core.animateFloatAsState(
-        targetValue = if (pressed) 0.96f else 1f,
-        label = "modeOptionPress"
-    )
+    // M3E (2.80.0): the shared expressive press scale (0.97 +
+    // spring rebound) replaces this card's own 0.96 tween.
+    val scale = rememberExpressivePressScale(interaction)
     Card(
         modifier = modifier.graphicsLayer { scaleX = scale; scaleY = scale },
         onClick = onClick,

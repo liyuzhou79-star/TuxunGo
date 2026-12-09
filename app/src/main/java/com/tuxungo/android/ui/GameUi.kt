@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,7 +16,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -68,7 +66,9 @@ fun GameButton(
 ) {
     val scheme = MaterialTheme.colorScheme
     val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
+    // M3E (2.80.0): the shared expressive press scale — 0.97 with
+    // a spring rebound — replaces the old hard snap.
+    val pressScale = rememberExpressivePressScale(interaction)
     val top: Color
     val bottom: Color
     val fg: Color
@@ -88,7 +88,7 @@ fun GameButton(
     Box(
         modifier = modifier
             .graphicsLayer {
-                val s = if (pressed && enabled) 0.97f else 1f
+                val s = if (enabled) pressScale else 1f
                 scaleX = s
                 scaleY = s
             }

@@ -1,11 +1,9 @@
 package com.tuxungo.android.ui
 
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -25,7 +23,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -98,11 +95,9 @@ fun NavCard(
 ) {
     val colors = MaterialTheme.colorScheme
     val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    val scale by animateFloatAsState(
-        targetValue = if (pressed) 0.96f else 1f,
-        label = "navCardPress"
-    )
+    // M3E (2.80.0): the shared expressive press scale (0.97 +
+    // spring rebound) replaces this card's own 0.96 tween.
+    val scale = rememberExpressivePressScale(interaction)
     Card(
         modifier = modifier
             .height(if (icon != null) 148.dp else 118.dp)
@@ -154,11 +149,9 @@ fun MenuCard(
 ) {
     val colors = MaterialTheme.colorScheme
     val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    val scale by animateFloatAsState(
-        targetValue = if (pressed) 0.98f else 1f,
-        label = "menuCardPress"
-    )
+    // M3E (2.80.0): the shared expressive press scale (0.97 +
+    // spring rebound) replaces this card's own 0.98 tween.
+    val scale = rememberExpressivePressScale(interaction)
     Card(
         modifier = modifier
             .fillMaxWidth()
