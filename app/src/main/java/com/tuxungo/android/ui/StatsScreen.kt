@@ -1,5 +1,7 @@
 package com.tuxungo.android.ui
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -25,6 +28,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
 import com.tuxungo.android.LibraryStore
 import com.tuxungo.android.RankEstimate
 import com.tuxungo.android.RankedStore
@@ -136,10 +140,10 @@ fun StatsScreen(onBack: () -> Unit) {
                         desc = "去下一盘，这里就会有数据了。"
                     )
                 } else {
-                    StatRow("棋谱总数", "${games.size} 局")
-                    StatRow("已下完", "${finished.size} 局")
+                    StatRow("棋谱总数", "${rememberCountUp(games.size)} 局")
+                    StatRow("已下完", "${rememberCountUp(finished.size)} 局")
                     StatRow("进行中存档", "${games.size - finished.size} 局")
-                    StatRow("总手数", "$totalMoves 手")
+                    StatRow("总手数", "${rememberCountUp(totalMoves)} 手")
                     StatRow("平均每局", "$avgMoves 手")
                     if (longest != null) {
                         StatRow("最长一局", "${longest.moves.size} 手（${longest.modeLabel}）")
@@ -151,13 +155,14 @@ fun StatsScreen(onBack: () -> Unit) {
         Spacer(modifier = Modifier.height(12.dp))
 
         if (finished.isNotEmpty()) {
+        M3eEnter(2) {
             GameCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(text = "胜负分布", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
                     val pct = blackWins * 100 / finished.size
-                    StatRow("黑胜", "$blackWins 局（$pct%）")
-                    StatRow("白胜", "$whiteWins 局（${100 - pct}%）")
+                    StatRow("黑胜", "${rememberCountUp(blackWins)} 局（${rememberCountUp(pct)}%）")
+                    StatRow("白胜", "${rememberCountUp(whiteWins)} 局（${rememberCountUp(100 - pct)}%）")
                     Spacer(modifier = Modifier.height(6.dp))
                     val modes = finished.groupBy { it.modeLabel }
                     for ((mode, list) in modes) {
@@ -165,10 +170,12 @@ fun StatsScreen(onBack: () -> Unit) {
                     }
                 }
             }
+        }
             Spacer(modifier = Modifier.height(12.dp))
         }
 
         if (recent.size >= 2) {
+        M3eEnter(3) {
             GameCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(text = "最近对局手数", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
@@ -197,14 +204,16 @@ fun StatsScreen(onBack: () -> Unit) {
                     )
                 }
             }
+        }
             Spacer(modifier = Modifier.height(12.dp))
         }
 
+        M3eEnter(4) {
         GameCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(text = "训练进度", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(8.dp))
-                StatRow("死活题已解", "$tsumegoSolved / ${TSUMEGO_PROBLEMS.size} 题")
+                StatRow("死活题已解", "${rememberCountUp(tsumegoSolved)} / ${TSUMEGO_PROBLEMS.size} 题")
                 StatRow(
                     "猜一选历史最佳",
                     if (guessBest.first > 0 || guessBest.second > 0) {
@@ -219,12 +228,26 @@ fun StatsScreen(onBack: () -> Unit) {
                 )
             }
         }
+        }
         Spacer(modifier = Modifier.height(16.dp))
         Text(
             text = "数据只来自保存在本机的棋谱库和训练记录，不联网、不上传。",
             fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
+}
+
+/**
+ * Count-up on entry: 0 → [target] over 600ms. (animateIntAsState
+ * starts at the target on first composition, so Animatable it is.)
+ */
+@Composable
+private fun rememberCountUp(target: Int): Int {
+    val anim = remember { Animatable(0f) }
+    LaunchedEffect(target) {
+        anim.animateTo(target.toFloat(), tween(600))
+    }
+    return anim.value.roundToInt()
 }
 
 @Composable

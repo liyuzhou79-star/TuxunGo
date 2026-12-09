@@ -1,6 +1,7 @@
 package com.tuxungo.android.ui
 
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -360,7 +361,7 @@ fun LibraryScreen(
             FilterChip(
                 selected = selected == "ALL",
                 onClick = { Haptics.tick(); selected = "ALL" },
-                label = { Text("全部 ${games.size}") },
+                label = { ChipLabel("全部 ${games.size}") },
                 shapes = FilterChipDefaults.shapes(),
                 leadingIcon = if (selected == "ALL") {
                     {
@@ -378,7 +379,7 @@ fun LibraryScreen(
                 FilterChip(
                     selected = selected == f.id,
                     onClick = { Haptics.tick(); selected = f.id },
-                    label = { Text("${f.name} ${games.count { it.folderId == f.id }}") },
+                    label = { ChipLabel("${f.name} ${games.count { it.folderId == f.id }}") },
                     shapes = FilterChipDefaults.shapes(),
                     leadingIcon = if (selected == f.id) {
                         {
@@ -396,7 +397,7 @@ fun LibraryScreen(
             FilterChip(
                 selected = selected == null,
                 onClick = { Haptics.tick(); selected = null },
-                label = { Text("未分类 ${games.count { it.folderId == null }}") },
+                label = { ChipLabel("未分类 ${games.count { it.folderId == null }}") },
                 shapes = FilterChipDefaults.shapes(),
                 leadingIcon = if (selected == null) {
                     {
@@ -1084,5 +1085,31 @@ private fun decodeSgfBytes(bytes: ByteArray): String {
             .decode(java.nio.ByteBuffer.wrap(bytes)).toString()
     } catch (e: Exception) {
         String(bytes, java.nio.charset.Charset.forName("GBK"))
+    }
+}
+
+/**
+ * Chip label whose count rolls instead of jumping when the library
+ * changes (same fade+slide spec as the 3.0.6 training status text).
+ */
+@Composable
+private fun ChipLabel(text: String) {
+    androidx.compose.animation.AnimatedContent(
+        targetState = text,
+        transitionSpec = {
+            androidx.compose.animation.fadeIn(
+                animationSpec = androidx.compose.animation.core.tween(180)
+            ) + androidx.compose.animation.slideInVertically(
+                animationSpec = androidx.compose.animation.core.tween(180)
+            ) { it / 3 } togetherWith
+                androidx.compose.animation.fadeOut(
+                    animationSpec = androidx.compose.animation.core.tween(120)
+                ) + androidx.compose.animation.slideOutVertically(
+                    animationSpec = androidx.compose.animation.core.tween(120)
+                ) { -it / 3 }
+        },
+        label = "chipLabel"
+    ) { value ->
+        Text(value)
     }
 }
