@@ -1,8 +1,10 @@
 package com.tuxungo.android.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.animation.core.Spring
@@ -26,7 +29,9 @@ import androidx.compose.animation.core.spring
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -40,6 +45,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -200,18 +206,53 @@ fun SetupScreen(
     val configSummary = modeLabel + " · ${width}×${height} · " +
         if (clockMinutes > 0) "${clockMinutes} 分钟" else "不限时"
 
+    // 3.0.19: Beta 样子——Scaffold＋大顶栏（大标题＋副标题），内容
+    // 左右 16dp、上下 12／32dp，卡间距 12dp。
+    Scaffold(
+        topBar = {
+            LargeTopAppBar(
+                title = {
+                    Column {
+                        Text(
+                            "TuxunGo",
+                            style = MaterialTheme.typography.headlineLargeEmphasized
+                        )
+                        Text(
+                            "免费开源的围棋对弈与 AI 分析",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                }
+            )
+        }
+    ) { padding ->
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(20.dp)
+            .padding(padding)
+            .padding(horizontal = 16.dp)
+            .padding(top = 12.dp, bottom = 32.dp)
     ) {
-        // M3E（2.75.0）：首页品牌卡交错入场（第 0 块），标题走
-        // M3E 强调字阶，副文案走 onSurfaceVariant。
+        // 3.0.19：首页状态卡按 Beta 的样子——extraLarge 圆角＋
+        // 调色盘渐变＋强调字阶；吉祥物（品牌）和点五下开隐藏
+        // 数据的彩蛋原样保留，名字和标语挪到顶栏去了。
         M3eEnter(0) {
-        GameCard(modifier = Modifier.fillMaxWidth()) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(MaterialTheme.shapes.extraLarge)
+                .background(
+                    Brush.linearGradient(
+                        listOf(
+                            MaterialTheme.colorScheme.primaryContainer,
+                            MaterialTheme.colorScheme.surfaceContainer
+                        )
+                    )
+                )
+                .padding(20.dp)
+        ) {
         Row(
-            modifier = Modifier.padding(16.dp),
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
         ) {
             // The mascot. Five quick taps in a row open the
@@ -234,21 +275,27 @@ fun SetupScreen(
                     }
             )
             Spacer(modifier = Modifier.width(14.dp))
-            Column {
-                Text(text = "TuxunGo", style = MaterialTheme.typography.headlineMedium)
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text = "免费开源的围棋对弈与 AI 分析",
-                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    text = "内置 KataGo 引擎",
+                    style = MaterialTheme.typography.titleLargeEmphasized,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
                 Text(
-                    text = "内置 KataGo 引擎 · 完全离线",
-                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    text = "当前模型：$activeModelName",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+                Text(
+                    text = "完全离线 · 无需联网",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
             }
         }
         }
         }
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         if (showDetail) {
         M3eEnter(0) {
@@ -718,7 +765,7 @@ fun SetupScreen(
             }
         }
         if (!showDetail) {
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(12.dp))
         M3eEnter(2) {
         MenuCard(
             title = "对局设置",
@@ -753,10 +800,16 @@ fun SetupScreen(
             M3eEnter(5) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.large
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
             ) {
             Column(modifier = Modifier.padding(16.dp)) {
-            Text(text = "最近棋谱", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            Text(
+                text = "最近棋谱",
+                style = MaterialTheme.typography.titleMediumEmphasized
+            )
             Spacer(modifier = Modifier.height(4.dp))
             for (g in recentGames) {
                 Row(
@@ -770,7 +823,7 @@ fun SetupScreen(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             "${g.title} · ${g.moves.size} 手",
-                            fontSize = 13.sp,
+                            style = MaterialTheme.typography.bodyMedium,
                             maxLines = 1,
                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
@@ -784,7 +837,7 @@ fun SetupScreen(
                                 } else {
                                     ""
                                 },
-                            fontSize = 12.sp,
+                            style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
@@ -810,18 +863,20 @@ fun SetupScreen(
                         ""
                     }
                 },
-                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             TextButton(
                 onClick = { Haptics.click(); onOpenSettings() },
                 shapes = ButtonDefaults.shapes()
-            ) { Text("设置", fontSize = 12.sp) }
+            ) { Text("设置", style = MaterialTheme.typography.bodySmall) }
             TextButton(
                 onClick = { Haptics.click(); onOpenGuide() },
                 shapes = ButtonDefaults.shapes()
-            ) { Text("新手指南", fontSize = 12.sp) }
+            ) { Text("新手指南", style = MaterialTheme.typography.bodySmall) }
         }
         }
+    }
     }
 
     if (showEgg) {

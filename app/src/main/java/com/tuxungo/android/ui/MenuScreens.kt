@@ -1,6 +1,5 @@
 package com.tuxungo.android.ui
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -16,9 +15,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -105,29 +106,41 @@ fun NavCard(
         onClick = onClick,
         interactionSource = interaction,
         shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = colors.surface),
-        border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.55f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        colors = CardDefaults.cardColors(
+            containerColor = colors.surfaceContainer
+        )
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             if (icon != null) {
-                AppIcon(
-                    kind = icon,
-                    modifier = Modifier.size(30.dp),
-                    tint = colors.primary
-                )
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(MaterialTheme.shapes.medium)
+                        .background(colors.primaryContainer),
+                    contentAlignment = Alignment.Center
+                ) {
+                    AppIcon(
+                        kind = icon,
+                        modifier = Modifier.size(28.dp),
+                        tint = colors.onPrimaryContainer
+                    )
+                }
                 Spacer(modifier = Modifier.height(6.dp))
             }
-            Text(text = title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMediumEmphasized
+            )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = desc, fontSize = 12.sp,
+                text = desc,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2
             )
             Spacer(modifier = Modifier.weight(1f))
             Text(
                 text = foot,
-                fontSize = 12.sp,
+                style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.primary
             )
@@ -159,9 +172,9 @@ fun MenuCard(
         onClick = onClick,
         interactionSource = interaction,
         shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = colors.surface),
-        border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.55f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        colors = CardDefaults.cardColors(
+            containerColor = colors.surfaceContainer
+        )
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
@@ -178,33 +191,36 @@ fun MenuCard(
                     AppIcon(
                         kind = icon,
                         modifier = Modifier.size(28.dp),
-                        tint = colors.primary
+                        tint = colors.onPrimaryContainer
                     )
                 }
                 Spacer(modifier = Modifier.width(12.dp))
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = title, fontSize = 17.sp,
-                    fontWeight = FontWeight.SemiBold
+                    text = title,
+                    style = MaterialTheme.typography.titleMediumEmphasized
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = desc, fontSize = 13.sp,
+                    text = desc,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 if (foot.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = foot, fontSize = 12.sp,
+                        text = foot,
+                        style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.primary
                     )
                 }
             }
-            Text(
-                text = "›", fontSize = 24.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+            Icon(
+                imageVector = ChevronRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }
