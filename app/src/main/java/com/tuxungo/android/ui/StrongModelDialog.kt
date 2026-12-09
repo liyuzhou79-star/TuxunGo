@@ -164,8 +164,15 @@ fun StrongModelDialog(
                     }
                     "downloading" -> {
                         val frac = (downloaded.toDouble() / needBytes).coerceIn(0.0, 1.0)
+                        // 3.1.14: bar glides toward the true fraction
+                        // instead of stepping per network chunk.
+                        val smoothFrac by androidx.compose.animation.core.animateFloatAsState(
+                            targetValue = frac.toFloat(),
+                            animationSpec = androidx.compose.animation.core.tween(300),
+                            label = "downloadBar"
+                        )
                         LinearProgressIndicator(
-                            progress = { frac.toFloat() },
+                            progress = { smoothFrac },
                             modifier = Modifier.fillMaxWidth()
                         )
                         Spacer(modifier = Modifier.height(8.dp))
