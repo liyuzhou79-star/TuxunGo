@@ -219,9 +219,30 @@ fun ModelsScreen(onBack: () -> Unit) {
             modifier = Modifier.fillMaxWidth()
         ) { Text(if (importing) "正在校验…" else "上传模型文件") }
         }
-        if (statusText.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(text = statusText, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+        // 3.1.16: status line glides in instead of popping
+        // (AnimatedContent, Guess score-line spec).
+        AnimatedContent(
+            targetState = statusText,
+            transitionSpec = {
+                fadeIn(
+                    animationSpec = tween(180)
+                ) + slideInVertically(
+                    animationSpec = tween(180)
+                ) { it / 3 } togetherWith
+                    fadeOut(
+                        animationSpec = tween(120)
+                    ) + slideOutVertically(
+                        animationSpec = tween(120)
+                    ) { -it / 3 }
+            },
+            label = "modelStatus"
+        ) { text ->
+            if (text.isNotEmpty()) {
+                Column {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(text = text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+                }
+            }
         }
         Spacer(modifier = Modifier.height(16.dp))
 
