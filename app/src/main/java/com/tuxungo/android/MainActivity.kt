@@ -554,7 +554,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 全 App 30 个对话框换上官方 M3E 大圆角，要做决定的标题更粗，点按钮有轻震\n· 其余全部原样；棋盘、棋子、徽章原样不动",
+            whatsNew = "· 修了对局设置页点「用时／棋盘大小」会闪退的问题：分组改成直接展开，棋钟溢出菜单换官方的\n· 分组标题的箭头换成会转的 M3E 图标，点标题有轻震",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false

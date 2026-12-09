@@ -3,6 +3,7 @@ package com.tuxungo.android.ui
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.draw.rotate
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,9 +20,12 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
@@ -468,12 +472,7 @@ fun SetupScreen(
         SetupSection(title = "用时（棋钟）", expanded = secClock, onToggle = { secClock = !secClock }) {
         androidx.compose.material3.ButtonGroup(
             overflowIndicator = { menuState ->
-                IconButton(onClick = { menuState.show() }) {
-                    Icon(
-                        imageVector = Icons.Filled.MoreVert,
-                        contentDescription = "更多"
-                    )
-                }
+                ButtonGroupDefaults.OverflowIndicator(menuState = menuState)
             },
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -845,11 +844,22 @@ private fun SetupSection(
     onToggle: () -> Unit,
     content: @Composable () -> Unit
 ) {
+    // 展开箭头：M3E 弹性弹簧转 180 度（收起 0 度、展开 180 度）。
+    val arrowRotation by animateFloatAsState(
+        targetValue = if (expanded) 180f else 0f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMediumLow
+        )
+    )
     Row(
         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onToggle() }
+            .clickable {
+                Haptics.tick()
+                onToggle()
+            }
             .padding(vertical = 6.dp)
     ) {
         Text(
@@ -858,12 +868,17 @@ private fun SetupSection(
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.weight(1f)
         )
-        Text(
-            text = if (expanded) "▾" else "▸",
-            fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+        Icon(
+            imageVector = Icons.Filled.KeyboardArrowDown,
+            contentDescription = if (expanded) "收起" else "展开",
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.rotate(arrowRotation)
         )
     }
-    androidx.compose.animation.AnimatedVisibility(visible = expanded) {
+    // 2.89.0：不用 AnimatedVisibility 的高度动画展开——ButtonGroup 在
+    // 变化中的高度里量尺寸是闪退疑点；改成直接出内容，排版条件和进页
+    // 面时完全一样。
+    if (expanded) {
         Column {
             Spacer(modifier = Modifier.height(6.dp))
             content()
