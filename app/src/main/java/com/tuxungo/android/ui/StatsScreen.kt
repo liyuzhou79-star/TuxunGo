@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -164,6 +165,14 @@ fun StatsScreen(onBack: () -> Unit) {
                     StatRow("黑胜", "${rememberCountUp(blackWins)} 局（${rememberCountUp(pct)}%）")
                     StatRow("白胜", "${rememberCountUp(whiteWins)} 局（${rememberCountUp(100 - pct)}%）")
                     Spacer(modifier = Modifier.height(6.dp))
+                    val winShare = rememberProgressUp(blackWins.toFloat() / finished.size)
+                    LinearProgressIndicator(
+                        progress = { winShare },
+                        modifier = Modifier.fillMaxWidth(),
+                        color = Color(0xFF424242),
+                        trackColor = Color(0xFFE0E0E0)
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
                     val modes = finished.groupBy { it.modeLabel }
                     for ((mode, list) in modes) {
                         StatRow(mode, "${list.size} 局")
@@ -216,6 +225,13 @@ fun StatsScreen(onBack: () -> Unit) {
                 Text(text = "训练进度", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(8.dp))
                 StatRow("死活题已解", "${rememberCountUp(tsumegoSolved)} / ${TSUMEGO_PROBLEMS.size} 题")
+                Spacer(modifier = Modifier.height(6.dp))
+                val tsumegoShare = rememberProgressUp(tsumegoSolved.toFloat() / TSUMEGO_PROBLEMS.size.coerceAtLeast(1))
+                LinearProgressIndicator(
+                    progress = { tsumegoShare },
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(modifier = Modifier.height(6.dp))
                 StatRow(
                     "猜一选历史最佳",
                     if (guessBest.first > 0 || guessBest.second > 0) {
@@ -250,6 +266,19 @@ private fun rememberCountUp(target: Int): Int {
         anim.animateTo(target.toFloat(), tween(600))
     }
     return anim.value.roundToInt()
+}
+
+/**
+ * Progress fill on entry: 0 → [target] over 600ms. (animateFloatAsState
+ * starts at the target on first composition, so Animatable it is.)
+ */
+@Composable
+private fun rememberProgressUp(target: Float): Float {
+    val anim = remember { Animatable(0f) }
+    LaunchedEffect(target) {
+        anim.animateTo(target.coerceIn(0f, 1f), tween(600))
+    }
+    return anim.value
 }
 
 @Composable
