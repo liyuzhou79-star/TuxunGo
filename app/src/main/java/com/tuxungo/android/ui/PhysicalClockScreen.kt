@@ -386,18 +386,19 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
     if (winner != null && showWinnerDialog) {
         AlertDialog(
             onDismissRequest = { showWinnerDialog = false },
-            title = { Text("对局结束") },
+            title = { Text("对局结束", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 Text(
                     if (winner == Stone.BLACK) "白方超时，黑方胜。" else "黑方超时，白方胜。"
                 )
             },
             confirmButton = {
-                TextButton(onClick = { startClock() }) { Text("再来一局") }
+                TextButton(onClick = { Haptics.click(); startClock() }) { Text("再来一局") }
             },
             dismissButton = {
-                TextButton(onClick = { showWinnerDialog = false }) { Text("查看棋盘") }
-            }
+                TextButton(onClick = { Haptics.click(); showWinnerDialog = false }) { Text("查看棋盘") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 }

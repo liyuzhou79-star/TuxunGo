@@ -493,17 +493,19 @@ fun GuessScreen(onBack: () -> Unit) {
                     )
                 },
                 confirmButton = {
-                    TextButton(onClick = { showSummary = false }) { Text("继续") }
+                    TextButton(onClick = { Haptics.click(); showSummary = false }) { Text("继续") }
                 },
                 dismissButton = {
                     TextButton(
                         shapes = ButtonDefaults.shapes(),
                         onClick = {
+                            Haptics.click()
                             showSummary = false
                             restart(boardSize)
                         }
                     ) { Text("重新开始") }
-                }
+                },
+                shape = MaterialTheme.shapes.extraLarge
             )
         }
         if (savedBestScore > 0 || savedBestStreak > 0) {

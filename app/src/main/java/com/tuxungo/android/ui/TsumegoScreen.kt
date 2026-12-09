@@ -758,6 +758,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                         TextButton(
                             shapes = ButtonDefaults.shapes(),
                             onClick = {
+                                Haptics.click()
                                 showPicker = false
                                 if (i != index) reset(i) else reset(index)
                             },
@@ -788,8 +789,9 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                 }
             },
             confirmButton = {
-                TextButton(onClick = { showPicker = false }) { Text("关闭") }
-            }
+                TextButton(onClick = { Haptics.click(); showPicker = false }) { Text("关闭") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 }

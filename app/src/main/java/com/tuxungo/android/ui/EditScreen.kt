@@ -167,26 +167,27 @@ fun EditScreen(width: Int, height: Int, onStart: (GameConfig) -> Unit, onBack: (
         )
         AlertDialog(
             onDismissRequest = { showStartDialog = false },
-            title = { Text("谁来下？") },
+            title = { Text("谁来下？", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = { Text("从这个局面开始，选对弈方式（AI 可以接手任意一边）：") },
             confirmButton = {
-                TextButton(onClick = { showStartDialog = false; onStart(cfg(GameMode.EVE, Stone.BLACK)) }) {
+                TextButton(onClick = { Haptics.click(); showStartDialog = false; onStart(cfg(GameMode.EVE, Stone.BLACK)) }) {
                     Text("AI 对 AI")
                 }
             },
             dismissButton = {
                 Row {
-                    TextButton(onClick = { showStartDialog = false; onStart(cfg(GameMode.PVE, Stone.BLACK)) }) {
+                    TextButton(onClick = { Haptics.click(); showStartDialog = false; onStart(cfg(GameMode.PVE, Stone.BLACK)) }) {
                         Text("我执黑")
                     }
-                    TextButton(onClick = { showStartDialog = false; onStart(cfg(GameMode.PVE, Stone.WHITE)) }) {
+                    TextButton(onClick = { Haptics.click(); showStartDialog = false; onStart(cfg(GameMode.PVE, Stone.WHITE)) }) {
                         Text("我执白")
                     }
-                    TextButton(onClick = { showStartDialog = false; onStart(cfg(GameMode.PVP, Stone.BLACK)) }) {
+                    TextButton(onClick = { Haptics.click(); showStartDialog = false; onStart(cfg(GameMode.PVP, Stone.BLACK)) }) {
                         Text("双人")
                     }
                 }
-            }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 }

@@ -940,12 +940,13 @@ fun SettingsScreen(
         if (showResetConfirm) {
             androidx.compose.material3.AlertDialog(
                 onDismissRequest = { showResetConfirm = false },
-                title = { Text("恢复默认设置？") },
+                title = { Text("恢复默认设置？", style = MaterialTheme.typography.titleLargeEmphasized) },
                 text = { Text("主题色、棋盘样式、音效、落子方式等会全部回到默认。棋谱库和模型库不受影响。") },
                 confirmButton = {
                     TextButton(
                         shapes = ButtonDefaults.shapes(),
                         onClick = {
+                            Haptics.click()
                             showResetConfirm = false
                             update(com.tuxungo.android.AppSettings())
                             onAccentChange("sakura")
@@ -954,8 +955,9 @@ fun SettingsScreen(
                     ) { Text("恢复默认") }
                 },
                 dismissButton = {
-                    TextButton(onClick = { showResetConfirm = false }) { Text("取消") }
-                }
+                    TextButton(onClick = { Haptics.click(); showResetConfirm = false }) { Text("取消") }
+                },
+                shape = MaterialTheme.shapes.extraLarge
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
@@ -1066,7 +1068,7 @@ fun SettingsScreen(
         if (showImportConfirm) {
             androidx.compose.material3.AlertDialog(
                 onDismissRequest = { showImportConfirm = false },
-                title = { Text("恢复备份？") },
+                title = { Text("恢复备份？", style = MaterialTheme.typography.titleLargeEmphasized) },
                 text = {
                     Text("恢复会覆盖当前的棋谱库、训练进度和设置。确定要恢复吗？")
                 },
@@ -1074,6 +1076,7 @@ fun SettingsScreen(
                     TextButton(
                         shapes = ButtonDefaults.shapes(),
                         onClick = {
+                            Haptics.click()
                             showImportConfirm = false
                             val uri = pendingImportUri
                             if (uri != null) {
@@ -1106,9 +1109,10 @@ fun SettingsScreen(
                 dismissButton = {
                     TextButton(
                         shapes = ButtonDefaults.shapes(),
-                        onClick = { showImportConfirm = false }
+                        onClick = { Haptics.click(); showImportConfirm = false }
                     ) { Text("取消") }
-                }
+                },
+                shape = MaterialTheme.shapes.extraLarge
             )
         }
         Spacer(modifier = Modifier.height(16.dp))

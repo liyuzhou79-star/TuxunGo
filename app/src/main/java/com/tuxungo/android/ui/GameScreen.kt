@@ -2982,8 +2982,9 @@ fun GameScreen(
                     )
                 },
                 confirmButton = {
-                    TextButton(onClick = { showScoreDetail = false }) { Text("关闭") }
-                }
+                    TextButton(onClick = { Haptics.click(); showScoreDetail = false }) { Text("关闭") }
+                },
+                shape = MaterialTheme.shapes.extraLarge
             )
         }
         // Fixed-height status strip: the AI-thinking text and the
@@ -4114,6 +4115,7 @@ fun GameScreen(
                     OutlinedButton(
                         shapes = ButtonDefaults.shapes(),
                         onClick = {
+                            Haptics.click()
                             val oldBlack = sideBlack
                             val oldWhite = sideWhite
                             setSideCfg(Stone.BLACK, oldWhite)
@@ -4223,9 +4225,10 @@ fun GameScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { showAiPanel = false }) { Text("关闭") }
-            }
-        )
+                TextButton(onClick = { Haptics.click(); showAiPanel = false }) { Text("关闭") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
+            )
     }
 
     if (resignProposal != null) {
@@ -4251,6 +4254,7 @@ fun GameScreen(
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
                     onClick = {
+                        Haptics.click()
                         resignProposal = null
                         game.resign(stone)
                         version++
@@ -4259,8 +4263,9 @@ fun GameScreen(
                 ) { Text("同意认输") }
             },
             dismissButton = {
-                TextButton(onClick = refuseResign) { Text("继续对局") }
-            }
+                TextButton(onClick = { Haptics.click(); refuseResign() }) { Text("继续对局") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 
@@ -4288,18 +4293,20 @@ fun GameScreen(
                 )
             },
             confirmButton = {
-                TextButton(onClick = { finishReferee() }) { Text("立即判定") }
+                TextButton(onClick = { Haptics.click(); finishReferee() }) { Text("立即判定") }
             },
             dismissButton = {
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
                     onClick = {
+                        Haptics.click()
                         refereeNotice = null
                         refereeSnoozeUntil = game.moves.size + 6
                         settledStreak = 0
                     }
                 ) { Text("继续下") }
-            }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 
@@ -4313,21 +4320,23 @@ fun GameScreen(
     if (showExitConfirm) {
         AlertDialog(
             onDismissRequest = { showExitConfirm = false },
-            title = { Text("退出对局？") },
+            title = { Text("退出对局？", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 Text("这局还没下完，退出后不会保留进度（已结束的对局会自动存入棋谱库）。确定退出吗？")
             },
             confirmButton = {
                 TextButton(onClick = {
+                    Haptics.click()
                     showExitConfirm = false
                     exitGame()
                 }) { Text("退出") }
             },
             dismissButton = {
-                TextButton(onClick = { showExitConfirm = false }) {
+                TextButton(onClick = { Haptics.click(); showExitConfirm = false }) {
                     Text("继续下棋")
                 }
-            }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 
@@ -4341,10 +4350,11 @@ fun GameScreen(
         }
         AlertDialog(
             onDismissRequest = { showResignConfirm = false },
-            title = { Text("确认认输？") },
+            title = { Text("确认认输？", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = { Text("${if (resignStone == Stone.BLACK) "黑方" else "白方"}将判负。") },
             confirmButton = {
                 TextButton(onClick = {
+                    Haptics.click()
                     game.resign(resignStone)
                     showResignConfirm = false
                     version++
@@ -4352,8 +4362,9 @@ fun GameScreen(
                 }) { Text("认输", maxLines = 1, softWrap = false) }
             },
             dismissButton = {
-                TextButton(onClick = { showResignConfirm = false }) { Text("取消") }
-            }
+                TextButton(onClick = { Haptics.click(); showResignConfirm = false }) { Text("取消") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 
@@ -4448,10 +4459,11 @@ fun GameScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { showTrendDialog = false }) {
+                TextButton(onClick = { Haptics.click(); showTrendDialog = false }) {
                     Text("关闭")
                 }
-            }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 
@@ -4503,6 +4515,7 @@ fun GameScreen(
                         TextButton(
                             shapes = ButtonDefaults.shapes(),
                             onClick = {
+                                Haptics.click()
                                 resultDismissed = true
                                 onReviewAtPly(buildLibraryGame(), swing.first)
                             }
@@ -4551,16 +4564,18 @@ fun GameScreen(
                             Text(verdict, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
-                    TextButton(onClick = { onRestart() }) { Text("再来一局（相同设置）") }
+                    TextButton(onClick = { Haptics.click(); onRestart() }) { Text("再来一局（相同设置）") }
                     TextButton(
                         shapes = ButtonDefaults.shapes(),
                         onClick = {
+                            Haptics.click()
                             PositionShare.share(context, game, "对局结束 · $resultText")
                         }
                     ) { Text("分享结果图") }
                     TextButton(
                         shapes = ButtonDefaults.shapes(),
                         onClick = {
+                            Haptics.click()
                             Thread {
                                 val ok = PositionShare.saveToGallery(
                                     context, game, "对局结束 · $resultText"
@@ -4580,12 +4595,13 @@ fun GameScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { exitGame() }) { Text("返回主页") }
+                TextButton(onClick = { Haptics.click(); exitGame() }) { Text("返回主页") }
             },
             dismissButton = {
-                TextButton(onClick = { resultDismissed = true }) { Text("查看棋盘") }
-            }
-        )
+                TextButton(onClick = { Haptics.click(); resultDismissed = true }) { Text("查看棋盘") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
+            )
     }
 }
 

@@ -554,7 +554,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 全 App 20 个小胶囊换上官方 M3E 形状，选中的前面多了个打勾，点一下轻震\n· 其余全部原样；棋盘、棋子、徽章原样不动",
+            whatsNew = "· 全 App 30 个对话框换上官方 M3E 大圆角，要做决定的标题更粗，点按钮有轻震\n· 其余全部原样；棋盘、棋子、徽章原样不动",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false

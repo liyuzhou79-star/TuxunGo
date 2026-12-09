@@ -818,6 +818,7 @@ fun SetupScreen(
             confirmButton = {
                 TextButton(
                     onClick = {
+                        Haptics.click()
                         showUnsupportedDialog = false
                         mode = GameMode.PVP
                     },
@@ -826,10 +827,11 @@ fun SetupScreen(
             },
             dismissButton = {
                 TextButton(
-                    onClick = { showUnsupportedDialog = false },
+                    onClick = { Haptics.click(); showUnsupportedDialog = false },
                     shapes = ButtonDefaults.shapes()
                 ) { Text("去改棋盘") }
-            }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 }
@@ -1014,9 +1016,10 @@ private fun EggStatsDialog(onDismiss: () -> Unit) {
         },
         confirmButton = {
             TextButton(
-                onClick = onDismiss,
+                onClick = { Haptics.click(); onDismiss() },
                 shapes = ButtonDefaults.shapes()
             ) { Text("关闭") }
-        }
-    )
+        },
+        shape = MaterialTheme.shapes.extraLarge
+        )
 }

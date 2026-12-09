@@ -1436,21 +1436,23 @@ fun ReviewScreen(
     if (showBranchExitConfirm) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { showBranchExitConfirm = false },
-            title = { Text("退出复盘？") },
+            title = { Text("退出复盘？", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 Text("试下分支还没保存，退出会丢失这条分支。确定退出吗？")
             },
             confirmButton = {
                 TextButton(onClick = {
+                    Haptics.click()
                     showBranchExitConfirm = false
                     onBack()
                 }) { Text("退出") }
             },
             dismissButton = {
-                TextButton(onClick = { showBranchExitConfirm = false }) {
+                TextButton(onClick = { Haptics.click(); showBranchExitConfirm = false }) {
                     Text("继续复盘")
                 }
-            }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 

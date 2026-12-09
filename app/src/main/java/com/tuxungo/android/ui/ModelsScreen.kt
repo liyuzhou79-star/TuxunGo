@@ -282,14 +282,16 @@ fun ModelsScreen(onBack: () -> Unit) {
             },
             confirmButton = {
                 TextButton(onClick = {
+                    Haptics.click()
                     val chosen = importName.trim()
                     pendingImport = null
                     startImport(uri, chosen)
                 }) { Text("导入") }
             },
             dismissButton = {
-                TextButton(onClick = { pendingImport = null }) { Text("取消") }
-            }
+                TextButton(onClick = { Haptics.click(); pendingImport = null }) { Text("取消") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 
@@ -308,6 +310,7 @@ fun ModelsScreen(onBack: () -> Unit) {
             },
             confirmButton = {
                 TextButton(onClick = {
+                    Haptics.click()
                     if (newName.isNotBlank()) {
                         ModelStore.rename(context, target.id, newName.trim())
                         refresh++
@@ -316,15 +319,16 @@ fun ModelsScreen(onBack: () -> Unit) {
                 }) { Text("保存") }
             },
             dismissButton = {
-                TextButton(onClick = { renameTarget = null }) { Text("取消") }
-            }
+                TextButton(onClick = { Haptics.click(); renameTarget = null }) { Text("取消") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 
     deleteTarget?.let { target ->
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
-            title = { Text("删除模型？") },
+            title = { Text("删除模型？", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 Text(
                     when {
@@ -339,6 +343,7 @@ fun ModelsScreen(onBack: () -> Unit) {
             },
             confirmButton = {
                 TextButton(onClick = {
+                    Haptics.click()
                     val problem = ModelStore.delete(context, target.id)
                     if (problem != null) {
                         statusText = problem
@@ -349,8 +354,9 @@ fun ModelsScreen(onBack: () -> Unit) {
                 }) { Text("删除") }
             },
             dismissButton = {
-                TextButton(onClick = { deleteTarget = null }) { Text("取消") }
-            }
+                TextButton(onClick = { Haptics.click(); deleteTarget = null }) { Text("取消") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 

@@ -72,6 +72,7 @@ fun SaveGameDialog(
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
                     onClick = {
+                        Haptics.click()
                         onSaved(LibraryStore.saveGame(context, game.copy(folderId = null)))
                     }
                 ) { Text("未分类") }
@@ -79,6 +80,7 @@ fun SaveGameDialog(
                     TextButton(
                         shapes = ButtonDefaults.shapes(),
                         onClick = {
+                            Haptics.click()
                             onSaved(LibraryStore.saveGame(context, game.copy(folderId = f.id)))
                         }
                     ) { Text(f.name) }
@@ -95,6 +97,7 @@ fun SaveGameDialog(
                 Button(
                     shapes = ButtonDefaults.shapes(),
                     onClick = {
+                        Haptics.click()
                         if (newFolderName.isNotBlank()) {
                             val f = LibraryStore.createFolder(context, newFolderName)
                             folders = LibraryStore.listFolders(context)
@@ -107,8 +110,9 @@ fun SaveGameDialog(
         },
         confirmButton = {},
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("取消") }
-        }
+            TextButton(onClick = { Haptics.click(); onDismiss() }) { Text("取消") }
+        },
+        shape = MaterialTheme.shapes.extraLarge
     )
 }
 
@@ -567,6 +571,7 @@ fun LibraryScreen(
                 },
                 confirmButton = {
                     TextButton(onClick = {
+                        Haptics.click()
                         showImportDialog = false
                         importPicker.launch(arrayOf("*/*"))
                     }) { Text("从文件选择") }
@@ -574,6 +579,7 @@ fun LibraryScreen(
                 dismissButton = {
                     Row {
                         TextButton(onClick = {
+                            Haptics.click()
                             showImportDialog = false
                             val text = clipboard.getText()?.text.orEmpty()
                             if (text.isBlank()) {
@@ -582,11 +588,12 @@ fun LibraryScreen(
                                 importSgfText(text)
                             }
                         }) { Text("从剪贴板导入") }
-                        TextButton(onClick = { showImportDialog = false }) {
+                        TextButton(onClick = { Haptics.click(); showImportDialog = false }) {
                             Text("取消")
                         }
                     }
-                }
+                },
+                shape = MaterialTheme.shapes.extraLarge
             )
         }
         if (exportedNote.isNotEmpty()) {
@@ -700,6 +707,7 @@ fun LibraryScreen(
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
                     onClick = {
+                        Haptics.click()
                         if (newFolderName.isNotBlank()) {
                             LibraryStore.createFolder(context, newFolderName)
                             newFolderName = ""
@@ -710,8 +718,9 @@ fun LibraryScreen(
                 ) { Text("创建") }
             },
             dismissButton = {
-                TextButton(onClick = { showNewFolder = false }) { Text("取消") }
-            }
+                TextButton(onClick = { Haptics.click(); showNewFolder = false }) { Text("取消") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 
@@ -720,7 +729,7 @@ fun LibraryScreen(
         val count = games.count { it.folderId == target.id }
         AlertDialog(
             onDismissRequest = { clearAutoTarget = null },
-            title = { Text("清空自动保存？") },
+            title = { Text("清空自动保存？", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 Text("「自动保存」里的 $count 份棋谱会被删除，收藏到其他文件夹的棋谱不受影响。")
             },
@@ -728,6 +737,7 @@ fun LibraryScreen(
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
                     onClick = {
+                        Haptics.click()
                         for (g in games.filter { it.folderId == target.id }) {
                             LibraryStore.deleteGame(context, g.id)
                         }
@@ -737,8 +747,9 @@ fun LibraryScreen(
                 ) { Text("清空") }
             },
             dismissButton = {
-                TextButton(onClick = { clearAutoTarget = null }) { Text("取消") }
-            }
+                TextButton(onClick = { Haptics.click(); clearAutoTarget = null }) { Text("取消") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 
@@ -759,6 +770,7 @@ fun LibraryScreen(
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
                     onClick = {
+                        Haptics.click()
                         LibraryStore.renameFolder(context, target.id, renameFolderText)
                         renameFolderTarget = null
                         refresh()
@@ -766,8 +778,9 @@ fun LibraryScreen(
                 ) { Text("保存") }
             },
             dismissButton = {
-                TextButton(onClick = { renameFolderTarget = null }) { Text("取消") }
-            }
+                TextButton(onClick = { Haptics.click(); renameFolderTarget = null }) { Text("取消") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 
@@ -788,6 +801,7 @@ fun LibraryScreen(
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
                     onClick = {
+                        Haptics.click()
                         if (renameText.isNotBlank()) {
                             LibraryStore.renameGame(context, target.id, renameText.trim())
                             refresh()
@@ -797,8 +811,9 @@ fun LibraryScreen(
                 ) { Text("保存") }
             },
             dismissButton = {
-                TextButton(onClick = { renameTarget = null }) { Text("取消") }
-            }
+                TextButton(onClick = { Haptics.click(); renameTarget = null }) { Text("取消") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 
@@ -812,6 +827,7 @@ fun LibraryScreen(
                     TextButton(
                         shapes = ButtonDefaults.shapes(),
                         onClick = {
+                            Haptics.click()
                             LibraryStore.moveToFolder(context, target.id, null)
                             moveTarget = null
                             refresh()
@@ -821,6 +837,7 @@ fun LibraryScreen(
                         TextButton(
                             shapes = ButtonDefaults.shapes(),
                             onClick = {
+                                Haptics.click()
                                 LibraryStore.moveToFolder(context, target.id, f.id)
                                 moveTarget = null
                                 refresh()
@@ -831,8 +848,9 @@ fun LibraryScreen(
             },
             confirmButton = {},
             dismissButton = {
-                TextButton(onClick = { moveTarget = null }) { Text("取消") }
-            }
+                TextButton(onClick = { Haptics.click(); moveTarget = null }) { Text("取消") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 
@@ -840,12 +858,13 @@ fun LibraryScreen(
         val target = deleteTarget!!
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
-            title = { Text("删除这局棋谱？") },
+            title = { Text("删除这局棋谱？", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = { Text(target.title) },
             confirmButton = {
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
                     onClick = {
+                        Haptics.click()
                         LibraryStore.deleteGame(context, target.id)
                         deleteTarget = null
                         refresh()
@@ -853,20 +872,22 @@ fun LibraryScreen(
                 ) { Text("删除") }
             },
             dismissButton = {
-                TextButton(onClick = { deleteTarget = null }) { Text("取消") }
-            }
+                TextButton(onClick = { Haptics.click(); deleteTarget = null }) { Text("取消") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 
     if (showBatchDelete) {
         AlertDialog(
             onDismissRequest = { showBatchDelete = false },
-            title = { Text("删除所选棋谱？") },
+            title = { Text("删除所选棋谱？", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = { Text("将删除 ${selectedIds.size} 局棋谱，删了不能恢复。") },
             confirmButton = {
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
                     onClick = {
+                        Haptics.click()
                         for (id in selectedIds) {
                             LibraryStore.deleteGame(context, id)
                         }
@@ -878,8 +899,9 @@ fun LibraryScreen(
                 ) { Text("删除") }
             },
             dismissButton = {
-                TextButton(onClick = { showBatchDelete = false }) { Text("取消") }
-            }
+                TextButton(onClick = { Haptics.click(); showBatchDelete = false }) { Text("取消") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 
@@ -888,12 +910,13 @@ fun LibraryScreen(
         val fname = folders.firstOrNull { it.id == fid }?.name ?: ""
         AlertDialog(
             onDismissRequest = { deleteFolderTarget = null },
-            title = { Text("删除文件夹「$fname」？") },
+            title = { Text("删除文件夹「$fname」？", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = { Text("文件夹里的棋谱不会被删，会移到「未分类」。") },
             confirmButton = {
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
                     onClick = {
+                        Haptics.click()
                         LibraryStore.deleteFolder(context, fid)
                         deleteFolderTarget = null
                         selected = "ALL"
@@ -902,8 +925,9 @@ fun LibraryScreen(
                 ) { Text("删除") }
             },
             dismissButton = {
-                TextButton(onClick = { deleteFolderTarget = null }) { Text("取消") }
-            }
+                TextButton(onClick = { Haptics.click(); deleteFolderTarget = null }) { Text("取消") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
         )
     }
 }
