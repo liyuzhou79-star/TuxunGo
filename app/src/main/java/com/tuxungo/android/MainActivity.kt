@@ -562,7 +562,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 深色模式修了三处看不清的灰色：对局页走子记录、「形势：等待分析…」那行、棋谱库加载时的占位条\n· 现在都跟主题走，深色浅色都清楚",
+            whatsNew = "· 设置的五个子页面和棋谱库页补上了入场动画：进页面时每组从下往上依次淡入\n· 对局页、引导页不动，棋盘要稳",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false

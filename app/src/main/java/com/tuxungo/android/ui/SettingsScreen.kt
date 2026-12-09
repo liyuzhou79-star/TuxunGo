@@ -182,6 +182,7 @@ fun SettingsScreen(
         }
 
         if (page == "play") {
+        M3eEnter(0) {
         Text(text = "落子方式", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(8.dp))
         Row(
@@ -445,7 +446,9 @@ fun SettingsScreen(
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
+        }
 
+        M3eEnter(1) {
         Text(text = "对局自动分析", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(4.dp))
         Text(
@@ -474,8 +477,10 @@ fun SettingsScreen(
             }
         }
         }
+        }
 
         if (page == "look") {
+        M3eEnter(0) {
         Text(text = "外观模式", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -507,7 +512,9 @@ fun SettingsScreen(
             fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(24.dp))
+        }
 
+        M3eEnter(1) {
         Text(text = "主题色", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -535,7 +542,9 @@ fun SettingsScreen(
             }
         }
         Spacer(modifier = Modifier.height(24.dp))
+        }
 
+        M3eEnter(2) {
         Text(text = "棋盘样式", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(8.dp))
         for ((id, label) in SettingsStore.BOARD_SKINS) {
@@ -588,8 +597,10 @@ fun SettingsScreen(
             }
         }
         }
+        }
 
         if (page == "sound") {
+        M3eEnter(0) {
         Text(text = "音效", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(8.dp))
         Row(
@@ -641,6 +652,8 @@ fun SettingsScreen(
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
+        }
+        M3eEnter(1) {
         Text(text = "落子音效（点选即试听）", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(8.dp))
         for ((id, label) in SettingsStore.PLACE_SOUNDS) {
@@ -668,6 +681,8 @@ fun SettingsScreen(
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
+        }
+        M3eEnter(2) {
         Text(text = "提子音效（点选即试听）", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(8.dp))
         for ((id, label) in SettingsStore.CAPTURE_SOUNDS) {
@@ -696,8 +711,10 @@ fun SettingsScreen(
         }
         Spacer(modifier = Modifier.height(16.dp))
         }
+        }
 
         if (page == "judge") {
+        M3eEnter(0) {
         Text(text = "判断计算量", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(4.dp))
         Text(
@@ -729,6 +746,8 @@ fun SettingsScreen(
             }
         }
         Spacer(modifier = Modifier.height(20.dp))
+        }
+        M3eEnter(1) {
         Text(text = "领地着色", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(4.dp))
         Text(
@@ -932,6 +951,7 @@ fun SettingsScreen(
             )
         }
         }
+        }
 
         if (page == "data") {
         val libCount = remember {
@@ -943,6 +963,7 @@ fun SettingsScreen(
                     .filter { it.isFile }.sumOf { it.length() }
             }.getOrDefault(0L)
         }
+        M3eEnter(0) {
         Text(text = "数据概览", fontSize = 15.sp)
         Text(
             text = "棋谱库共 $libCount 局，占约 ${libBytes / 1024} KB" +
@@ -979,6 +1000,8 @@ fun SettingsScreen(
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
+        }
+        M3eEnter(1) {
         Text(text = "版本更新", fontSize = 15.sp)
         val currentVersion = remember {
             runCatching {
@@ -1017,6 +1040,8 @@ fun SettingsScreen(
             Text(text = updateText, fontSize = 13.sp, color = Color(0xFF2F7CF6))
         }
         Spacer(modifier = Modifier.height(16.dp))
+        }
+        M3eEnter(2) {
         Text(text = "数据备份", fontSize = 15.sp)
         Text(
             text = "把棋谱库、训练进度和全部设置打包成一个文件；换手机或重装后，导入即可恢复。导入的模型文件不在备份内（太大），恢复后重新导入模型即可。",
@@ -1134,6 +1159,8 @@ fun SettingsScreen(
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
+        }
+        M3eEnter(3) {
         Text(text = "崩溃记录", fontSize = 15.sp)
         Text(
             text = "App 闪退后自动留一份记录，下次打开 App 时自动复制到剪贴板，方便定位问题。只存在本机，不上传。",
@@ -1272,6 +1299,7 @@ fun SettingsScreen(
             text = "引擎：KataGo 1.15.3（GTP / 分析协议）· 内置模型：kata1-b10c128（10 层）· 对局与分析完全离线；只有手动检查更新时才联网一次。",
             fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        }
         }
     }
 }

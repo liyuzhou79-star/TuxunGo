@@ -329,6 +329,7 @@ fun LibraryScreen(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 12.dp, vertical = 8.dp)
     ) {
+        M3eEnter(0) {
         Row {
             TextButton(onClick = onBack) { Text("‹ 返回") }
             Spacer(modifier = Modifier.weight(1f))
@@ -342,6 +343,8 @@ fun LibraryScreen(
             fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
+        }
+        M3eEnter(1) {
         OutlinedTextField(
             value = searchText,
             onValueChange = { searchText = it },
@@ -350,7 +353,9 @@ fun LibraryScreen(
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(modifier = Modifier.height(10.dp))
+        }
 
+        M3eEnter(2) {
         Row(modifier = Modifier.horizontalScroll(rememberScrollState())) {
             FilterChip(
                 selected = selected == "ALL",
@@ -404,6 +409,7 @@ fun LibraryScreen(
                     null
                 }
             )
+        }
         }
         Spacer(modifier = Modifier.height(6.dp))
         Row(
