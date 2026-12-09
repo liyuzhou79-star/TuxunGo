@@ -1241,7 +1241,7 @@ fun SettingsScreen(
         if (crashDetailValue != null) {
             androidx.compose.material3.AlertDialog(
                 onDismissRequest = { crashDetail = null },
-                title = { Text("崩溃记录") },
+                title = { Text("崩溃记录", style = MaterialTheme.typography.titleLargeEmphasized) },
                 text = {
                     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                         Text(text = CrashLog.read(crashDetailValue), fontSize = 12.sp)

@@ -481,7 +481,7 @@ fun GuessScreen(onBack: () -> Unit) {
             }
             AlertDialog(
                 onDismissRequest = { showSummary = false },
-                title = { Text("本次成绩单") },
+                title = { Text("本次成绩单", style = MaterialTheme.typography.titleLargeEmphasized) },
                 text = {
                     Text(
                         "答题 $answered 题 · 得分 $score\n" +

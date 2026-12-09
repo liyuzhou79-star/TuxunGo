@@ -65,7 +65,7 @@ fun SaveGameDialog(
     var newFolderName by remember { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("收藏棋谱") },
+        title = { Text("收藏棋谱", style = MaterialTheme.typography.titleLargeEmphasized) },
         text = {
             Column {
                 Text("选一个文件夹放这局棋：", fontSize = 14.sp)
@@ -567,7 +567,7 @@ fun LibraryScreen(
         if (showImportDialog) {
             AlertDialog(
                 onDismissRequest = { showImportDialog = false },
-                title = { Text("导入 SGF 棋谱") },
+                title = { Text("导入 SGF 棋谱", style = MaterialTheme.typography.titleLargeEmphasized) },
                 text = {
                     Text(
                         "从文件选一份 .sgf，或把 SGF 文本复制好从剪贴板导入。" +
@@ -700,7 +700,7 @@ fun LibraryScreen(
     if (showNewFolder) {
         AlertDialog(
             onDismissRequest = { showNewFolder = false },
-            title = { Text("新建文件夹") },
+            title = { Text("新建文件夹", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 OutlinedTextField(
                     value = newFolderName,
@@ -763,7 +763,7 @@ fun LibraryScreen(
         val target = renameFolderTarget!!
         AlertDialog(
             onDismissRequest = { renameFolderTarget = null },
-            title = { Text("重命名文件夹") },
+            title = { Text("重命名文件夹", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 OutlinedTextField(
                     value = renameFolderText,
@@ -794,7 +794,7 @@ fun LibraryScreen(
         val target = renameTarget!!
         AlertDialog(
             onDismissRequest = { renameTarget = null },
-            title = { Text("给棋谱改名") },
+            title = { Text("给棋谱改名", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 OutlinedTextField(
                     value = renameText,
@@ -827,7 +827,7 @@ fun LibraryScreen(
         val target = moveTarget!!
         AlertDialog(
             onDismissRequest = { moveTarget = null },
-            title = { Text("移动到") },
+            title = { Text("移动到", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 Column {
                     TextButton(

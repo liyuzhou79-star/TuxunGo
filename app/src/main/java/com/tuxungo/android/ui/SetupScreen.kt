@@ -831,7 +831,7 @@ fun SetupScreen(
     if (showUnsupportedDialog) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { showUnsupportedDialog = false },
-            title = { Text("这个棋盘 AI 下不了") },
+            title = { Text("这个棋盘 AI 下不了", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 Text(
                     "当前棋盘是 ${width}×${height} 路，超出了 KataGo 引擎可靠支持的范围（宽和高都要在 7–19 路之间）。" +

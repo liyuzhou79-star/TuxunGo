@@ -562,7 +562,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 修了对局设置页点分组会闪退的问题：7 个胶囊组都加了保护，窄宽度下也不会崩\n· 窄宽度下放不下的胶囊会收进右边的 ⋮ 菜单，点开还能选",
+            whatsNew = "· 弹窗标题统一了：以前有的大、有的小，现在全 App 的弹窗标题都一样大",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false

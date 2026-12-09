@@ -263,7 +263,7 @@ fun ModelsScreen(onBack: () -> Unit) {
     pendingImport?.let { uri ->
         AlertDialog(
             onDismissRequest = { pendingImport = null },
-            title = { Text("给模型起个名字") },
+            title = { Text("给模型起个名字", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 Column {
                     OutlinedTextField(
@@ -299,7 +299,7 @@ fun ModelsScreen(onBack: () -> Unit) {
         var newName by remember(target.id) { mutableStateOf(target.displayName) }
         AlertDialog(
             onDismissRequest = { renameTarget = null },
-            title = { Text("模型改名") },
+            title = { Text("模型改名", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 OutlinedTextField(
                     value = newName,

@@ -748,7 +748,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
     if (showPicker) {
         AlertDialog(
             onDismissRequest = { showPicker = false },
-            title = { Text("选择题目") },
+            title = { Text("选择题目", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 Column(
                     modifier = Modifier.verticalScroll(rememberScrollState())

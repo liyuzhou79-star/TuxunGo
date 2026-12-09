@@ -2968,7 +2968,7 @@ fun GameScreen(
             val lead = liveRes.rootScoreLeadBlack
             AlertDialog(
                 onDismissRequest = { showScoreDetail = false },
-                title = { Text("形势详情（AI 估算）") },
+                title = { Text("形势详情（AI 估算）", style = MaterialTheme.typography.titleLargeEmphasized) },
                 text = {
                     Text(
                         "黑胜率 ${formatPercent(liveRes.rootWinrateBlack)} · " +
@@ -4088,7 +4088,7 @@ fun GameScreen(
             allModels.firstOrNull { it.id == ModelStore.HUMAN_ID }?.installed == true
         AlertDialog(
             onDismissRequest = { showAiPanel = false },
-            title = { Text("AI 托管设置") },
+            title = { Text("AI 托管设置", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                     AiSideSection(
@@ -4246,7 +4246,7 @@ fun GameScreen(
         }
         AlertDialog(
             onDismissRequest = refuseResign,
-            title = { Text("AI 想认输") },
+            title = { Text("AI 想认输", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 Text(
                     "${if (stone == Stone.BLACK) "黑方" else "白方"} AI 判断自己已经没有胜算，想认输。" +
@@ -4288,7 +4288,7 @@ fun GameScreen(
                 refereeSnoozeUntil = game.moves.size + 6
                 settledStreak = 0
             },
-            title = { Text("智能裁判") },
+            title = { Text("智能裁判", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 Text(
                     "局面已经完全收官，裁判判定：\n${refereeNotice!!.first}\n\n" +
@@ -4396,7 +4396,7 @@ fun GameScreen(
         }
         AlertDialog(
             onDismissRequest = { showTrendDialog = false },
-            title = { Text("局势走势") },
+            title = { Text("局势走势", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 Column {
                     WinrateChart(
@@ -4499,7 +4499,7 @@ fun GameScreen(
         }
         AlertDialog(
             onDismissRequest = { resultDismissed = true },
-            title = { Text("对局结果") },
+            title = { Text("对局结果", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 Column {
                     Text(resultText)
