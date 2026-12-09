@@ -55,6 +55,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tuxungo.android.AppSettings
+import com.tuxungo.android.R
 import com.tuxungo.android.SettingsStore
 
 @OptIn(ExperimentalLayoutApi::class)
