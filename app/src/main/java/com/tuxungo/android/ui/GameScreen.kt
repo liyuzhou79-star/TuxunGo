@@ -2213,7 +2213,7 @@ fun GameScreen(
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
             ) {
                 Text(
-                    text = status, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                    text = status, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
@@ -2416,7 +2416,7 @@ fun GameScreen(
                             fsPendingRank == 2 -> "二选"
                             else -> "三选"
                         },
-                        fontSize = 15.sp,
+                        style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Bold,
                         color = when {
                             fsPendingDecided || fsPendingKind == 1 ||
@@ -2460,7 +2460,7 @@ fun GameScreen(
                         text = "黑胜率 ${formatPercent(fsRes.rootWinrateBlack)} · " +
                             "${if (fsRes.rootScoreLeadBlack >= 0) "黑" else "白"}领先约 " +
                             "${formatNum(kotlin.math.abs(fsRes.rootScoreLeadBlack))} 目",
-                        fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 3.dp)
                     )
                 } else if (aiThinking) {
@@ -2469,7 +2469,7 @@ fun GameScreen(
                     }
                 } else if (engineStatus.isNotEmpty()) {
                     Text(
-                        text = engineStatus, fontSize = 13.sp,
+                        text = engineStatus, style = MaterialTheme.typography.bodyMedium,
                         color = Color(0xFF2F7CF6), modifier = Modifier.padding(top = 3.dp)
                     )
                 }
@@ -2485,7 +2485,7 @@ fun GameScreen(
                         modifier = Modifier.padding(top = 3.dp),
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
                     ) {
-                        Text(text = "当前选点：", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(text = "当前选点：", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Box(
                             modifier = Modifier
                                 .background(
@@ -2514,7 +2514,7 @@ fun GameScreen(
                                     fsPendingRank == 2 -> "二选"
                                     else -> "三选"
                                 },
-                                fontSize = 12.sp,
+                                style = MaterialTheme.typography.bodySmall,
                                 fontWeight = FontWeight.Bold,
                                 color = when {
                                     fsPendingDecided || fsPendingKind == 1 ||
@@ -2675,7 +2675,7 @@ fun GameScreen(
             TextButton(onClick = {Haptics.click();  requestExit() }) { Text("‹ 返回") }
             Text(
                 text = if (userPaused) "已暂停" else status,
-                fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+                style = MaterialTheme.typography.titleMediumEmphasized,
                 maxLines = 1,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
@@ -2802,7 +2802,7 @@ fun GameScreen(
                     if (config.handicap > 0) "让 ${config.handicap} 子" else null,
                     if (config.customStones.isNotEmpty()) "自定义布局" else null
                 ).joinToString(" · "),
-                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Spacer(modifier = Modifier.height(6.dp))
@@ -3014,7 +3014,7 @@ fun GameScreen(
                             "${formatNum(est2.whiteTerritory + aliveW2 + game.komi)} 目\n" +
                             "估算死子：黑 $deadB2 子 · 白 $deadW2 子\n" +
                             "（对局进行中的估算，终局数目以实际点目为准）",
-                        fontSize = 13.sp
+                        style = MaterialTheme.typography.bodyMedium
                     )
                 },
                 confirmButton = {
@@ -3037,7 +3037,7 @@ fun GameScreen(
             if (!aiThinking && hint.isNotEmpty()) {
                 Text(
                     text = hint,
-                    fontSize = 13.sp,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = if (pendingPoint != null) Rose else Color(0xFF2F7CF6),
                     modifier = Modifier.padding(top = 2.dp)
                 )
@@ -3068,7 +3068,7 @@ fun GameScreen(
                 TextButton(onClick = {Haptics.click();  startEngine() }) { Text("重试引擎") }
                 Text(
                     text = "引擎不可用时可先手动对下",
-                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 12.dp)
                 )
             }
@@ -3085,10 +3085,10 @@ fun GameScreen(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
                 ) {
-                    Text("走势（已隐藏）", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("走势（已隐藏）", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(modifier = Modifier.weight(1f))
                     TextButton(onClick = {Haptics.click();  trendHidden = false }) {
-                        Text("显示", fontSize = 12.sp)
+                        Text("显示", style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }
@@ -3317,7 +3317,7 @@ fun GameScreen(
                             pendingRank == 2 -> "二选"
                             else -> "三选"
                         },
-                        fontSize = 15.sp,
+                        style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Bold,
                         color = when {
                             pendingDecided || pendingKind == 1 ||
@@ -3336,16 +3336,16 @@ fun GameScreen(
             val s = game.scoreWithDead(deadSet)
             Text(text = "终局数目", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = Rose)
             Spacer(modifier = Modifier.height(2.dp))
-            Text(text = scoringNote, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(text = scoringNote, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = "黑：棋子 ${s.blackStones} + 空 ${s.blackTerritory} = ${formatNum(s.blackTotal)} · " +
                     "白：棋子 ${s.whiteStones} + 空 ${s.whiteTerritory} + 贴目 ${formatNum(s.komi)} = ${formatNum(s.whiteTotal)}",
-                fontSize = 13.sp
+                style = MaterialTheme.typography.bodyMedium
             )
             Text(
                 text = if (s.lead > 0) "黑胜 ${formatNum(s.lead)} 目" else "白胜 ${formatNum(-s.lead)} 目",
-                fontSize = 14.sp, fontWeight = FontWeight.SemiBold
+                style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold
             )
             Spacer(modifier = Modifier.height(8.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -3440,22 +3440,22 @@ fun GameScreen(
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = "黑：活子 $aliveBlack + 空 ${terr.blackTerritory} = ${formatNum(blackScore.toDouble())}",
-                fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
                 text = "白：活子 $aliveWhite + 空 ${terr.whiteTerritory} + 贴目 ${formatNum(game.komi)} = ${formatNum(whiteScore)}",
-                fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             if (blackDead + whiteDead > 0) {
                 Text(
                     text = "判死子：黑 $blackDead 子 · 白 $whiteDead 子（已算进对方的地里）",
-                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             if (terr.neutral > 0) {
                 Text(
                     text = "未定区域约 ${terr.neutral} 点，下完官子后判断会更准",
-                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             val jRange = AnalysisMath.scoreRangeText(
@@ -3464,7 +3464,7 @@ fun GameScreen(
             if (jRange != null) {
                 Text(
                     text = jRange,
-                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             }
@@ -3478,7 +3478,7 @@ fun GameScreen(
                     unclearShare > 0.15 -> "可信度：较高 — 大部分区域已经定型"
                     else -> "可信度：高 — 局面基本定型"
                 } + " · 引擎估算，仅供参考",
-                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             }
             if (unclearShare > 0.35 &&
@@ -3491,7 +3491,7 @@ fun GameScreen(
                 Text(
                     text = "这盘棋形复杂，轻量模型有点拿不准。强力模型判断会稳得多，" +
                         "在模型库里可以免费下载（约 98 MB）。",
-                    fontSize = 12.sp, color = Color(0xFF2F7CF6)
+                    style = MaterialTheme.typography.bodySmall, color = Color(0xFF2F7CF6)
                 )
             }
             }
@@ -3502,7 +3502,7 @@ fun GameScreen(
         // ---- Analysis panel ----
         if (!focusMode && !judgmentActive && (analyzing || analysisStatus.isNotEmpty() || currentAnalysis != null)) {
             if (analyzing || (currentAnalysis == null && analysisStatus.isNotEmpty())) {
-                Text(text = analysisStatus, fontSize = 13.sp, color = Color(0xFF2F7CF6))
+                Text(text = analysisStatus, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6))
                 Spacer(modifier = Modifier.height(8.dp))
             }
             if (currentAnalysis != null) {
@@ -3568,7 +3568,7 @@ fun GameScreen(
                 Text(
                     text = "黑胜率 ${formatPercent(wr)} · " +
                         if (lead >= 0) "黑领先约 ${formatNum(lead)} 目" else "白领先约 ${formatNum(-lead)} 目",
-                    fontSize = 14.sp, fontWeight = FontWeight.SemiBold
+                    style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold
                 )
                 Text(
                     text = commentaryLine(
@@ -3578,7 +3578,7 @@ fun GameScreen(
                                 (currentAnalysis.candidates.getOrNull(1)?.winrateBlack ?: 0.0)
                         )
                     ),
-                    fontSize = 13.sp, color = Color(0xFF2F7CF6)
+                    style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6)
                 )
                 val decidedNow = analysisKey == game.moves.size &&
                     pendingGlobal
@@ -3604,7 +3604,7 @@ fun GameScreen(
                         text = "第 ${latestMark.moveNumber} 手 · " +
                             "$markChar（${latestMark.reason.label}）：" +
                             latestMark.reason.detail,
-                        fontSize = 13.sp, color = markColor
+                        style = MaterialTheme.typography.bodyMedium, color = markColor
                     )
                 }
                 currentAnalysis.candidates.forEachIndexed { idx, cand ->
@@ -3639,7 +3639,7 @@ fun GameScreen(
                                 append(rowTail)
                             }
                         },
-                        fontSize = 14.sp,
+                        style = MaterialTheme.typography.bodyMedium,
                         fontWeight = if (isSel) FontWeight.Bold else FontWeight.Normal,
                         color = if (isSel) Rose else Color.Unspecified,
                         modifier = Modifier
@@ -3651,7 +3651,7 @@ fun GameScreen(
                 if (selected != null && selected.pvText.isNotEmpty()) {
                     Text(
                         text = "变化：${selected.pvText}（棋盘上半透明子为变化顺序）",
-                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 androidx.compose.material3.HorizontalDivider()
@@ -3705,7 +3705,7 @@ fun GameScreen(
                     verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text(text = "显示", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(text = "显示", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     FilterChip(
                         selected = humanMarks,
                         onClick = {Haptics.tick(); 
@@ -3757,7 +3757,7 @@ fun GameScreen(
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Text(text = "分析范围", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(text = "分析范围", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         FilterChip(
                             selected = autoSide == "both",
                             onClick = {Haptics.tick(); 
@@ -3790,7 +3790,7 @@ fun GameScreen(
                 val terr = analysisTerr!!
                 Text(
                     text = "地盘估算（含死子）：黑约 ${terr.blackTerritory} · 白约 ${terr.whiteTerritory}",
-                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(6.dp))
                 val rangeText = AnalysisMath.scoreRangeText(
@@ -3799,7 +3799,7 @@ fun GameScreen(
                 if (rangeText != null) {
                     Text(
                         text = rangeText,
-                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 val topCand = currentAnalysis.candidates.firstOrNull()
@@ -3810,7 +3810,7 @@ fun GameScreen(
                     if (tactical != null) {
                         Text(
                             text = tactical,
-                            fontSize = 13.sp, color = Color(0xFF2F7CF6)
+                            style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6)
                         )
                     }
                 }
@@ -3828,7 +3828,7 @@ fun GameScreen(
                             else ->
                                 "人类一选：$hv · 真人概率约 ${formatPercent(currentAnalysis.humanTopProb)}"
                         },
-                        fontSize = 13.sp, color = Color(0xFF2F7CF6)
+                        style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6)
                     )
                 }
                 if (currentAnalysis.humanSecondVertex.isNotEmpty() &&
@@ -3837,14 +3837,14 @@ fun GameScreen(
                     Text(
                         text = "人类二选：${currentAnalysis.humanSecondVertex} · 真人概率约 ${formatPercent(currentAnalysis.humanSecondProb)}" +
                             if (humanMarks) "（棋盘上白色 2 号）" else "",
-                        fontSize = 13.sp, color = Color(0xFF2F7CF6)
+                        style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6)
                     )
                 }
                 androidx.compose.material3.HorizontalDivider()
                 Spacer(modifier = Modifier.height(6.dp))
                 if (analysisStatus.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(4.dp))
-                    Text(text = analysisStatus, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(text = analysisStatus, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 }
                 }
@@ -3990,7 +3990,7 @@ fun GameScreen(
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = "AI 托管中：${when { bothAi -> "双打"; takeoverBlack -> "执黑"; else -> "执白" }}（点「AI 托管」可调模型与强度）",
-                fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         if (bothAi && !focusMode) {
@@ -4036,12 +4036,12 @@ fun GameScreen(
                                         )
                                     )
                                 }
-                            ) { Text("分享", fontSize = 12.sp) }
+                            ) { Text("分享", style = MaterialTheme.typography.bodySmall) }
                         }
                         if (seriesScoreText.isNotEmpty()) {
                             Text(
                                 seriesScoreText,
-                                fontSize = 12.sp, color = Color(0xFF2F7CF6)
+                                style = MaterialTheme.typography.bodySmall, color = Color(0xFF2F7CF6)
                             )
                         }
                         val feedScroll = rememberScrollState()
@@ -4201,7 +4201,7 @@ fun GameScreen(
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = "黑白双方可以用不同模型对打。换模型会重启该方引擎（几秒），改强度立即生效。设置会自动保存。",
-                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     androidx.compose.material3.HorizontalDivider(
@@ -4212,10 +4212,10 @@ fun GameScreen(
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(text = "智能裁判", fontSize = 14.sp)
+                            Text(text = "智能裁判", style = MaterialTheme.typography.bodyLarge)
                             Text(
                                 text = "局面完全收官时，裁判自动判定胜负：先展示结果，3 秒后判终",
-                                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                         Switch(
@@ -4249,7 +4249,7 @@ fun GameScreen(
                     }
                     Text(
                         text = "AI 在绝境时会提出认输，需要你同意；拒绝后至少 15 手它才能再提。",
-                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     androidx.compose.material3.HorizontalDivider(
@@ -4261,11 +4261,11 @@ fun GameScreen(
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(text = "AI 故意失误", fontSize = 14.sp)
+                            Text(text = "AI 故意失误", style = MaterialTheme.typography.bodyLarge)
                             Text(
                                 text = "全力的 AI 稳赢时，每局随机有 1～2 手故意下出明显的失误" +
                                     "（仍保证赢、大龙打架时不放），复盘里会专门标出来",
-                                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                         Switch(
@@ -4493,9 +4493,9 @@ fun GameScreen(
                     Row(
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
                     ) {
-                        Text("看", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("看", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(
-                            "黑", fontSize = 13.sp,
+                            "黑", style = MaterialTheme.typography.bodyMedium,
                             fontWeight = if (trendSideBlack) {
                                 FontWeight.Bold
                             } else {
@@ -4511,7 +4511,7 @@ fun GameScreen(
                             }.padding(horizontal = 6.dp)
                         )
                         Text(
-                            "白", fontSize = 13.sp,
+                            "白", style = MaterialTheme.typography.bodyMedium,
                             fontWeight = if (!trendSideBlack) {
                                 FontWeight.Bold
                             } else {
@@ -4529,7 +4529,7 @@ fun GameScreen(
                     }
                     Text(
                         "图里只画选中一方的胜率线，绿点是五五开的交点，黄线是目数差（同一方视角）。完整的可拖动走势图在复盘页。",
-                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             },
@@ -4578,14 +4578,14 @@ fun GameScreen(
                     Text(
                         "共 ${game.moves.size} 手 · 黑提 ${game.capturesByBlack} 子" +
                             " · 白提 ${game.capturesByWhite} 子",
-                        fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     if (swing != null && swing.second >= 0.05) {
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
                             "全场转折：第 ${swing.first} 手（胜率波动 " +
                                 String.format("%.1f%%", swing.second * 100) + "）",
-                            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         TextButton(
                             shapes = ButtonDefaults.shapes(),
@@ -4600,7 +4600,7 @@ fun GameScreen(
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
                             seriesNote,
-                            fontSize = 13.sp, color = Color(0xFF2F7CF6)
+                            style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6)
                         )
                     }
                     if (config.mode == GameMode.PVE) {
@@ -4634,9 +4634,9 @@ fun GameScreen(
                             Text(
                                 "定级战报：对手 ${SideAiStore.rankLabel(aiCfg.rank)} · " +
                                     (if (humanWon) "你赢了" else "你输了"),
-                                fontSize = 13.sp, fontWeight = FontWeight.SemiBold
+                                style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold
                             )
-                            Text(verdict, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(verdict, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                     TextButton(onClick = { Haptics.click(); onRestart() }) { Text("再来一局（相同设置）") }
@@ -4710,7 +4710,7 @@ private fun MiniTrend(
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
         ) {
             Text(
-                "走势", fontSize = 12.sp,
+                "走势", style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.Bold, color = Color(0xFF37474F)
             )
             Spacer(modifier = Modifier.width(8.dp))
@@ -4720,26 +4720,26 @@ private fun MiniTrend(
                 } else {
                     "白胜率 ${formatPercent(1.0 - last.winrateBlack)}"
                 },
-                fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.weight(1f))
-            Text("看", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("看", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
-                "黑", fontSize = 12.sp,
+                "黑", style = MaterialTheme.typography.bodySmall,
                 fontWeight = if (sideBlack) FontWeight.Bold else FontWeight.Normal,
                 color = if (sideBlack) Color(0xFF37474F) else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.clickable { onSideChange(true) }
                     .padding(horizontal = 4.dp)
             )
             Text(
-                "白", fontSize = 12.sp,
+                "白", style = MaterialTheme.typography.bodySmall,
                 fontWeight = if (!sideBlack) FontWeight.Bold else FontWeight.Normal,
                 color = if (!sideBlack) Color(0xFF37474F) else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.clickable { onSideChange(false) }
                     .padding(horizontal = 4.dp)
             )
             TextButton(onClick = { Haptics.click(); onHide() }) {
-                Text("隐藏", fontSize = 12.sp)
+                Text("隐藏", style = MaterialTheme.typography.bodySmall)
             }
         }
         // Gridline colour is read here, in composable scope: the
@@ -4865,7 +4865,7 @@ private fun MiniTrend(
                         modifier = Modifier.size(10.dp, 3.dp).background(color)
                     )
                     Spacer(modifier = Modifier.width(3.dp))
-                    Text(label, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             if (sideBlack) {
@@ -4880,7 +4880,7 @@ private fun MiniTrend(
                         .background(Color(0xFF2E7D32), androidx.compose.foundation.shape.CircleShape)
                 )
                 Spacer(modifier = Modifier.width(3.dp))
-                Text("五五开", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("五五开", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 Box(
@@ -4888,7 +4888,7 @@ private fun MiniTrend(
                         .background(Color(0xFF6A1B9A), androidx.compose.foundation.shape.CircleShape)
                 )
                 Spacer(modifier = Modifier.width(3.dp))
-                Text("当前手", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("当前手", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -5239,7 +5239,7 @@ fun ThinkingIndicator() {
             color = Color(0xFF2F7CF6)
         )
         Spacer(modifier = Modifier.width(6.dp))
-        Text(text = "AI 思考中", fontSize = 13.sp, color = Color(0xFF2F7CF6))
+        Text(text = "AI 思考中", style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6))
         Spacer(modifier = Modifier.width(4.dp))
         for (i in 0..2) {
             val alpha by transition.animateFloat(
@@ -5286,10 +5286,10 @@ private fun AiSideSection(
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 Text(
                     text = if (stone == Stone.BLACK) "黑方" else "白方",
-                    fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+                    style = MaterialTheme.typography.titleMediumEmphasized,
                     modifier = Modifier.weight(1f)
                 )
-                Text(text = "AI 托管", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "AI 托管", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(modifier = Modifier.padding(start = 6.dp))
                 Switch(
                     checked = takenOver,
@@ -5369,7 +5369,7 @@ private fun AiSideSection(
                     } else {
                         "思考量：${cfg.visits}（越大越强、越慢）"
                     },
-                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 if (cfg.rank == "max") {
                     var sliderVisits by remember(cfg.visits) {
@@ -5389,7 +5389,7 @@ private fun AiSideSection(
                     )
                     Text(
                         text = "拖滑杆直接调思考量（10～3000），松手生效，不用只选上面的档位",
-                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 Spacer(modifier = Modifier.height(8.dp))
@@ -5428,12 +5428,12 @@ private fun AiSideSection(
                         else ->
                             "Max 为 AI 全部实力；往下可定级到 18 级，陪练更对等"
                     },
-                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(text = "模拟人类落子", fontSize = 14.sp)
+                        Text(text = "模拟人类落子", style = MaterialTheme.typography.bodyLarge)
                         Text(
                             text = if (cfg.rank != "max") {
                                 "已定级时以定级为准，此开关不生效"
@@ -5442,7 +5442,7 @@ private fun AiSideSection(
                             } else {
                                 "人类风格模型已删除，在模型库里可以免费恢复"
                             },
-                            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     Switch(
@@ -5469,10 +5469,10 @@ private fun AiSideSection(
                 Spacer(modifier = Modifier.height(10.dp))
                 Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(text = "AI 故意俗手", fontSize = 14.sp)
+                        Text(text = "AI 故意俗手", style = MaterialTheme.typography.bodyLarge)
                         Text(
                             text = "中盘（第 60 手起、地盘过半定型）偶尔故意下一手俗手：看着自然、其实胜率亏 15%～24%，每局 1～2 手、间隔至少 30 手，落的子标蓝色「俗」；只对这一方生效",
-                            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     Switch(
