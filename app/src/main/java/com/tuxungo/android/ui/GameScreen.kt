@@ -10,6 +10,7 @@ import androidx.compose.foundation.Canvas
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -2413,7 +2414,12 @@ fun GameScreen(
             }
             Box(modifier = Modifier.fillMaxWidth().height(8.dp)) {
                 if (!focusMode && fsRes != null) {
-                    val bw = fsRes.rootWinrateBlack.toFloat().coerceIn(0.02f, 0.98f)
+                    val bwTarget = fsRes.rootWinrateBlack.toFloat().coerceIn(0.02f, 0.98f)
+                    val bw by animateFloatAsState(
+                        targetValue = bwTarget,
+                        animationSpec = tween(300),
+                        label = "fsWinrateBar"
+                    )
                     Row(modifier = Modifier.fillMaxWidth().padding(top = 2.dp)) {
                         Box(
                             modifier = Modifier.weight(bw).height(6.dp)
@@ -2880,8 +2886,13 @@ fun GameScreen(
         // does not shift when data arrives.
         Box(modifier = Modifier.fillMaxWidth().height(6.dp)) {
             if (!focusMode && (liveRes != null || stickyScore != null)) {
-                val wr = (liveRes?.rootWinrateBlack?.toFloat()
+                val wrTarget = (liveRes?.rootWinrateBlack?.toFloat()
                     ?: stickyScore!!.first).coerceIn(0.02f, 0.98f)
+                val wr by animateFloatAsState(
+                    targetValue = wrTarget,
+                    animationSpec = tween(300),
+                    label = "winrateBar"
+                )
                 Row(modifier = Modifier.fillMaxWidth()) {
                     Box(
                         modifier = Modifier
@@ -3496,16 +3507,21 @@ fun GameScreen(
                     }
                 }
                 val wr = currentAnalysis.rootWinrateBlack
+                val wrBar by animateFloatAsState(
+                    targetValue = wr.coerceIn(0.02, 0.98).toFloat(),
+                    animationSpec = tween(300),
+                    label = "aiWinrateBar"
+                )
                 Row(modifier = Modifier.fillMaxWidth().height(14.dp)) {
                     Box(
                         modifier = Modifier
-                            .weight(wr.coerceIn(0.02, 0.98).toFloat())
+                            .weight(wrBar)
                             .height(14.dp)
                             .background(Color(0xFF1A1A1A))
                     )
                     Box(
                         modifier = Modifier
-                            .weight((1.0 - wr).coerceIn(0.02, 0.98).toFloat())
+                            .weight((1f - wrBar).coerceIn(0.02f, 0.98f))
                             .height(14.dp)
                             .background(Color(0xFFE8E8E8))
                     )

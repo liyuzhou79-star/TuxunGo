@@ -566,7 +566,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 训练页的状态文字换字有过渡了：猜招、死活的反馈行滑着换字，不再直接闪一下",
+            whatsNew = "· 对局页三根胜率条现在是滑过去的：新分析到了，黑白分界平滑移动，不再啪地跳变",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
