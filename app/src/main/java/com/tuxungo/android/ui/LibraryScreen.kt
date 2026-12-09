@@ -17,7 +17,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -360,13 +362,17 @@ fun LibraryScreen(
             )
         }
     ) { padding ->
-    Column(
+    LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(padding)
-            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
+            .padding(padding),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
     ) {
+        // 3.1.12: filter header stays one item; only the game
+        // rows are lazy (recycled by id) — the whole page no
+        // longer composes every row at once.
+        item {
+            Column {
         M3eEnter(0) {
         Text(
             "收藏的对局都在这里，点开就能复盘。AI 对局、双人对局、摆棋局都能存。",
@@ -595,49 +601,15 @@ fun LibraryScreen(
                 }) { Text("取消") }
             }
         }
-
-        if (showImportDialog) {
-            AlertDialog(
-                onDismissRequest = { showImportDialog = false },
-                title = { Text("导入 SGF 棋谱", style = MaterialTheme.typography.titleLargeEmphasized) },
-                text = {
-                    Text(
-                        "从文件选一份 .sgf，或把 SGF 文本复制好从剪贴板导入。" +
-                            "一份文件里有多局会全部导入；变化图只取主线。",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                },
-                confirmButton = {
-                    TextButton(onClick = {
-                        Haptics.click()
-                        showImportDialog = false
-                        importPicker.launch(arrayOf("*/*"))
-                    }) { Text("从文件选择") }
-                },
-                dismissButton = {
-                    Row {
-                        TextButton(onClick = {
-                            Haptics.click()
-                            showImportDialog = false
-                            val text = clipboard.getText()?.text.orEmpty()
-                            if (text.isBlank()) {
-                                exportedNote = "剪贴板是空的，先复制一份 SGF 文本"
-                            } else {
-                                importSgfText(text)
-                            }
-                        }) { Text("从剪贴板导入") }
-                        TextButton(onClick = { Haptics.click(); showImportDialog = false }) {
-                            Text("取消")
-                        }
-                    }
-                },
-                shape = MaterialTheme.shapes.extraLarge
-            )
+            }
         }
+        item {
         if (exportedNote.isNotEmpty()) {
             Text(exportedNote, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
             Spacer(modifier = Modifier.height(4.dp))
         }
+        }
+        item {
         if (loading) {
             SkeletonCards()
         } else if (shown.isEmpty()) {
@@ -652,7 +624,8 @@ fun LibraryScreen(
                 onAction = { showImportDialog = true }
             )
         }
-        for (g in shown) {
+        }
+        items(shown, key = { it.id }) { g ->
             Card(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
                     .combinedClickable(
@@ -732,9 +705,50 @@ fun LibraryScreen(
                 }
             }
         }
-        Spacer(modifier = Modifier.height(24.dp))
+        item {
+            Spacer(modifier = Modifier.height(24.dp))
+        }
     }
     }
+
+        if (showImportDialog) {
+            AlertDialog(
+                onDismissRequest = { showImportDialog = false },
+                title = { Text("导入 SGF 棋谱", style = MaterialTheme.typography.titleLargeEmphasized) },
+                text = {
+                    Text(
+                        "从文件选一份 .sgf，或把 SGF 文本复制好从剪贴板导入。" +
+                            "一份文件里有多局会全部导入；变化图只取主线。",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        Haptics.click()
+                        showImportDialog = false
+                        importPicker.launch(arrayOf("*/*"))
+                    }) { Text("从文件选择") }
+                },
+                dismissButton = {
+                    Row {
+                        TextButton(onClick = {
+                            Haptics.click()
+                            showImportDialog = false
+                            val text = clipboard.getText()?.text.orEmpty()
+                            if (text.isBlank()) {
+                                exportedNote = "剪贴板是空的，先复制一份 SGF 文本"
+                            } else {
+                                importSgfText(text)
+                            }
+                        }) { Text("从剪贴板导入") }
+                        TextButton(onClick = { Haptics.click(); showImportDialog = false }) {
+                            Text("取消")
+                        }
+                    }
+                },
+                shape = MaterialTheme.shapes.extraLarge
+            )
+        }
 
     if (showNewFolder) {
         AlertDialog(
