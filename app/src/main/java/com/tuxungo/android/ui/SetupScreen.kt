@@ -1,7 +1,5 @@
 package com.tuxungo.android.ui
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -12,17 +10,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
@@ -30,14 +24,13 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -267,26 +260,35 @@ fun SetupScreen(
         ) {
         Column(modifier = Modifier.padding(16.dp)) {
         SetupSection(title = "对弈模式", expanded = secMode, onToggle = { secMode = !secMode }) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            ModeOption(
-                title = "人对人",
-                desc = "和朋友轮流落子",
-                selected = mode == GameMode.PVP,
-                modifier = Modifier.weight(1f)
-            ) { mode = GameMode.PVP }
-            ModeOption(
-                title = "人对 AI",
-                desc = "挑战 KataGo",
-                selected = mode == GameMode.PVE,
-                modifier = Modifier.weight(1f)
-            ) { mode = GameMode.PVE }
-            ModeOption(
-                title = "AI 对 AI",
-                desc = "看 AI 互搏",
-                selected = mode == GameMode.EVE,
-                modifier = Modifier.weight(1f)
-            ) { mode = GameMode.EVE }
+        androidx.compose.material3.ButtonGroup(
+            overflowIndicator = {},
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            toggleableItem(
+                checked = mode == GameMode.PVP,
+                label = "人对人",
+                onCheckedChange = { if (it) mode = GameMode.PVP }
+            )
+            toggleableItem(
+                checked = mode == GameMode.PVE,
+                label = "人对 AI",
+                onCheckedChange = { if (it) mode = GameMode.PVE }
+            )
+            toggleableItem(
+                checked = mode == GameMode.EVE,
+                label = "AI 对 AI",
+                onCheckedChange = { if (it) mode = GameMode.EVE }
+            )
         }
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = when (mode) {
+                GameMode.PVP -> "和朋友轮流落子"
+                GameMode.PVE -> "挑战 KataGo"
+                GameMode.EVE -> "看 AI 互搏"
+            },
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
         if (mode == GameMode.EVE) {
             Spacer(modifier = Modifier.height(6.dp))
             Text(
@@ -327,17 +329,43 @@ fun SetupScreen(
             Spacer(modifier = Modifier.height(16.dp))
             Text(text = "你执子", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             Spacer(modifier = Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SetupChip(selected = humanStone == com.tuxungo.android.go.Stone.BLACK, onClick = { humanStone = com.tuxungo.android.go.Stone.BLACK }, label = { Text("执黑") })
-                SetupChip(selected = humanStone == com.tuxungo.android.go.Stone.WHITE, onClick = { humanStone = com.tuxungo.android.go.Stone.WHITE }, label = { Text("执白") })
+            androidx.compose.material3.ButtonGroup(
+                overflowIndicator = {},
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                toggleableItem(
+                    checked = humanStone == com.tuxungo.android.go.Stone.BLACK,
+                    label = "执黑",
+                    onCheckedChange = { if (it) humanStone = com.tuxungo.android.go.Stone.BLACK }
+                )
+                toggleableItem(
+                    checked = humanStone == com.tuxungo.android.go.Stone.WHITE,
+                    label = "执白",
+                    onCheckedChange = { if (it) humanStone = com.tuxungo.android.go.Stone.WHITE }
+                )
             }
             Spacer(modifier = Modifier.height(12.dp))
             Text(text = "AI 难度", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             Spacer(modifier = Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SetupChip(selected = aiVisits == 50, onClick = { aiVisits = 50 }, label = { Text("简单") })
-                SetupChip(selected = aiVisits == 200, onClick = { aiVisits = 200 }, label = { Text("中等") })
-                SetupChip(selected = aiVisits == 800, onClick = { aiVisits = 800 }, label = { Text("困难") })
+            androidx.compose.material3.ButtonGroup(
+                overflowIndicator = {},
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                toggleableItem(
+                    checked = aiVisits == 50,
+                    label = "简单",
+                    onCheckedChange = { if (it) aiVisits = 50 }
+                )
+                toggleableItem(
+                    checked = aiVisits == 200,
+                    label = "中等",
+                    onCheckedChange = { if (it) aiVisits = 200 }
+                )
+                toggleableItem(
+                    checked = aiVisits == 800,
+                    label = "困难",
+                    onCheckedChange = { if (it) aiVisits = 800 }
+                )
             }
             Spacer(modifier = Modifier.height(12.dp))
             Text(text = "AI 棋力定级", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
@@ -375,10 +403,25 @@ fun SetupScreen(
         if (mode == GameMode.EVE) {
             Text(text = "系列赛（表演赛）", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
             Spacer(modifier = Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SetupChip(selected = seriesTarget == 0, onClick = { seriesTarget = 0 }, label = { Text("不开启") })
-                SetupChip(selected = seriesTarget == 2, onClick = { seriesTarget = 2 }, label = { Text("三局两胜") })
-                SetupChip(selected = seriesTarget == 3, onClick = { seriesTarget = 3 }, label = { Text("五局三胜") })
+            androidx.compose.material3.ButtonGroup(
+                overflowIndicator = {},
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                toggleableItem(
+                    checked = seriesTarget == 0,
+                    label = "不开启",
+                    onCheckedChange = { if (it) seriesTarget = 0 }
+                )
+                toggleableItem(
+                    checked = seriesTarget == 2,
+                    label = "三局两胜",
+                    onCheckedChange = { if (it) seriesTarget = 2 }
+                )
+                toggleableItem(
+                    checked = seriesTarget == 3,
+                    label = "五局三胜",
+                    onCheckedChange = { if (it) seriesTarget = 3 }
+                )
             }
             Spacer(modifier = Modifier.height(6.dp))
             Text(
@@ -423,11 +466,30 @@ fun SetupScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         SetupSection(title = "棋盘大小", expanded = secBoard, onToggle = { secBoard = !secBoard }) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SetupChip(selected = width == 19 && height == 19, onClick = { width = 19; height = 19 }, label = { Text("19×19") })
-            SetupChip(selected = width == 13 && height == 13, onClick = { width = 13; height = 13 }, label = { Text("13×13") })
-            SetupChip(selected = width == 9 && height == 9, onClick = { width = 9; height = 9 }, label = { Text("9×9") })
-            SetupChip(selected = width == 13 && height == 9, onClick = { width = 13; height = 9 }, label = { Text("13×9") })
+        androidx.compose.material3.ButtonGroup(
+            overflowIndicator = {},
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            toggleableItem(
+                checked = width == 19 && height == 19,
+                label = "19×19",
+                onCheckedChange = { if (it) { width = 19; height = 19 } }
+            )
+            toggleableItem(
+                checked = width == 13 && height == 13,
+                label = "13×13",
+                onCheckedChange = { if (it) { width = 13; height = 13 } }
+            )
+            toggleableItem(
+                checked = width == 9 && height == 9,
+                label = "9×9",
+                onCheckedChange = { if (it) { width = 9; height = 9 } }
+            )
+            toggleableItem(
+                checked = width == 13 && height == 9,
+                label = "13×9",
+                onCheckedChange = { if (it) { width = 13; height = 9 } }
+            )
         }
         Spacer(modifier = Modifier.height(12.dp))
         Text(text = "宽：$width 路", fontSize = 14.sp)
@@ -765,76 +827,6 @@ private fun SetupChip(
         )
     )
 }
-
-/** Selectable mode card on the setup screen. */
-@Composable
-private fun ModeOption(
-    title: String,
-    desc: String,
-    selected: Boolean,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit
-) {
-    val colors = MaterialTheme.colorScheme
-    val interaction = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
-    // M3E (2.80.0): the shared expressive press scale (0.97 +
-    // spring rebound) replaces this card's own 0.96 tween.
-    val scale = rememberExpressivePressScale(interaction)
-    Card(
-        modifier = modifier.graphicsLayer { scaleX = scale; scaleY = scale },
-        onClick = onClick,
-        interactionSource = interaction,
-        shape = MaterialTheme.shapes.medium,
-        colors = CardDefaults.cardColors(
-            containerColor = if (selected) {
-                colors.primaryContainer
-            } else {
-                colors.surfaceVariant
-            }
-        ),
-        border = if (selected) {
-            BorderStroke(2.dp, colors.primary)
-        } else {
-            BorderStroke(1.dp, colors.outline.copy(alpha = 0.45f))
-        }
-    ) {
-        Box {
-            Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp)) {
-                Text(
-                    text = title,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = if (selected) {
-                        colors.onPrimaryContainer
-                    } else {
-                        colors.onSurface
-                    }
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = desc,
-                    fontSize = 11.sp,
-                    color = colors.onSurfaceVariant,
-                    maxLines = 2
-                )
-            }
-            if (selected) {
-                // Check badge on the selected card's corner.
-                Box(
-                    modifier = Modifier
-                        .align(androidx.compose.ui.Alignment.TopEnd)
-                        .offset(x = 5.dp, y = (-5).dp)
-                        .size(18.dp)
-                        .background(colors.primary, CircleShape),
-                    contentAlignment = androidx.compose.ui.Alignment.Center
-                ) {
-                    Text(text = "✓", fontSize = 11.sp, color = colors.onPrimary)
-                }
-            }
-        }
-    }
-}
-
 
 /** One label/value row of the easter-egg stats page. */
 @Composable
