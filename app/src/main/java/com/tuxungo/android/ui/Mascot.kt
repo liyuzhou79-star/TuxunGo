@@ -426,7 +426,7 @@ fun EmptyState(
             fontWeight = FontWeight.SemiBold
         )
         Spacer(modifier = Modifier.height(4.dp))
-        Text(text = desc, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(text = desc, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (actionText.isNotEmpty()) {
             Spacer(modifier = Modifier.height(12.dp))
             Button(onClick = { Haptics.click(); onAction() }) { Text(actionText) }

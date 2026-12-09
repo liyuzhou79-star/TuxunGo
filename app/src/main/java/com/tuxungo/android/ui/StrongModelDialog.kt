@@ -106,33 +106,33 @@ fun StrongModelDialog(
                     .verticalScroll(rememberScrollState())
                     .padding(24.dp)
             ) {
-                Text(text = "强力模型", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                Text(text = "强力模型", style = MaterialTheme.typography.titleLargeEmphasized)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = "KataGo 18 层大模型（kata1-b18c384nbt），官方模型库里口碑最好的一档。",
-                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(20.dp))
 
-                Text(text = "好处", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                Text(text = "好处", style = MaterialTheme.typography.titleMediumEmphasized)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = "· 形势判断和终局数目明显更准：复杂对杀、死活不清的局面，轻量模型经常拿不准，它大多能判对\n" +
                         "· 棋力更强：AI 对手更难缠，复盘和猜一选的参考着法更可靠\n" +
                         "· 一次下载，之后完全离线使用",
-                    fontSize = 14.sp
+                    style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(modifier = Modifier.height(16.dp))
-                Text(text = "坏处", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                Text(text = "坏处", style = MaterialTheme.typography.titleMediumEmphasized)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = "· 占空间：下载和存放都要约 ${fmtMb(needBytes)}\n" +
                         "· 思考更慢：同样的思考量，它比轻量模型慢十倍左右；日常对局建议把它的思考档位调低一档\n" +
                         "· 下载费流量：约 ${fmtMb(needBytes)}，建议连 WiFi 再下",
-                    fontSize = 14.sp
+                    style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(modifier = Modifier.height(16.dp))
-                Text(text = "空间占用", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                Text(text = "空间占用", style = MaterialTheme.typography.titleMediumEmphasized)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = "模型大小：约 ${fmtMb(needBytes)}\n" +
@@ -142,7 +142,7 @@ fun StrongModelDialog(
                         } else {
                             "手机可用空间：读取失败"
                         },
-                    fontSize = 14.sp,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = if (enoughSpace) Color.Unspecified else MaterialTheme.colorScheme.error
                 )
                 Spacer(modifier = Modifier.height(24.dp))
@@ -154,7 +154,7 @@ fun StrongModelDialog(
                             onClick = {Haptics.click();  startDownload() },
                             enabled = enoughSpace,
                             modifier = Modifier.fillMaxWidth().height(52.dp)
-                        ) { Text("开始下载（约 ${fmtMb(needBytes)}）", fontSize = 16.sp) }
+                        ) { Text("开始下载（约 ${fmtMb(needBytes)}）", style = MaterialTheme.typography.bodyLarge) }
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedButton(
                             shapes = ButtonDefaults.shapes(),
@@ -171,7 +171,7 @@ fun StrongModelDialog(
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
                             text = "已下载 ${fmtMb(downloaded)} / ${fmtMb(needBytes)}（${(frac * 100).toInt()}%）· ${fmtSpeed(speed)}",
-                            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         OutlinedButton(
@@ -187,23 +187,23 @@ fun StrongModelDialog(
                         Text(
                             text = "下载完成！现在可以在模型库里把对局模型换成强力模型，" +
                                 "也可以在对局的 AI 托管面板里给某一方单独指定它。",
-                            fontSize = 14.sp, color = Color(0xFF2E7D32)
+                            style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2E7D32)
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         Button(
                             shapes = ButtonDefaults.shapes(),
                             onClick = { Haptics.click(); onDismiss() },
                             modifier = Modifier.fillMaxWidth().height(52.dp)
-                        ) { Text("完成", fontSize = 16.sp) }
+                        ) { Text("完成", style = MaterialTheme.typography.bodyLarge) }
                     }
                     "error" -> {
-                        Text(text = message, fontSize = 14.sp, color = MaterialTheme.colorScheme.error)
+                        Text(text = message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
                         Spacer(modifier = Modifier.height(12.dp))
                         Button(
                             shapes = ButtonDefaults.shapes(),
                             onClick = {Haptics.click();  startDownload() },
                             modifier = Modifier.fillMaxWidth().height(52.dp)
-                        ) { Text("重试", fontSize = 16.sp) }
+                        ) { Text("重试", style = MaterialTheme.typography.bodyLarge) }
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedButton(
                             shapes = ButtonDefaults.shapes(),
@@ -214,7 +214,7 @@ fun StrongModelDialog(
                     "installed" -> {
                         Text(
                             text = "强力模型已经在手机里了（约 ${fmtMb(needBytes)}），正在为对局和分析服务。",
-                            fontSize = 14.sp, color = Color(0xFF2E7D32)
+                            style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2E7D32)
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         if (!confirmDelete) {
@@ -228,11 +228,11 @@ fun StrongModelDialog(
                                 shapes = ButtonDefaults.shapes(),
                                 onClick = { Haptics.click(); onDismiss() },
                                 modifier = Modifier.fillMaxWidth().height(52.dp)
-                            ) { Text("完成", fontSize = 16.sp) }
+                            ) { Text("完成", style = MaterialTheme.typography.bodyLarge) }
                         } else {
                             Text(
                                 text = "删掉后要再用得重新下载（约 ${fmtMb(needBytes)}）。确定删除吗？",
-                                fontSize = 14.sp, color = MaterialTheme.colorScheme.error
+                                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Button(
@@ -243,7 +243,7 @@ fun StrongModelDialog(
                                     onDismiss()
                                 },
                                 modifier = Modifier.fillMaxWidth().height(52.dp)
-                            ) { Text("确定删除", fontSize = 16.sp) }
+                            ) { Text("确定删除", style = MaterialTheme.typography.bodyLarge) }
                             Spacer(modifier = Modifier.height(8.dp))
                             OutlinedButton(
                                 shapes = ButtonDefaults.shapes(),

@@ -118,7 +118,7 @@ fun GameButton(
     ) {
         Text(
             text = text,
-            fontSize = 16.sp,
+            style = MaterialTheme.typography.bodyLarge,
             fontWeight = FontWeight.SemiBold,
             color = fg.copy(alpha = if (enabled) 1f else 0.6f),
             textAlign = TextAlign.Center
