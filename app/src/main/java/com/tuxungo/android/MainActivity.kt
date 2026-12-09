@@ -1,7 +1,9 @@
 package com.tuxungo.android
 
 import android.os.Bundle
+import androidx.activity.BackEventCompat
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -22,13 +24,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.flow.collect
+import kotlin.coroutines.cancellation.CancellationException
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import androidx.compose.ui.tooling.preview.Preview
@@ -393,7 +400,48 @@ fun TuxunGoApp(
             }
         )
     }
-    Box(modifier = Modifier.fillMaxSize()) {
+    // 3.1.1: predictive back — the page follows the finger while the
+    // edge swipe is in flight (scale 1.0 -> 0.94, alpha 1.0 -> 0.7,
+    // 24dp towards the swipe edge). Releasing past halfway commits
+    // the same parent mapping as 3.0.18; releasing early springs back.
+    // On commit the progress resets to zero at once so the
+    // AnimatedContent fade+slide takes over cleanly instead of the
+    // incoming page inheriting the scale. On systems without
+    // predictive back this degrades to a plain back callback.
+    var backProgress by remember { mutableFloatStateOf(0f) }
+    var backDirection by remember { mutableIntStateOf(1) }
+    PredictiveBackHandler(
+        enabled = screen != Screen.SETUP &&
+            screen != Screen.GAME &&
+            screen != Screen.REVIEW
+    ) { progress ->
+        try {
+            progress.collect { event ->
+                backProgress = event.progress
+                backDirection =
+                    if (event.swipeEdge == BackEventCompat.EDGE_LEFT) 1 else -1
+            }
+            backProgress = 0f
+            screen = when (screen) {
+                Screen.MODELS, Screen.LIBRARY, Screen.STATS,
+                Screen.PHYSICAL_CLOCK -> Screen.TOOLS
+                Screen.GUESS, Screen.TSUMEGO -> Screen.TRAINING
+                else -> Screen.SETUP
+            }
+        } catch (e: CancellationException) {
+            backProgress = 0f
+        }
+    }
+    Box(
+        modifier = Modifier.fillMaxSize()
+            .graphicsLayer {
+                val p = backProgress
+                scaleX = 1f - 0.06f * p
+                scaleY = 1f - 0.06f * p
+                alpha = 1f - 0.3f * p
+                translationX = backDirection * 24.dp.toPx() * p
+            }
+    ) {
     androidx.compose.animation.AnimatedContent(
         targetState = screen,
         transitionSpec = {
@@ -432,26 +480,6 @@ fun TuxunGoApp(
         },
         label = "screen"
     ) { targetScreen ->
-    // System back (button or edge swipe) walks back to the home
-    // screen instead of leaving the app. The game and review
-    // screens handle their own back (exit confirmation), so
-    // they are excluded here.
-    androidx.activity.compose.BackHandler(
-        enabled = targetScreen != Screen.SETUP &&
-            targetScreen != Screen.GAME &&
-            targetScreen != Screen.REVIEW
-    ) {
-        // 3.0.18: back goes to the parent page, not straight home —
-        // models/library/stats/clock live under Tools, guess/tsumego
-        // under Training; the rest sit directly under the home page.
-        screen = when (targetScreen) {
-            Screen.MODELS, Screen.LIBRARY, Screen.STATS,
-            Screen.PHYSICAL_CLOCK -> Screen.TOOLS
-            Screen.GUESS, Screen.TSUMEGO -> Screen.TRAINING
-            else -> Screen.SETUP
-        }
-    }
-
     when (targetScreen) {
         Screen.SETUP -> SetupScreen(
             onStart = {
