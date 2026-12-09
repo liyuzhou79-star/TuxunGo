@@ -440,7 +440,7 @@ fun SettingsScreen(
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
-        Text(text = "AI 对 AI 观战节奏", fontSize = 15.sp)
+        Text(text = "AI 对 AI 观战节奏", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Text(text = "两个 AI 对弈时每手之间的停顿", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(modifier = Modifier.height(6.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -982,7 +982,7 @@ fun SettingsScreen(
             }.getOrDefault(0L)
         }
         M3eEnter(0) {
-        Text(text = "数据概览", fontSize = 15.sp)
+        Text(text = "数据概览", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Text(
             text = "棋谱库共 $libCount 局，占约 ${libBytes / 1024} KB" +
                 "（不含模型文件，模型占用在模型库页看）。",
@@ -1020,7 +1020,7 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(16.dp))
         }
         M3eEnter(1) {
-        Text(text = "版本更新", fontSize = 15.sp)
+        Text(text = "版本更新", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         val currentVersion = remember {
             runCatching {
                 context.packageManager.getPackageInfo(context.packageName, 0).versionName
@@ -1060,7 +1060,7 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(16.dp))
         }
         M3eEnter(2) {
-        Text(text = "数据备份", fontSize = 15.sp)
+        Text(text = "数据备份", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Text(
             text = "把棋谱库、训练进度和全部设置打包成一个文件；换手机或重装后，导入即可恢复。导入的模型文件不在备份内（太大），恢复后重新导入模型即可。",
             fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
