@@ -143,11 +143,11 @@ fun StatsScreen(onBack: () -> Unit) {
                 } else {
                     StatRow("棋谱总数", "${rememberCountUp(games.size)} 局")
                     StatRow("已下完", "${rememberCountUp(finished.size)} 局")
-                    StatRow("进行中存档", "${games.size - finished.size} 局")
+                    StatRow("进行中存档", "${rememberCountUp(games.size - finished.size)} 局")
                     StatRow("总手数", "${rememberCountUp(totalMoves)} 手")
-                    StatRow("平均每局", "$avgMoves 手")
+                    StatRow("平均每局", "${rememberCountUp(avgMoves)} 手")
                     if (longest != null) {
-                        StatRow("最长一局", "${longest.moves.size} 手（${longest.modeLabel}）")
+                        StatRow("最长一局", "${rememberCountUp(longest.moves.size)} 手（${longest.modeLabel}）")
                     }
                 }
             }
@@ -175,7 +175,7 @@ fun StatsScreen(onBack: () -> Unit) {
                     Spacer(modifier = Modifier.height(6.dp))
                     val modes = finished.groupBy { it.modeLabel }
                     for ((mode, list) in modes) {
-                        StatRow(mode, "${list.size} 局")
+                        StatRow(mode, "${rememberCountUp(list.size)} 局")
                     }
                 }
             }
@@ -210,7 +210,7 @@ fun StatsScreen(onBack: () -> Unit) {
                     }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "最近 ${recent.size} 局，最长 ${recent.maxOf { it.moves.size }} 手",
+                        text = "最近 ${rememberCountUp(recent.size)} 局，最长 ${rememberCountUp(recent.maxOf { it.moves.size })} 手",
                         fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -235,14 +235,14 @@ fun StatsScreen(onBack: () -> Unit) {
                 StatRow(
                     "猜一选历史最佳",
                     if (guessBest.first > 0 || guessBest.second > 0) {
-                        "得分 ${guessBest.first} · 连对 ${guessBest.second}"
+                        "得分 ${rememberCountUp(guessBest.first)} · 连对 ${rememberCountUp(guessBest.second)}"
                     } else {
                         "还没玩过"
                     }
                 )
                 StatRow(
                     "猜一选错题待复习",
-                    if (guessMistakes > 0) "$guessMistakes 题" else "暂无"
+                    if (guessMistakes > 0) "${rememberCountUp(guessMistakes)} 题" else "暂无"
                 )
             }
         }
