@@ -550,7 +550,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 分析中／判断中按钮里的转圈换成 M3E 的 LoadingIndicator，大小和位置原样\n· 「AI 思考中」的蓝色转圈和跳点原样不动；棋盘、棋子、徽章原样不动",
+            whatsNew = "· 「AI 思考中」的蓝色转圈也换成 M3E 的 LoadingIndicator，蓝色、大小、跳点原样\n· 对局页里再没有旧转圈了；棋盘、棋子、徽章原样不动",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false

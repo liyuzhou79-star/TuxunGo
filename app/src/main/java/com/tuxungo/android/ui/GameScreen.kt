@@ -39,7 +39,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.Switch
@@ -5138,9 +5137,8 @@ fun ThinkingIndicator() {
     Row(
         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
     ) {
-        CircularProgressIndicator(
+        LoadingIndicator(
             modifier = Modifier.size(14.dp),
-            strokeWidth = 2.dp,
             color = Color(0xFF2F7CF6)
         )
         Spacer(modifier = Modifier.width(6.dp))
