@@ -383,6 +383,10 @@ fun TuxunGoApp(
                 // M3E（2.75.0）：次级页面进场是淡入＋带 expressive
                 // 弹簧的轻滑（微微回弹，不拖沓）；退场保持干脆的
                 // tween，不拖尾。进出对局只淡入的规矩不变。
+                // 3.0.3：回首页是「后退」，滑动方向反过来——首页从
+                // 左边滑入，旧页向右边滑出；去二级页才是新页从右
+                // 边滑入（官方 shared-axis 的方向规矩）。
+                val back = targetState == Screen.SETUP
                 (androidx.compose.animation.fadeIn(
                     animationSpec = androidx.compose.animation.core.tween(220)
                 ) + androidx.compose.animation.slideInHorizontally(
@@ -390,12 +394,12 @@ fun TuxunGoApp(
                         dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy,
                         stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow
                     )
-                ) { it / 8 }) togetherWith
+                ) { if (back) -it / 8 else it / 8 }) togetherWith
                     (androidx.compose.animation.fadeOut(
                         animationSpec = androidx.compose.animation.core.tween(180)
                     ) + androidx.compose.animation.slideOutHorizontally(
                         animationSpec = androidx.compose.animation.core.tween(180)
-                    ) { -it / 8 })
+                    ) { if (back) it / 8 else -it / 8 })
             }
         },
         label = "screen"
@@ -562,7 +566,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 设置里多了「关于 TuxunGo」：版本、源码、开源许可、崩溃记录都在这",
+            whatsNew = "· 回首页的滑动方向修了：按返回时首页从左边滑回来，像后退；进二级页还是从右边滑入",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
