@@ -13,6 +13,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -78,7 +80,7 @@ fun EditScreen(width: Int, height: Int, onStart: (GameConfig) -> Unit, onBack: (
         }
         Text(
             text = "选好棋子颜色后点棋盘放子；点已有的子可以拿掉。",
-            fontSize = 13.sp, color = Color.Gray
+            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
         BoardFrame(framed = !settings.boardFill) {
@@ -130,6 +132,7 @@ fun EditScreen(width: Int, height: Int, onStart: (GameConfig) -> Unit, onBack: (
         }
         Spacer(modifier = Modifier.height(16.dp))
         Button(
+            shapes = ButtonDefaults.shapes(),
             onClick = {
                 val list = stones.map { (p, s) -> Move(s, p.first, p.second) }
                 val probe = GoGame(BoardSize(width, height), 7.5)

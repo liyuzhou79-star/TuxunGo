@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -119,7 +118,10 @@ fun OnboardingScreen(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Mascot(modifier = Modifier.size(46.dp))
                 Spacer(modifier = Modifier.size(12.dp))
-                Text(text = "TuxunGo", fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    text = "TuxunGo",
+                    style = MaterialTheme.typography.headlineMedium
+                )
                 Spacer(modifier = Modifier.weight(1f))
                 if (!lastPage) {
                     TextButton(onClick = onFinish) { Text("跳过") }
@@ -141,8 +143,7 @@ fun OnboardingScreen(
                 ) {
                     Text(
                         text = p.title,
-                        fontSize = 24.sp,
-                        fontWeight = FontWeight.Bold
+                        style = MaterialTheme.typography.headlineMedium
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                     Text(text = p.body, fontSize = 15.sp, lineHeight = 24.sp)
@@ -161,7 +162,7 @@ fun OnboardingScreen(
                                 if (i == pagerState.currentPage) {
                                     MaterialTheme.colorScheme.primary
                                 } else {
-                                    Color(0xFFCCCCCC)
+                                    MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
                                 },
                                 CircleShape
                             )

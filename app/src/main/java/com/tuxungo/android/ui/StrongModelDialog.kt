@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -108,7 +110,7 @@ fun StrongModelDialog(
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = "KataGo 18 层大模型（kata1-b18c384nbt），官方模型库里口碑最好的一档。",
-                    fontSize = 13.sp, color = Color.Gray
+                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(20.dp))
 
@@ -148,12 +150,14 @@ fun StrongModelDialog(
                 when (phase) {
                     "info" -> {
                         Button(
+                            shapes = ButtonDefaults.shapes(),
                             onClick = { startDownload() },
                             enabled = enoughSpace,
                             modifier = Modifier.fillMaxWidth().height(52.dp)
                         ) { Text("开始下载（约 ${fmtMb(needBytes)}）", fontSize = 16.sp) }
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedButton(
+                            shapes = ButtonDefaults.shapes(),
                             onClick = onDismiss,
                             modifier = Modifier.fillMaxWidth()
                         ) { Text("以后再说") }
@@ -167,10 +171,11 @@ fun StrongModelDialog(
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
                             text = "已下载 ${fmtMb(downloaded)} / ${fmtMb(needBytes)}（${(frac * 100).toInt()}%）· ${fmtSpeed(speed)}",
-                            fontSize = 13.sp, color = Color.Gray
+                            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         OutlinedButton(
+                            shapes = ButtonDefaults.shapes(),
                             onClick = {
                                 ModelDownload.cancel()
                                 onDismiss()
@@ -186,6 +191,7 @@ fun StrongModelDialog(
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         Button(
+                            shapes = ButtonDefaults.shapes(),
                             onClick = onDismiss,
                             modifier = Modifier.fillMaxWidth().height(52.dp)
                         ) { Text("完成", fontSize = 16.sp) }
@@ -194,11 +200,13 @@ fun StrongModelDialog(
                         Text(text = message, fontSize = 14.sp, color = Color(0xFFC62828))
                         Spacer(modifier = Modifier.height(12.dp))
                         Button(
+                            shapes = ButtonDefaults.shapes(),
                             onClick = { startDownload() },
                             modifier = Modifier.fillMaxWidth().height(52.dp)
                         ) { Text("重试", fontSize = 16.sp) }
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedButton(
+                            shapes = ButtonDefaults.shapes(),
                             onClick = onDismiss,
                             modifier = Modifier.fillMaxWidth()
                         ) { Text("关闭") }
@@ -211,11 +219,13 @@ fun StrongModelDialog(
                         Spacer(modifier = Modifier.height(12.dp))
                         if (!confirmDelete) {
                             OutlinedButton(
+                                shapes = ButtonDefaults.shapes(),
                                 onClick = { confirmDelete = true },
                                 modifier = Modifier.fillMaxWidth()
                             ) { Text("删除强力模型，腾出空间") }
                             Spacer(modifier = Modifier.height(8.dp))
                             Button(
+                                shapes = ButtonDefaults.shapes(),
                                 onClick = onDismiss,
                                 modifier = Modifier.fillMaxWidth().height(52.dp)
                             ) { Text("完成", fontSize = 16.sp) }
@@ -226,6 +236,7 @@ fun StrongModelDialog(
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Button(
+                                shapes = ButtonDefaults.shapes(),
                                 onClick = {
                                     ModelStore.delete(context, ModelStore.STRONG_ID)
                                     onChanged()
@@ -235,6 +246,7 @@ fun StrongModelDialog(
                             ) { Text("确定删除", fontSize = 16.sp) }
                             Spacer(modifier = Modifier.height(8.dp))
                             OutlinedButton(
+                                shapes = ButtonDefaults.shapes(),
                                 onClick = { confirmDelete = false },
                                 modifier = Modifier.fillMaxWidth()
                             ) { Text("不删了") }

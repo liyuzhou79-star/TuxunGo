@@ -15,6 +15,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -293,7 +295,7 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
         }
         Text(
             text = "两个人用真棋盘下棋，手机当棋钟：下完一步，点自己这边的钟。",
-            fontSize = 13.sp, color = Color.Gray
+            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -328,10 +330,11 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = "主时间用完进入读秒：30 秒内落子可保住当期读秒，读秒全部用完判负。",
-                fontSize = 12.sp, color = Color.Gray
+                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(16.dp))
             Button(
+                shapes = ButtonDefaults.shapes(),
                 onClick = { startClock() },
                 modifier = Modifier.fillMaxWidth().height(54.dp)
             ) { Text("开始计时（黑方先行）", fontSize = 17.sp) }
@@ -378,16 +381,18 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
             }
             Text(
                 text = "提示：下完一步点自己这边的钟；进入读秒或读秒少一次时，会响一声、震一下。",
-                fontSize = 12.sp, color = Color.Gray
+                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(16.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = { paused = !paused },
                     enabled = winner == null,
                     modifier = Modifier.weight(1f)
                 ) { Text(if (paused) "继续" else "暂停") }
                 OutlinedButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = { resetClock() },
                     modifier = Modifier.weight(1f)
                 ) { Text("重置") }
@@ -430,7 +435,7 @@ private fun ClockPanel(
     val fg = if (isBlack) Color.White else Color(0xFF212121)
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = bg),
         border = if (flash) {
             // Just-pressed flash: a brief bright blue frame.

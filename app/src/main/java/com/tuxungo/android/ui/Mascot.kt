@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -403,9 +405,13 @@ fun EmptyState(
     ) {
         Mascot(modifier = Modifier.size(84.dp))
         Spacer(modifier = Modifier.height(10.dp))
-        Text(text = title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold
+        )
         Spacer(modifier = Modifier.height(4.dp))
-        Text(text = desc, fontSize = 13.sp, color = Color.Gray)
+        Text(text = desc, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (actionText.isNotEmpty()) {
             Spacer(modifier = Modifier.height(12.dp))
             Button(onClick = onAction) { Text(actionText) }

@@ -44,10 +44,13 @@ import com.tuxungo.android.go.Stone
  * drawn in code (no image assets, no extra APK size). Everything
  * rides the Material colour scheme, so the three accents and
  * dark mode keep working.
+ *
+ * M3E (2.79.0): the button and card shapes now come from the
+ * theme's shape tokens (large = 20dp), so the game-grade
+ * gradient/press identity stays while the corners match the
+ * rest of the app. The walnut board frame keeps its own wood
+ * radii — that is board scenery, not app chrome.
  */
-
-private val ButtonShape = RoundedCornerShape(12.dp)
-private val CardShape = RoundedCornerShape(14.dp)
 
 /**
  * Primary action button: filled gradient, a hairline of light
@@ -89,7 +92,7 @@ fun GameButton(
                 scaleX = s
                 scaleY = s
             }
-            .clip(ButtonShape)
+            .clip(MaterialTheme.shapes.large)
             .background(
                 Brush.verticalGradient(
                     listOf(
@@ -102,7 +105,7 @@ fun GameButton(
                 1.dp,
                 (if (primary) Color.White.copy(alpha = 0.25f)
                 else scheme.outline).copy(alpha = if (enabled) 1f else 0.4f),
-                ButtonShape
+                MaterialTheme.shapes.large
             )
             .clickable(
                 interactionSource = interaction,
@@ -132,9 +135,9 @@ fun GameCard(
     Card(
         modifier = modifier.border(
             1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.55f),
-            CardShape
+            MaterialTheme.shapes.large
         ),
-        shape = CardShape,
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         ),

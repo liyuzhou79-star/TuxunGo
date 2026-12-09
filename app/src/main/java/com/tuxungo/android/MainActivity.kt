@@ -550,7 +550,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 复盘、统计、猜一选、死活题也换上 M3E：标题走大字阶，说明文字走主题次要色，按钮全是胶囊形，卡片一块一块交错入场\n· 复盘的胜率图网格线、死活题的挑战进度条走主题色，棋盘、棋子、胜率曲线原样不动\n· 棋盘、棋子、候选标记和「绝／定／恶／俗／销」徽章原样不动，只改面板和按钮",
+            whatsNew = "· 引导页、摆棋、实体棋钟、强力模型弹窗也换上 M3E：标题走大字阶，说明文字走主题次要色，按钮全是胶囊形\n· 主按钮和卡片的圆角统一成主题大圆角，空状态标题走强调字阶；胡桃木棋盘框、棋盘、棋子原样不动\n· 全 App 的 M3E 换装完成：首页、对局、设置、模型、棋谱库、复盘、统计、训练、引导页全部就位",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
