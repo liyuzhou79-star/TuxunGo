@@ -1423,8 +1423,7 @@ fun SettingsScreen(
                 Column {
                     Text(
                         text = "TuxunGo",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
+                        style = MaterialTheme.typography.titleLargeEmphasized
                     )
                     Text(
                         text = "版本 $versionName",

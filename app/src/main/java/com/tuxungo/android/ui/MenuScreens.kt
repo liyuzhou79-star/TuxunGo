@@ -37,55 +37,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/**
- * Shared screen chrome: a back button with a chevron, a bold
- * title and an optional grey subtitle — every secondary screen
- * uses it, so navigation looks and feels the same everywhere.
- */
-@Composable
-fun ScreenHeader(title: String, subtitle: String = "", onBack: () -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        TextButton(
-            onClick = { Haptics.click(); onBack() },
-            shapes = ButtonDefaults.shapes()
-        ) { Text("‹ 返回", fontSize = 15.sp) }
-        Spacer(modifier = Modifier.width(2.dp))
-        Column {
-            Text(text = title, style = MaterialTheme.typography.titleLarge)
-            if (subtitle.isNotEmpty()) {
-                Text(
-                    text = subtitle, fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-    }
-}
-
-/** Section header with a small accent bar. */
-@Composable
-fun SectionTitle(text: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            modifier = Modifier
-                .size(width = 4.dp, height = 17.dp)
-                .background(
-                    MaterialTheme.colorScheme.primary,
-                    MaterialTheme.shapes.extraSmall
-                )
-        )
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(
-            text = text,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold
-        )
-    }
-}
-
 /** Navigation card used in the training / library grids.
  * Shrinks slightly while pressed, for tactile feedback. */
 @Composable

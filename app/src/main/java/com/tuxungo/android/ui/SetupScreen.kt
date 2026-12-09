@@ -1119,8 +1119,7 @@ private fun EggStatsDialog(onDismiss: () -> Unit) {
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
                     "彩蛋 · 你的围棋档案",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
+                    style = MaterialTheme.typography.titleMediumEmphasized
                 )
             }
         },
