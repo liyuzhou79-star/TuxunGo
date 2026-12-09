@@ -218,8 +218,8 @@ fun StatsScreen(onBack: () -> Unit) {
                     LinearProgressIndicator(
                         progress = { winShare },
                         modifier = Modifier.fillMaxWidth(),
-                        color = Color(0xFF424242),
-                        trackColor = Color(0xFFE0E0E0)
+                        color = MaterialTheme.colorScheme.onSurface,
+                        trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     val modes = finished.groupBy { it.modeLabel }
@@ -239,6 +239,7 @@ fun StatsScreen(onBack: () -> Unit) {
                     Text(text = "最近对局手数", style = MaterialTheme.typography.titleMediumEmphasized)
                     Spacer(modifier = Modifier.height(8.dp))
                     val maxMoves = recent.maxOf { it.moves.size }.coerceAtLeast(1)
+                    val barColor = MaterialTheme.colorScheme.primary
                     val barReveal = remember { Animatable(0f) }
                     LaunchedEffect(Unit) { barReveal.animateTo(1f, tween(600)) }
                     Canvas(
@@ -251,7 +252,7 @@ fun StatsScreen(onBack: () -> Unit) {
                         recent.forEachIndexed { i, g ->
                             val h = size.height * g.moves.size / maxMoves * barReveal.value
                             drawRect(
-                                color = Color(0xFF607D8B),
+                                color = barColor,
                                 topLeft = Offset(i * (barW + gap), size.height - h),
                                 size = Size(barW, h)
                             )

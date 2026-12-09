@@ -856,7 +856,7 @@ fun ReviewScreen(
                 Text(
                     text = badgeNote,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color(0xFF37474F),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(
                         horizontal = 4.dp, vertical = 2.dp
                     )
