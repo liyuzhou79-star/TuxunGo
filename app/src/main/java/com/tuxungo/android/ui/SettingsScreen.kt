@@ -21,13 +21,21 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -127,15 +135,55 @@ fun SettingsScreen(
 
     fun previewCapture(id: String) = previewFromList(SettingsStore.captureSoundResList(id))
 
+    // 3.0.21: Beta 样子——Scaffold＋顶栏：首页大顶栏，子页
+    // TopAppBar＋返回箭头；内容左右 16dp、上下 12／32dp。
+    Scaffold(
+        topBar = {
+            if (page == "home") {
+                LargeTopAppBar(
+                    title = {
+                        Column {
+                            Text(
+                                "设置",
+                                style = MaterialTheme.typography.headlineLargeEmphasized
+                            )
+                            Text(
+                                "按类别分好，一点都不挤",
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        }
+                    }
+                )
+            } else {
+                TopAppBar(
+                    title = {
+                        Text(
+                            pageTitle,
+                            style = MaterialTheme.typography.titleLargeEmphasized
+                        )
+                    },
+                    navigationIcon = {
+                        IconButton(
+                            onClick = { Haptics.click(); page = "home" }
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = "返回"
+                            )
+                        }
+                    }
+                )
+            }
+        }
+    ) { padding ->
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(20.dp)
+            .padding(padding)
+            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
     ) {
         if (page == "home") {
-            ScreenHeader("设置", "按类别分好，一点都不挤", onBack)
-            Spacer(modifier = Modifier.height(8.dp))
             M3eEnter(0) {
             MenuCard(
                 title = "对局与操作",
@@ -194,23 +242,20 @@ fun SettingsScreen(
                 icon = AppIconKind.GUIDE,
                 onClick = { page = "about" }
             )
-            }        } else {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = {Haptics.click();  page = "home" }) {
-                    Text("‹ 返回", fontSize = 15.sp)
-                }
-                Text(
-                    text = pageTitle,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
-                )
             }
-            Spacer(modifier = Modifier.height(8.dp))
         }
 
         if (page == "play") {
         M3eEnter(0) {
-        Text(text = "落子方式", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+        Text(text = "落子方式", style = MaterialTheme.typography.titleMediumEmphasized)
         Spacer(modifier = Modifier.height(8.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -473,10 +518,21 @@ fun SettingsScreen(
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
+        
         }
+        }}
+        Spacer(modifier = Modifier.height(12.dp))
 
         M3eEnter(1) {
-        Text(text = "对局自动分析", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+        Text(text = "对局自动分析", style = MaterialTheme.typography.titleMediumEmphasized)
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "对局时后台默默算每一手的胜率（终局复盘秒开靠它）。深度更准但更耗电。",
@@ -503,12 +559,22 @@ fun SettingsScreen(
                 )
             }
         }
+        
         }
+        }}
         }
 
         if (page == "look") {
         M3eEnter(0) {
-        Text(text = "外观模式", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+        Text(text = "外观模式", style = MaterialTheme.typography.titleMediumEmphasized)
         Spacer(modifier = Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((id, label) in SettingsStore.THEME_MODES) {
@@ -539,10 +605,21 @@ fun SettingsScreen(
             fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(16.dp))
+        
         }
+        }}
+        Spacer(modifier = Modifier.height(12.dp))
 
         M3eEnter(1) {
-        Text(text = "主题色", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+        Text(text = "主题色", style = MaterialTheme.typography.titleMediumEmphasized)
         Spacer(modifier = Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((id, label) in SettingsStore.ACCENTS) {
@@ -569,10 +646,21 @@ fun SettingsScreen(
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
+        
         }
+        }}
+        Spacer(modifier = Modifier.height(12.dp))
 
         M3eEnter(2) {
-        Text(text = "棋盘样式", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+        Text(text = "棋盘样式", style = MaterialTheme.typography.titleMediumEmphasized)
         Spacer(modifier = Modifier.height(8.dp))
         for ((id, label) in SettingsStore.BOARD_SKINS) {
             FilterChip(
@@ -623,12 +711,22 @@ fun SettingsScreen(
                 ) { _, _ -> }
             }
         }
+        
         }
+        }}
         }
 
         if (page == "sound") {
         M3eEnter(0) {
-        Text(text = "音效", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+        Text(text = "音效", style = MaterialTheme.typography.titleMediumEmphasized)
         Spacer(modifier = Modifier.height(8.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -679,8 +777,19 @@ fun SettingsScreen(
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
+        
         }
+        }}
+        Spacer(modifier = Modifier.height(12.dp))
         M3eEnter(1) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
         Text(text = "落子音效（点选即试听）", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(8.dp))
         for ((id, label) in SettingsStore.PLACE_SOUNDS) {
@@ -708,8 +817,19 @@ fun SettingsScreen(
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
+        
         }
+        }}
+        Spacer(modifier = Modifier.height(12.dp))
         M3eEnter(2) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
         Text(text = "提子音效（点选即试听）", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(8.dp))
         for ((id, label) in SettingsStore.CAPTURE_SOUNDS) {
@@ -737,11 +857,21 @@ fun SettingsScreen(
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
+        
         }
+        }}
         }
 
         if (page == "judge") {
         M3eEnter(0) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
         Text(text = "判断计算量", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(4.dp))
         Text(
@@ -773,8 +903,19 @@ fun SettingsScreen(
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
+        
         }
+        }}
+        Spacer(modifier = Modifier.height(12.dp))
         M3eEnter(1) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
         Text(text = "领地着色", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(4.dp))
         Text(
@@ -977,7 +1118,9 @@ fun SettingsScreen(
                 }
             )
         }
+        
         }
+        }}
         }
 
         if (page == "data") {
@@ -991,6 +1134,14 @@ fun SettingsScreen(
             }.getOrDefault(0L)
         }
         M3eEnter(0) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
         Text(text = "数据概览", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Text(
             text = "棋谱库共 $libCount 局，占约 ${libBytes / 1024} KB" +
@@ -1027,8 +1178,19 @@ fun SettingsScreen(
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
+        
         }
+        }}
+        Spacer(modifier = Modifier.height(12.dp))
         M3eEnter(1) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
         Text(text = "版本更新", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         val currentVersion = remember {
             runCatching {
@@ -1067,8 +1229,19 @@ fun SettingsScreen(
             Text(text = updateText, fontSize = 13.sp, color = Color(0xFF2F7CF6))
         }
         Spacer(modifier = Modifier.height(16.dp))
+        
         }
+        }}
+        Spacer(modifier = Modifier.height(12.dp))
         M3eEnter(2) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
         Text(text = "数据备份", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Text(
             text = "把棋谱库、训练进度和全部设置打包成一个文件；换手机或重装后，导入即可恢复。导入的模型文件不在备份内（太大），恢复后重新导入模型即可。",
@@ -1186,7 +1359,10 @@ fun SettingsScreen(
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
+        
         }
+        }}
+        Spacer(modifier = Modifier.height(12.dp))
         M3eEnter(3) {
         CrashLogSection()
         }
@@ -1227,7 +1403,13 @@ fun SettingsScreen(
             )
         }
         M3eEnter(0) {
-        GameCard(modifier = Modifier.fillMaxWidth()) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
             Row(
                 modifier = Modifier.padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -1260,11 +1442,16 @@ fun SettingsScreen(
         M3eEnter(1) {
         Text(
             text = "关于",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold
+            style = MaterialTheme.typography.titleMediumEmphasized
         )
         Spacer(modifier = Modifier.height(8.dp))
-        GameCard(modifier = Modifier.fillMaxWidth()) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
             Column(modifier = Modifier.padding(vertical = 4.dp)) {
                 AboutRow(
                     icon = AppIconKind.CODE,
@@ -1311,8 +1498,7 @@ fun SettingsScreen(
         M3eEnter(2) {
         Text(
             text = "偵錯",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold
+            style = MaterialTheme.typography.titleMediumEmphasized
         )
         Spacer(modifier = Modifier.height(8.dp))
         CrashLogSection()
@@ -1344,6 +1530,7 @@ fun SettingsScreen(
         }
         }
     }
+    }
 }
 
 /**
@@ -1364,7 +1551,13 @@ fun CrashLogSection() {
     var showClearCrashes by remember { mutableStateOf(false) }
     var crashCopiedNote by remember { mutableStateOf("") }
     if (crashRecords.isEmpty()) {
-        GameCard(modifier = Modifier.fillMaxWidth()) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
@@ -1378,7 +1571,13 @@ fun CrashLogSection() {
             }
         }
     } else {
-        GameCard(modifier = Modifier.fillMaxWidth()) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+        ) {
             Column(modifier = Modifier.padding(vertical = 4.dp)) {
                 crashRecords.forEachIndexed { index, record ->
                     Row(
@@ -1403,10 +1602,10 @@ fun CrashLogSection() {
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
-                        Text(
-                            text = "›",
-                            fontSize = 24.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        Icon(
+                            imageVector = Icons.Filled.KeyboardArrowRight,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     if (index < crashRecords.lastIndex) {
