@@ -534,7 +534,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 俗手改规矩了：不再开局乱出——第 60 手起、场上地盘过半定型才出手，同方两次间隔至少 30 手\n· 俗手必须是真俗手：看着自然、其实胜率要亏 15%～24%，亏少了不算、亏多了那是恶手\n· AI 分析也会标俗手了：和 AI 自己下时同一套规矩，时机合适就在候选点角上标蓝色「俗」，列表里也写（俗）\n· 点中俗手那一点，上方会浮出蓝色「俗手」标签（和一选、二选一个样式），全屏也一样\n· 出现俗手的那一轮分析只显示一选和俗手：二选、三选和人类选点先收起来，下一轮恢复正常\n· 「俗」的标记统一改成蓝色：分析里的、棋子上的、复盘里的都一样",
+            whatsNew = "· AI 分析更稳了：分析引擎偶尔会在中途自己停掉，以前会直接报分析失败、要你再点一次；现在它会自动换一个新引擎重跑一次，基本不用你动手\n· 只有重跑也失败时才会显示报错",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false

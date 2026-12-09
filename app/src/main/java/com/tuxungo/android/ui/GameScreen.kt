@@ -68,6 +68,7 @@ import com.tuxungo.android.engine.AnalysisEngine
 import com.tuxungo.android.engine.AnalysisMath
 import com.tuxungo.android.engine.AnalysisResult
 import com.tuxungo.android.engine.EngineAssets
+import com.tuxungo.android.engine.EngineDiedException
 import com.tuxungo.android.engine.EngineRunner
 import com.tuxungo.android.engine.KataEngine
 import com.tuxungo.android.engine.ModelInfo
@@ -989,7 +990,13 @@ fun GameScreen(
             else -> "分析中…"
         }
         val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
-        analysisRunner.submit({
+        // One automatic retry: if the engine process died mid-query
+        // (or timed out / answered with an error), drop it, start a
+        // fresh one and run the same task once more instead of making
+        // the user tap again. Typed failure only — never matched on
+        // the message text (see 2.68.0 audit).
+        var retriesLeft = 1
+        val task: () -> AnalysisResult = {
             var eng = analysisEngine
             if (eng == null || !eng.isAlive) {
                 val model = ModelStore.resolveActiveFile(context)
@@ -1075,15 +1082,16 @@ fun GameScreen(
                     )
                 }
             }
-        }) { result ->
+        }
+        fun handle(result: Result<AnalysisResult>) {
             if (token != analysisToken) {
                 // Cancelled meanwhile; cancel already reset the flags,
                 // but never leave this one dangling either way.
                 analyzing = false
-                return@submit
+                return
             }
-            analyzing = false
             result.onSuccess { res ->
+                analyzing = false
                 if (game.moves.size == moveCount) {
                     analysisCache[cacheKey] = res to targetVisits
                     analysis = res
@@ -1103,11 +1111,22 @@ fun GameScreen(
                     // re-fires for the new position.
                     analysisStatus = ""
                 }
+                onDone?.invoke()
             }.onFailure { e ->
-                analysisStatus = "分析失败：${e.message ?: "未知错误"}"
+                if (e is EngineDiedException && retriesLeft > 0) {
+                    retriesLeft--
+                    runCatching { analysisEngine?.quit() }
+                    analysisEngine = null
+                    analysisStatus = "引擎異常，正在自動重試…"
+                    analysisRunner.submit(task, ::handle)
+                } else {
+                    analyzing = false
+                    analysisStatus = "分析失败：${e.message ?: "未知错误"}"
+                    onDone?.invoke()
+                }
             }
-            onDone?.invoke()
         }
+        analysisRunner.submit(task, ::handle)
     }
 
     // ---- Automatic light analysis: keeps the header score line live ----

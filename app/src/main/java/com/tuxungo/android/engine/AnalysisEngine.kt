@@ -448,6 +448,15 @@ data class AnalysisResult(
  *
  * All calls are blocking; use off the main thread. One query at a time.
  */
+
+/**
+ * The analysis engine process died mid-query, timed out, or answered
+ * with an error: the caller may drop the engine and retry once with a
+ * fresh one. A typed failure, never matched on message text (2.68.0
+ * audit); the display message stays display-only.
+ */
+class EngineDiedException(message: String) : IllegalStateException(message)
+
 class AnalysisEngine private constructor(
     private val process: Process,
     private val input: BufferedWriter
@@ -527,7 +536,7 @@ class AnalysisEngine private constructor(
         onProvisional: ((AnalysisResult) -> Unit)? = null,
         includeHuman: Boolean = true
     ): AnalysisResult {
-        check(isAlive) { "分析引擎未运行。${diagnostics()}" }
+        if (!isAlive) throw EngineDiedException("分析引擎未运行。${diagnostics()}")
         val id = "q${nextId++}"
         currentQueryId = id
         val query = JSONObject()
@@ -580,18 +589,18 @@ class AnalysisEngine private constructor(
             // second instead of sleeping through the whole timeout.
             if (!process.isAlive) {
                 isAlive = false
-                throw IllegalStateException("分析引擎已退出。${diagnostics()}")
+                throw EngineDiedException("分析引擎已退出。${diagnostics()}")
             }
             val remaining = deadline - System.currentTimeMillis()
             if (remaining <= 0) {
                 killWedged()
-                throw IllegalStateException("分析超时（${timeoutSeconds} 秒）。${diagnostics()}")
+                throw EngineDiedException("分析超时（${timeoutSeconds} 秒）。${diagnostics()}")
             }
             val resp = responses.poll(minOf(500L, remaining), TimeUnit.MILLISECONDS)
                 ?: continue
             if (resp.optString("id") != id) continue
             if (resp.has("error")) {
-                throw IllegalStateException("分析引擎报错：${resp.optString("error")} ${diagnostics()}")
+                throw EngineDiedException("分析引擎报错：${resp.optString("error")} ${diagnostics()}")
             }
             if (resp.optBoolean("isDuringSearch", false)) {
                 if (onProvisional != null) {
@@ -663,7 +672,7 @@ class AnalysisEngine private constructor(
         includeOwnership: Boolean = false,
         onOwnership: (Int, DoubleArray) -> Unit = { _, _ -> }
     ): List<TurnStat> {
-        check(isAlive) { "分析引擎未运行。${diagnostics()}" }
+        if (!isAlive) throw EngineDiedException("分析引擎未运行。${diagnostics()}")
         val id = "q${nextId++}"
         val query = JSONObject()
         query.put("id", id)
@@ -703,18 +712,18 @@ class AnalysisEngine private constructor(
         while (byTurn.size < total) {
             if (!process.isAlive) {
                 isAlive = false
-                throw IllegalStateException("分析引擎已退出。${diagnostics()}")
+                throw EngineDiedException("分析引擎已退出。${diagnostics()}")
             }
             val remaining = deadline - System.currentTimeMillis()
             if (remaining <= 0) {
                 killWedged()
-                throw IllegalStateException("整场分析超时。${diagnostics()}")
+                throw EngineDiedException("整场分析超时。${diagnostics()}")
             }
             val resp = responses.poll(minOf(500L, remaining), TimeUnit.MILLISECONDS)
                 ?: continue
             if (resp.optString("id") != id) continue
             if (resp.has("error")) {
-                throw IllegalStateException("分析引擎报错：${resp.optString("error")} ${diagnostics()}")
+                throw EngineDiedException("分析引擎报错：${resp.optString("error")} ${diagnostics()}")
             }
             if (resp.optBoolean("isDuringSearch", false)) continue
             val turn = resp.optInt("turnNumber", -1)

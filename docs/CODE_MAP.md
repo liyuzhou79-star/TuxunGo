@@ -20,7 +20,7 @@
 ## 引擎层
 
 - `engine/KataEngine.kt` — GTP 引擎进程管理：启动、落子、genmove（`lastGenmoveResigned` 区分认输与停一手）、进程死亡检测与重启
-- `engine/AnalysisEngine.kt` — 分析协议（JSON）：候选点、胜率、目差、领地归属（ownership，注意是「行棋方视角」，转黑方视角在 `AnalysisMath`）；`analyze` 支持流式暂定结果回调；`AnalysisEngineHolder` 是主界面空闲预热的引擎交接点
+- `engine/AnalysisEngine.kt` — 分析协议（JSON）：候选点、胜率、目差、领地归属（ownership，注意是「行棋方视角」，转黑方视角在 `AnalysisMath`）；`analyze` 支持流式暂定结果回调；`EngineDiedException` 是引擎进程中途死亡／超时／JSON error 的类型化失败（2.74.0，调用方凭类型决定是否换新引擎重跑一次，绝不读报错文字）；`AnalysisEngineHolder` 是主界面空闲预热的引擎交接点
 - `engine/ModelStore.kt` — 模型库：内置轻量/真人风格模型、强力模型（按需下载）、用户导入模型的校验与解析、昵称、删除与恢复
 - `engine/ModelDownload.kt` — 强力模型的下载（断点与取消）
 - `engine/EngineAssets.kt` — 把打包进 APK 的模型文件释放到 filesDir（资源用中性扩展名 `.model` 防打包器改名）
