@@ -223,11 +223,17 @@ fun SetupScreen(
     // 3.1.6: home LargeTopAppBar collapses on scroll (official
     // exitUntilCollapsed behavior); the detail TopAppBar stays fixed.
     val homeScrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    // 3.1.9: detail TopAppBar hides on scroll down and returns on
+    // scroll up (enterAlways, so the back arrow is never far away).
+    val detailScrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
-        modifier = Modifier.nestedScroll(homeScrollBehavior.nestedScrollConnection),
+        modifier = Modifier
+            .nestedScroll(homeScrollBehavior.nestedScrollConnection)
+            .nestedScroll(detailScrollBehavior.nestedScrollConnection),
         topBar = {
             if (showDetail) {
                 TopAppBar(
+                    scrollBehavior = detailScrollBehavior,
                     title = {
                         Text(
                             "对局设置",
