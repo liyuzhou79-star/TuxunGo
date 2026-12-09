@@ -458,20 +458,57 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
         }
         }
         if (challengeMode) {
+            // 3.1.13: bar drains smoothly (1s linear per tick); only
+            // the seconds digit rolls — the rest of the sentence stays
+            // still (AnimatedContent, Guess score-line spec).
+            val challengeBarFraction by androidx.compose.animation.core.animateFloatAsState(
+                targetValue = challengeLeft / 90f,
+                animationSpec = androidx.compose.animation.core.tween(1000, easing = androidx.compose.animation.core.LinearEasing),
+                label = "challengeBar"
+            )
             Row(
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
             ) {
-                Text(
-                    text = if (challengeOver) {
-                        "挑战结束：${challengeQueue.size} 题解出 $challengeSolved 题 · 最佳 $challengeBest 题"
-                    } else {
-                        "限时挑战 · 第 ${challengePos + 1}/${challengeQueue.size} 题 · 已解 $challengeSolved · 剩 $challengeLeft 秒"
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.weight(1f)
-                )
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = if (challengeOver) {
+                            "挑战结束：${challengeQueue.size} 题解出 $challengeSolved 题 · 最佳 $challengeBest 题"
+                        } else {
+                            "限时挑战 · 第 ${challengePos + 1}/${challengeQueue.size} 题 · 已解 $challengeSolved · 剩"
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    if (!challengeOver) {
+                        androidx.compose.animation.AnimatedContent(
+                            targetState = challengeLeft,
+                            transitionSpec = {
+                                androidx.compose.animation.fadeIn(
+                                    animationSpec = androidx.compose.animation.core.tween(180)
+                                ) + androidx.compose.animation.slideInVertically(
+                                    animationSpec = androidx.compose.animation.core.tween(180)
+                                ) { it / 3 } togetherWith
+                                    androidx.compose.animation.fadeOut(
+                                        animationSpec = androidx.compose.animation.core.tween(120)
+                                    ) + androidx.compose.animation.slideOutVertically(
+                                        animationSpec = androidx.compose.animation.core.tween(120)
+                                    ) { -it / 3 }
+                            },
+                            label = "challengeSeconds"
+                        ) { seconds ->
+                            Text(
+                                text = "$seconds 秒",
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    }
+                }
                 TextButton(
                     shapes = ButtonDefaults.shapes(),
                     onClick = {Haptics.click(); 
@@ -491,7 +528,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                 ) {
                     Box(
                         modifier = Modifier
-                            .fillMaxWidth(challengeLeft / 90f)
+                            .fillMaxWidth(challengeBarFraction)
                             .height(6.dp)
                             .background(
                                 if (challengeLeft <= 15) {
