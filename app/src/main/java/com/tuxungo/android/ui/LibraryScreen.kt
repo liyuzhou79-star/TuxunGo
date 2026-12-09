@@ -604,9 +604,30 @@ fun LibraryScreen(
             }
         }
         item {
-        if (exportedNote.isNotEmpty()) {
-            Text(exportedNote, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
-            Spacer(modifier = Modifier.height(4.dp))
+        // 3.1.17: export/import note glides in instead of popping
+        // (AnimatedContent, Guess score-line spec).
+        androidx.compose.animation.AnimatedContent(
+            targetState = exportedNote,
+            transitionSpec = {
+                androidx.compose.animation.fadeIn(
+                    animationSpec = androidx.compose.animation.core.tween(180)
+                ) + androidx.compose.animation.slideInVertically(
+                    animationSpec = androidx.compose.animation.core.tween(180)
+                ) { it / 3 } togetherWith
+                    androidx.compose.animation.fadeOut(
+                        animationSpec = androidx.compose.animation.core.tween(120)
+                    ) + androidx.compose.animation.slideOutVertically(
+                        animationSpec = androidx.compose.animation.core.tween(120)
+                    ) { -it / 3 }
+            },
+            label = "libraryNote"
+        ) { note ->
+            if (note.isNotEmpty()) {
+                Column {
+                    Text(note, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+                    Spacer(modifier = Modifier.height(4.dp))
+                }
+            }
         }
         }
         item {
