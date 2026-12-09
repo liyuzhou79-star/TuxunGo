@@ -117,7 +117,8 @@ fun SettingsScreen(
                 icon = AppIconKind.EDIT,
                 onClick = { page = "play" }
             )
-            }            Spacer(modifier = Modifier.height(12.dp))
+            }
+            Spacer(modifier = Modifier.height(12.dp))
             M3eEnter(1) {
             MenuCard(
                 title = "外观",
@@ -126,7 +127,8 @@ fun SettingsScreen(
                 icon = AppIconKind.APPEARANCE,
                 onClick = { page = "look" }
             )
-            }            Spacer(modifier = Modifier.height(12.dp))
+            }
+            Spacer(modifier = Modifier.height(12.dp))
             M3eEnter(2) {
             MenuCard(
                 title = "声音与震动",
@@ -135,7 +137,8 @@ fun SettingsScreen(
                 icon = AppIconKind.SOUND,
                 onClick = { page = "sound" }
             )
-            }            Spacer(modifier = Modifier.height(12.dp))
+            }
+            Spacer(modifier = Modifier.height(12.dp))
             M3eEnter(3) {
             MenuCard(
                 title = "形势判断",
@@ -144,7 +147,8 @@ fun SettingsScreen(
                 icon = AppIconKind.JUDGE,
                 onClick = { page = "judge" }
             )
-            }            Spacer(modifier = Modifier.height(12.dp))
+            }
+            Spacer(modifier = Modifier.height(12.dp))
             M3eEnter(4) {
             MenuCard(
                 title = "数据与更新",
