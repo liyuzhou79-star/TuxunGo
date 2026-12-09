@@ -26,7 +26,10 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import kotlin.math.roundToInt
 import androidx.compose.foundation.clickable
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -34,6 +37,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -524,14 +528,19 @@ fun GuessScreen(onBack: () -> Unit) {
                 onDismissRequest = { showSummary = false },
                 title = { Text("本次成绩单", style = MaterialTheme.typography.titleLargeEmphasized) },
                 text = {
-                    Text(
-                        "答题 $answered 题 · 得分 $score\n" +
-                            "一选命中 $topHits 题（命中率 $hitRate）\n" +
-                            "最高连对 $bestStreak\n" +
-                            "历史最佳：得分 $savedBestScore · 连对 $savedBestStreak\n" +
-                            "错题本：${mistakes.size} 题待复习",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
+                    // 3.1.11: stat rows; this session's numbers count
+                    // up on open (same Animatable pattern as StatsScreen).
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)
+                    ) {
+                        SummaryRow("答题", "${rememberCountUp(answered)} 题")
+                        SummaryRow("得分", "${rememberCountUp(score)}")
+                        SummaryRow("一选命中", "${rememberCountUp(topHits)} 题（命中率 $hitRate）")
+                        SummaryRow("最高连对", "${rememberCountUp(bestStreak)}")
+                        SummaryRow("错题本", "${rememberCountUp(mistakes.size)} 题待复习")
+                        SummaryRow("历史最佳", "得分 $savedBestScore · 连对 $savedBestStreak")
+                    }
                 },
                 confirmButton = {
                     TextButton(onClick = { Haptics.click(); showSummary = false }) { Text("继续") }
@@ -756,5 +765,37 @@ fun GuessScreen(onBack: () -> Unit) {
         }
         Spacer(modifier = Modifier.height(16.dp))
     }
+    }
+}
+
+/**
+ * Count-up on entry: 0 → [target] over 600ms. (animateIntAsState
+ * starts at the target on first composition, so Animatable it is.)
+ */
+@Composable
+private fun rememberCountUp(target: Int): Int {
+    val anim = remember { Animatable(0f) }
+    LaunchedEffect(target) {
+        anim.animateTo(target.toFloat(), tween(600))
+    }
+    return anim.value.roundToInt()
+}
+
+@Composable
+private fun SummaryRow(label: String, value: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween,
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Text(
+            text = value,
+            style = MaterialTheme.typography.titleMediumEmphasized
+        )
     }
 }
