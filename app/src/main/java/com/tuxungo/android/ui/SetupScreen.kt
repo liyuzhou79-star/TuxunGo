@@ -802,7 +802,7 @@ fun SetupScreen(
                         Text(
                             text = nigiriResult,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = Color(0xFF2F7CF6)
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
                 }

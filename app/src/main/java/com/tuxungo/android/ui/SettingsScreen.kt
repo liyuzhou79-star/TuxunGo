@@ -1226,7 +1226,7 @@ fun SettingsScreen(
         ) { Text("检查更新") }
         if (updateText.isNotEmpty()) {
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = updateText, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6))
+            Text(text = updateText, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
         }
         Spacer(modifier = Modifier.height(16.dp))
         
@@ -1306,7 +1306,7 @@ fun SettingsScreen(
         ) { Text("导入恢复") }
         if (backupNote.isNotEmpty()) {
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = backupNote, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6))
+            Text(text = backupNote, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
         }
         if (showImportConfirm) {
             androidx.compose.material3.AlertDialog(
@@ -1491,7 +1491,7 @@ fun SettingsScreen(
         }
         if (updateText.isNotEmpty()) {
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = updateText, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6))
+            Text(text = updateText, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
         }
         }
         Spacer(modifier = Modifier.height(16.dp))
@@ -1625,7 +1625,7 @@ fun CrashLogSection() {
     }
     if (crashCopiedNote.isNotEmpty()) {
         Spacer(modifier = Modifier.height(4.dp))
-        Text(text = crashCopiedNote, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6))
+        Text(text = crashCopiedNote, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
     }
     val crashDetailValue = crashDetail
     if (crashDetailValue != null) {

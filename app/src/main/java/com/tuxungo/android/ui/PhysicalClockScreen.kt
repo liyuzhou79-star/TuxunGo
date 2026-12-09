@@ -443,7 +443,7 @@ private fun ClockPanel(
         colors = CardDefaults.cardColors(containerColor = bg),
         border = if (flash) {
             // Just-pressed flash: a brief bright blue frame.
-            BorderStroke(3.dp, Color(0xFF2F7CF6))
+            BorderStroke(3.dp, MaterialTheme.colorScheme.primary)
         } else {
             BorderStroke(
                 if (isActive) 2.dp else 1.dp,

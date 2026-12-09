@@ -683,7 +683,7 @@ fun ReviewScreen(
                 ) { Text("分享局面") }
             }
             if (branchInfo.isNotEmpty()) {
-                Text(branchInfo, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6))
+                Text(branchInfo, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
             }
             Spacer(modifier = Modifier.height(4.dp))
             Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {

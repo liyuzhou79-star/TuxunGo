@@ -561,7 +561,7 @@ fun GuessScreen(onBack: () -> Unit) {
                         text = "错题复习中 · 第 ${mistakeIdx + 1} / ${mistakes.size} 题",
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFF2F7CF6)
+                        color = MaterialTheme.colorScheme.primary
                     )
                     TextButton(onClick = {Haptics.click();  restart(boardSize) }) { Text("退出复习") }
                 } else {
@@ -668,7 +668,7 @@ fun GuessScreen(onBack: () -> Unit) {
             Text(
                 text = feedbackText,
                 style = MaterialTheme.typography.bodyMedium,
-                color = if (phase == GuessPhase.REVEALED) Color(0xFF2F7CF6) else MaterialTheme.colorScheme.onSurfaceVariant
+                color = if (phase == GuessPhase.REVEALED) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         val humanVertex = result?.humanTopVertex ?: ""
@@ -676,7 +676,7 @@ fun GuessScreen(onBack: () -> Unit) {
             Text(
                 text = "参考：真人高手多半会下 $humanVertex（棋盘上的蓝圈）",
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color(0xFF2F7CF6)
+                color = MaterialTheme.colorScheme.primary
             )
         }
         Spacer(modifier = Modifier.height(6.dp))

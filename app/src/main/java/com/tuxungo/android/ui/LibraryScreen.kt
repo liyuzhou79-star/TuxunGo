@@ -630,7 +630,7 @@ fun LibraryScreen(
             )
         }
         if (exportedNote.isNotEmpty()) {
-            Text(exportedNote, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6))
+            Text(exportedNote, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
             Spacer(modifier = Modifier.height(4.dp))
         }
         if (loading) {

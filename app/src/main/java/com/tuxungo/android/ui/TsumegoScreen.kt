@@ -464,7 +464,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF2F7CF6),
+                    color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f)
                 )
                 TextButton(
@@ -492,7 +492,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                                 if (challengeLeft <= 15) {
                                     Color(0xFFB03A2E)
                                 } else {
-                                    Color(0xFF2F7CF6)
+                                    MaterialTheme.colorScheme.primary
                                 }
                             )
                     )
@@ -603,7 +603,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
             Text(
                 text = status,
                 style = MaterialTheme.typography.bodyMedium,
-                color = if (solved) Color(0xFF2E7D32) else Color(0xFF2F7CF6)
+                color = if (solved) Color(0xFF2E7D32) else MaterialTheme.colorScheme.primary
             )
         }
         if (solveInfo.isNotEmpty()) {
