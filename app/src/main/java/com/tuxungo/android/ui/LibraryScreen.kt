@@ -337,7 +337,7 @@ fun LibraryScreen(
             TextButton(onClick = { exportAllSgf() }) { Text("导出全部") }
             TextButton(onClick = { showNewFolder = true }) { Text("新建文件夹") }
         }
-        Text("棋谱库", fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+        Text("棋谱库", style = MaterialTheme.typography.headlineMedium)
         Text(
             "收藏的对局都在这里，点开就能复盘。AI 对局、双人对局、摆棋局都能存。",
             fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant

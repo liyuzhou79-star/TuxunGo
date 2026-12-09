@@ -3982,7 +3982,7 @@ fun GameScreen(
                                 .verticalScroll(feedScroll)
                         ) {
                             feedLines.takeLast(40).forEach { line ->
-                                Text(line, fontSize = 12.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(line, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }

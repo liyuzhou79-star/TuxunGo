@@ -174,7 +174,8 @@ fun SettingsScreen(
                     Text("‹ 返回", fontSize = 15.sp)
                 }
                 Text(
-                    text = pageTitle, fontSize = 19.sp,
+                    text = pageTitle,
+                    style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -511,7 +512,7 @@ fun SettingsScreen(
             text = "深色模式只改变界面配色，棋盘和棋子保持原样；晚上看棋不刺眼。",
             fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(16.dp))
         }
 
         M3eEnter(1) {
@@ -541,7 +542,7 @@ fun SettingsScreen(
                 )
             }
         }
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(16.dp))
         }
 
         M3eEnter(2) {
@@ -745,7 +746,7 @@ fun SettingsScreen(
                 )
             }
         }
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(16.dp))
         }
         M3eEnter(1) {
         Text(text = "领地着色", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
@@ -843,7 +844,7 @@ fun SettingsScreen(
                 ) { _, _ -> }
             }
         }
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(16.dp))
         Text(text = "死子判定严格度", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(4.dp))
         Text(
@@ -1213,7 +1214,7 @@ fun SettingsScreen(
                             }
                             Text(
                                 text = "›",
-                                fontSize = 18.sp,
+                                fontSize = 24.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }

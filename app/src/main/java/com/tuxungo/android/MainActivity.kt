@@ -562,7 +562,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 设置的五个子页面和棋谱库页补上了入场动画：进页面时每组从下往上依次淡入\n· 对局页、引导页不动，棋盘要稳",
+            whatsNew = "· 字阶和间距统一了一遍：设置子页标题、棋谱库标题都改成官方字阶，崩溃记录行的箭头和菜单卡片一样大\n· 设置子页的大分组间距统一成 16dp",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
