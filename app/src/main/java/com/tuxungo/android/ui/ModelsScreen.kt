@@ -16,6 +16,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Card
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -154,8 +156,9 @@ fun ModelsScreen(onBack: () -> Unit) {
             .verticalScroll(rememberScrollState())
             .padding(24.dp)
     ) {
+        M3eEnter(0) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(text = "模型库", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            Text(text = "模型库", style = MaterialTheme.typography.headlineMedium)
             TextButton(onClick = onBack) { Text("‹ 返回") }
         }
         Spacer(modifier = Modifier.height(4.dp))
@@ -163,26 +166,31 @@ fun ModelsScreen(onBack: () -> Unit) {
             text = "可上传 KataGo 官方模型文件（.txt.gz 或 .bin.gz）。上传后会先校验文件完整性、" +
                 "解析模型结构，再用引擎实测加载，能通过才加入模型库。最多可添加 99 个模型。" +
                 "强力模型改为免费按需下载；所有模型（包括预装的）都能删除腾空间，预装的删除后可免费恢复。",
-            fontSize = 13.sp, color = Color.Gray
+            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "已装模型共占约 ${models.filter { it.installed }.sumOf { it.sizeBytes } / 1_000_000} MB",
-            fontSize = 13.sp, color = Color.Gray
+            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(16.dp))
+        }
+        M3eEnter(1) {
         Button(
+            shapes = ButtonDefaults.shapes(),
             onClick = { picker.launch(arrayOf("*/*")) },
             enabled = !importing,
             modifier = Modifier.fillMaxWidth()
         ) { Text(if (importing) "正在校验…" else "上传模型文件") }
+        }
         if (statusText.isNotEmpty()) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(text = statusText, fontSize = 13.sp, color = Color(0xFF2F7CF6))
         }
         Spacer(modifier = Modifier.height(16.dp))
 
-        for (model in models) {
+        for ((mi, model) in models.withIndex()) {
+            M3eEnter(mi + 2) {
             GameCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(
@@ -202,7 +210,7 @@ fun ModelsScreen(onBack: () -> Unit) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "${model.archText} · ${formatSize(model.sizeBytes)}",
-                        fontSize = 13.sp, color = Color.Gray
+                        fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     speedResults[model.id]?.let { speed ->
                         Spacer(modifier = Modifier.height(2.dp))
@@ -235,6 +243,7 @@ fun ModelsScreen(onBack: () -> Unit) {
                                 }
                                 if (!model.isHumanOnly) {
                                     OutlinedButton(
+                                        shapes = ButtonDefaults.shapes(),
                                         onClick = { runSpeedTest(model) },
                                         enabled = testingId == null
                                     ) { Text(if (testingId == model.id) "测速中…" else "测速") }
@@ -245,6 +254,7 @@ fun ModelsScreen(onBack: () -> Unit) {
                         }
                     }
                 }
+            }
             }
             Spacer(modifier = Modifier.height(12.dp))
         }
@@ -266,7 +276,7 @@ fun ModelsScreen(onBack: () -> Unit) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = "这个名字会显示在模型库和对局的 AI 托管设置里。",
-                        fontSize = 12.sp, color = Color.Gray
+                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             },

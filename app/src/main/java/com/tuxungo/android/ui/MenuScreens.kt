@@ -17,10 +17,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -47,12 +47,18 @@ fun ScreenHeader(title: String, subtitle: String = "", onBack: () -> Unit) {
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        TextButton(onClick = onBack) { Text("‹ 返回", fontSize = 15.sp) }
+        TextButton(
+            onClick = onBack,
+            shapes = ButtonDefaults.shapes()
+        ) { Text("‹ 返回", fontSize = 15.sp) }
         Spacer(modifier = Modifier.width(2.dp))
         Column {
-            Text(text = title, fontSize = 19.sp, fontWeight = FontWeight.Bold)
+            Text(text = title, style = MaterialTheme.typography.titleLarge)
             if (subtitle.isNotEmpty()) {
-                Text(text = subtitle, fontSize = 12.sp, color = Color.Gray)
+                Text(
+                    text = subtitle, fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     }
@@ -67,11 +73,15 @@ fun SectionTitle(text: String) {
                 .size(width = 4.dp, height = 17.dp)
                 .background(
                     MaterialTheme.colorScheme.primary,
-                    RoundedCornerShape(2.dp)
+                    MaterialTheme.shapes.extraSmall
                 )
         )
         Spacer(modifier = Modifier.width(8.dp))
-        Text(text = text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+        Text(
+            text = text,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold
+        )
     }
 }
 
@@ -99,7 +109,7 @@ fun NavCard(
             .graphicsLayer { scaleX = scale; scaleY = scale },
         onClick = onClick,
         interactionSource = interaction,
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = colors.surface),
         border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.55f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
@@ -115,7 +125,10 @@ fun NavCard(
             }
             Text(text = title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = desc, fontSize = 12.sp, color = Color.Gray, maxLines = 2)
+            Text(
+                text = desc, fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2
+            )
             Spacer(modifier = Modifier.weight(1f))
             Text(
                 text = foot,
@@ -152,7 +165,7 @@ fun MenuCard(
             .graphicsLayer { scaleX = scale; scaleY = scale },
         onClick = onClick,
         interactionSource = interaction,
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = colors.surface),
         border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.55f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
@@ -165,7 +178,7 @@ fun MenuCard(
                 Box(
                     modifier = Modifier
                         .size(48.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(MaterialTheme.shapes.medium)
                         .background(colors.primaryContainer),
                     contentAlignment = Alignment.Center
                 ) {
@@ -183,7 +196,10 @@ fun MenuCard(
                     fontWeight = FontWeight.SemiBold
                 )
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(text = desc, fontSize = 13.sp, color = Color.Gray)
+                Text(
+                    text = desc, fontSize = 13.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
                 if (foot.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
@@ -193,7 +209,10 @@ fun MenuCard(
                     )
                 }
             }
-            Text(text = "›", fontSize = 24.sp, color = Color.Gray)
+            Text(
+                text = "›", fontSize = 24.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
@@ -247,6 +266,7 @@ fun TrainingScreen(
     ) {
         ScreenHeader("训练", "两种练棋方式，慢慢涨棋", onBack)
         Spacer(modifier = Modifier.height(8.dp))
+        M3eEnter(0) {
         Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
             NavCard(
                 title = "猜一选",
@@ -271,11 +291,14 @@ fun TrainingScreen(
                 }
             )
         }
+        }
         Spacer(modifier = Modifier.height(12.dp))
+        M3eEnter(1) {
         Text(
             text = "猜一选猜错的题会进错题本，可以专门复习；死活题每天推荐一道没解过的。",
-            fontSize = 12.sp, color = Color.Gray
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        }
     }
 }
 
@@ -303,6 +326,7 @@ fun ToolsScreen(
     ) {
         ScreenHeader("资料与工具", "棋谱、数据、模型和棋钟", onBack)
         Spacer(modifier = Modifier.height(8.dp))
+        M3eEnter(0) {
         Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
             NavCard(
                 title = "棋谱库",
@@ -321,7 +345,9 @@ fun ToolsScreen(
                 onClick = onOpenStats
             )
         }
+        }
         Spacer(modifier = Modifier.height(12.dp))
+        M3eEnter(1) {
         MenuCard(
             title = "AI 模型",
             desc = "导入更强的 KataGo 模型，或给模型测速",
@@ -329,7 +355,9 @@ fun ToolsScreen(
             icon = AppIconKind.CHIP,
             onClick = onOpenModels
         )
+        }
         Spacer(modifier = Modifier.height(12.dp))
+        M3eEnter(2) {
         MenuCard(
             title = "实体棋盘棋钟",
             desc = "两个人用真棋盘下棋，手机当棋钟：下完一步点自己这边",
@@ -337,5 +365,6 @@ fun ToolsScreen(
             icon = AppIconKind.CLOCK,
             onClick = onOpenPhysicalClock
         )
+        }
     }
 }

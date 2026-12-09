@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -107,6 +109,7 @@ fun SettingsScreen(
         if (page == "home") {
             ScreenHeader("设置", "按类别分好，一点都不挤", onBack)
             Spacer(modifier = Modifier.height(8.dp))
+            M3eEnter(0) {
             MenuCard(
                 title = "对局与操作",
                 desc = "确认落子、坐标、手数、屏幕常亮、观战节奏、自动分析",
@@ -114,7 +117,8 @@ fun SettingsScreen(
                 icon = AppIconKind.EDIT,
                 onClick = { page = "play" }
             )
-            Spacer(modifier = Modifier.height(12.dp))
+            }            Spacer(modifier = Modifier.height(12.dp))
+            M3eEnter(1) {
             MenuCard(
                 title = "外观",
                 desc = "主题色、棋盘样式（带实时预览）",
@@ -122,7 +126,8 @@ fun SettingsScreen(
                 icon = AppIconKind.APPEARANCE,
                 onClick = { page = "look" }
             )
-            Spacer(modifier = Modifier.height(12.dp))
+            }            Spacer(modifier = Modifier.height(12.dp))
+            M3eEnter(2) {
             MenuCard(
                 title = "声音与震动",
                 desc = "落子与提子音效、震动反馈",
@@ -130,7 +135,8 @@ fun SettingsScreen(
                 icon = AppIconKind.SOUND,
                 onClick = { page = "sound" }
             )
-            Spacer(modifier = Modifier.height(12.dp))
+            }            Spacer(modifier = Modifier.height(12.dp))
+            M3eEnter(3) {
             MenuCard(
                 title = "形势判断",
                 desc = "领地着色蔓延与浓淡、判断计算量、死子严格度、面板显示",
@@ -138,7 +144,8 @@ fun SettingsScreen(
                 icon = AppIconKind.JUDGE,
                 onClick = { page = "judge" }
             )
-            Spacer(modifier = Modifier.height(12.dp))
+            }            Spacer(modifier = Modifier.height(12.dp))
+            M3eEnter(4) {
             MenuCard(
                 title = "数据与更新",
                 desc = "备份与恢复、检查更新、恢复默认设置",
@@ -146,7 +153,7 @@ fun SettingsScreen(
                 icon = AppIconKind.LIBRARY,
                 onClick = { page = "data" }
             )
-        } else {
+            }        } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = { page = "home" }) {
                     Text("‹ 返回", fontSize = 15.sp)
@@ -160,7 +167,7 @@ fun SettingsScreen(
         }
 
         if (page == "play") {
-        Text(text = "落子方式", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = "落子方式", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(8.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -169,7 +176,7 @@ fun SettingsScreen(
         ) {
             Column {
                 Text(text = "确认落子", fontSize = 15.sp)
-                Text(text = "点一次预览，再点一次才落子，防误触", fontSize = 12.sp, color = Color.Gray)
+                Text(text = "点一次预览，再点一次才落子，防误触", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.confirmMove,
@@ -184,7 +191,7 @@ fun SettingsScreen(
         ) {
             Column {
                 Text(text = "显示坐标", fontSize = 15.sp)
-                Text(text = "棋盘四周的字母与数字", fontSize = 12.sp, color = Color.Gray)
+                Text(text = "棋盘四周的字母与数字", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.showCoordinates,
@@ -199,7 +206,7 @@ fun SettingsScreen(
         ) {
             Column {
                 Text(text = "棋盘铺满屏幕", fontSize = 15.sp)
-                Text(text = "棋盘边贴到屏幕边（铺满时不显示坐标）", fontSize = 12.sp, color = Color.Gray)
+                Text(text = "棋盘边贴到屏幕边（铺满时不显示坐标）", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.boardFill,
@@ -214,7 +221,7 @@ fun SettingsScreen(
         ) {
             Column {
                 Text(text = "落子放大镜", fontSize = 15.sp)
-                Text(text = "待确认落子时，角上放大周围 5×5", fontSize = 12.sp, color = Color.Gray)
+                Text(text = "待确认落子时，角上放大周围 5×5", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.magnifier,
@@ -229,7 +236,7 @@ fun SettingsScreen(
         ) {
             Column {
                 Text(text = "显示手数", fontSize = 15.sp)
-                Text(text = "在棋子上标出第几手落的", fontSize = 12.sp, color = Color.Gray)
+                Text(text = "在棋子上标出第几手落的", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.showMoveNumbers,
@@ -244,7 +251,7 @@ fun SettingsScreen(
         ) {
             Column {
                 Text(text = "对局时屏幕常亮", fontSize = 15.sp)
-                Text(text = "长考和观战 AI 对决时屏幕不熄灭", fontSize = 12.sp, color = Color.Gray)
+                Text(text = "长考和观战 AI 对决时屏幕不熄灭", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.keepScreenOn,
@@ -259,7 +266,7 @@ fun SettingsScreen(
         ) {
             Column {
                 Text(text = "智能裁判", fontSize = 15.sp)
-                Text(text = "局面完全收官时自动判定胜负（先展示，3 秒后判终）", fontSize = 12.sp, color = Color.Gray)
+                Text(text = "局面完全收官时自动判定胜负（先展示，3 秒后判终）", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.refereeEnabled,
@@ -276,7 +283,7 @@ fun SettingsScreen(
                 Text(text = "AI 故意失误", fontSize = 15.sp)
                 Text(
                     text = "全力的 AI 稳赢时每局随机 1～2 手故意失误（保证不输、大龙打架时不放），复盘里专门标记",
-                    fontSize = 12.sp, color = Color.Gray
+                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Switch(
@@ -292,7 +299,7 @@ fun SettingsScreen(
         ) {
             Column {
                 Text(text = "终局自动存图", fontSize = 15.sp)
-                Text(text = "对局结束时把终局局面图自动存到相册", fontSize = 12.sp, color = Color.Gray)
+                Text(text = "对局结束时把终局局面图自动存到相册", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.autoSaveImage,
@@ -301,7 +308,7 @@ fun SettingsScreen(
         }
         Spacer(modifier = Modifier.height(16.dp))
         Text(text = "AI 对 AI 观战节奏", fontSize = 15.sp)
-        Text(text = "两个 AI 对弈时每手之间的停顿", fontSize = 12.sp, color = Color.Gray)
+        Text(text = "两个 AI 对弈时每手之间的停顿", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(modifier = Modifier.height(6.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((id, label) in SettingsStore.EVE_SPEEDS) {
@@ -314,11 +321,11 @@ fun SettingsScreen(
         }
         Spacer(modifier = Modifier.height(16.dp))
 
-        Text(text = "对局自动分析", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = "对局自动分析", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "对局时后台默默算每一手的胜率（终局复盘秒开靠它）。深度更准但更耗电。",
-            fontSize = 12.sp, color = Color.Gray
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(6.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -333,7 +340,7 @@ fun SettingsScreen(
         }
 
         if (page == "look") {
-        Text(text = "外观模式", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = "外观模式", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((id, label) in SettingsStore.THEME_MODES) {
@@ -349,11 +356,11 @@ fun SettingsScreen(
         }
         Text(
             text = "深色模式只改变界面配色，棋盘和棋子保持原样；晚上看棋不刺眼。",
-            fontSize = 12.sp, color = Color.Gray
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(24.dp))
 
-        Text(text = "主题色", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = "主题色", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((id, label) in SettingsStore.ACCENTS) {
@@ -369,7 +376,7 @@ fun SettingsScreen(
         }
         Spacer(modifier = Modifier.height(24.dp))
 
-        Text(text = "棋盘样式", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = "棋盘样式", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(8.dp))
         for ((id, label) in SettingsStore.BOARD_SKINS) {
             FilterChip(
@@ -412,7 +419,7 @@ fun SettingsScreen(
         }
 
         if (page == "sound") {
-        Text(text = "音效", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = "音效", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(8.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -433,7 +440,7 @@ fun SettingsScreen(
         ) {
             Column {
                 Text(text = "落子震动", fontSize = 15.sp)
-                Text(text = "落子时轻震一下，提子时震两下", fontSize = 12.sp, color = Color.Gray)
+                Text(text = "落子时轻震一下，提子时震两下", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.vibrationEnabled,
@@ -478,7 +485,7 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "形势判断和终局数目算多深：越大越准，也越慢。",
-            fontSize = 12.sp, color = Color.Gray
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(6.dp))
         androidx.compose.foundation.layout.FlowRow(
@@ -498,7 +505,7 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "棋盘上的黑白小方块是引擎判断的领地：颜色越深，归属越确定。拖动下面两个滑杆，预览会实时变。",
-            fontSize = 12.sp, color = Color.Gray
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
         Row(
@@ -508,7 +515,7 @@ fun SettingsScreen(
             Text(text = "蔓延程度", fontSize = 14.sp)
             Text(
                 text = "归属 ${(settings.territorySpread * 100).toInt()}% 以上才上色",
-                fontSize = 12.sp, color = Color.Gray
+                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Slider(
@@ -519,7 +526,7 @@ fun SettingsScreen(
         )
         Text(
             text = "调高：只有定型的地方才上色，棋盘干净；调低：稍有倾向就上色，看得出势力的走向。",
-            fontSize = 12.sp, color = Color.Gray
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
         Row(
@@ -529,7 +536,7 @@ fun SettingsScreen(
             Text(text = "颜色浓淡", fontSize = 14.sp)
             Text(
                 text = "${(settings.territoryIntensity * 100).toInt()}%",
-                fontSize = 12.sp, color = Color.Gray
+                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Slider(
@@ -580,7 +587,7 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "判断时把一整块棋判死的门槛。保守更少误判，活棋不会被错杀；大胆判得更果断。",
-            fontSize = 12.sp, color = Color.Gray
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(6.dp))
         for ((id, label) in SettingsStore.DEAD_STRICTNESS) {
@@ -601,7 +608,7 @@ fun SettingsScreen(
         ) {
             Column {
                 Text(text = "目数明细", fontSize = 15.sp)
-                Text(text = "黑白双方的活子、空、贴目逐项列出", fontSize = 12.sp, color = Color.Gray)
+                Text(text = "黑白双方的活子、空、贴目逐项列出", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.judgeShowDetail,
@@ -616,7 +623,7 @@ fun SettingsScreen(
         ) {
             Column {
                 Text(text = "得分比例条", fontSize = 15.sp)
-                Text(text = "黑白得分占比的横条", fontSize = 12.sp, color = Color.Gray)
+                Text(text = "黑白得分占比的横条", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.judgeShowBar,
@@ -631,7 +638,7 @@ fun SettingsScreen(
         ) {
             Column {
                 Text(text = "可信度提示", fontSize = 15.sp)
-                Text(text = "局面还有多少没定型，一行话说明", fontSize = 12.sp, color = Color.Gray)
+                Text(text = "局面还有多少没定型，一行话说明", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.judgeShowConfidence,
@@ -654,7 +661,7 @@ fun SettingsScreen(
         Text(
             text = "棋谱库共 $libCount 局，占约 ${libBytes / 1024} KB" +
                 "（不含模型文件，模型占用在模型库页看）。",
-            fontSize = 12.sp, color = Color.Gray
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(16.dp))
         var showResetConfirm by remember { mutableStateOf(false) }
@@ -669,6 +676,7 @@ fun SettingsScreen(
                 text = { Text("主题色、棋盘样式、音效、落子方式等会全部回到默认。棋谱库和模型库不受影响。") },
                 confirmButton = {
                     TextButton(
+                        shapes = ButtonDefaults.shapes(),
                         onClick = {
                             showResetConfirm = false
                             update(com.tuxungo.android.AppSettings())
@@ -692,12 +700,12 @@ fun SettingsScreen(
         if (currentVersion.isNotEmpty()) {
             Text(
                 text = "当前版本 $currentVersion",
-                fontSize = 12.sp, color = Color.Gray
+                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Text(
             text = "手动检查 GitHub 上有没有新版本；只有点这个按钮时才会联网一次。",
-            fontSize = 12.sp, color = Color.Gray
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(6.dp))
         var checkingUpdate by remember { mutableStateOf(false) }
@@ -724,7 +732,7 @@ fun SettingsScreen(
         Text(text = "数据备份", fontSize = 15.sp)
         Text(
             text = "把棋谱库、训练进度和全部设置打包成一个文件；换手机或重装后，导入即可恢复。导入的模型文件不在备份内（太大），恢复后重新导入模型即可。",
-            fontSize = 12.sp, color = Color.Gray
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(6.dp))
         var backupNote by remember { mutableStateOf("") }
@@ -796,6 +804,7 @@ fun SettingsScreen(
                 },
                 confirmButton = {
                     TextButton(
+                        shapes = ButtonDefaults.shapes(),
                         onClick = {
                             showImportConfirm = false
                             val uri = pendingImportUri
@@ -828,6 +837,7 @@ fun SettingsScreen(
                 },
                 dismissButton = {
                     TextButton(
+                        shapes = ButtonDefaults.shapes(),
                         onClick = { showImportConfirm = false }
                     ) { Text("取消") }
                 }
@@ -836,17 +846,17 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(16.dp))
         Text(
             text = "设置修改后，对正在进行的对局将在下一局生效。",
-            fontSize = 12.sp, color = Color.Gray
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = "「真实录音」落子/提子音效来自开源围棋软件 Sabaki（MIT 授权），为真棋盘实录。",
-            fontSize = 12.sp, color = Color.Gray
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = "引擎：KataGo 1.15.3（GTP / 分析协议）· 内置模型：kata1-b10c128（10 层）· 对局与分析完全离线；只有手动检查更新时才联网一次。",
-            fontSize = 12.sp, color = Color.Gray
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         }
     }

@@ -18,6 +18,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedButton
@@ -64,12 +66,14 @@ fun SaveGameDialog(
             Column {
                 Text("选一个文件夹放这局棋：", fontSize = 14.sp)
                 TextButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         onSaved(LibraryStore.saveGame(context, game.copy(folderId = null)))
                     }
                 ) { Text("未分类") }
                 for (f in folders) {
                     TextButton(
+                        shapes = ButtonDefaults.shapes(),
                         onClick = {
                             onSaved(LibraryStore.saveGame(context, game.copy(folderId = f.id)))
                         }
@@ -85,6 +89,7 @@ fun SaveGameDialog(
                 )
                 Spacer(modifier = Modifier.height(6.dp))
                 Button(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         if (newFolderName.isNotBlank()) {
                             val f = LibraryStore.createFolder(context, newFolderName)
@@ -326,7 +331,7 @@ fun LibraryScreen(
         Text("棋谱库", fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
         Text(
             "收藏的对局都在这里，点开就能复盘。AI 对局、双人对局、摆棋局都能存。",
-            fontSize = 13.sp, color = Color.Gray
+            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
         OutlinedTextField(
@@ -364,7 +369,7 @@ fun LibraryScreen(
             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
         ) {
-            Text("排序", fontSize = 13.sp, color = Color.Gray)
+            Text("排序", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             for ((id, label) in listOf(
                 "new" to "最新",
                 "old" to "最早",
@@ -382,7 +387,7 @@ fun LibraryScreen(
             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
         ) {
-            Text("结果", fontSize = 13.sp, color = Color.Gray)
+            Text("结果", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             for ((id, label) in listOf(
                 "ALL" to "全部",
                 "B" to "黑胜",
@@ -402,7 +407,7 @@ fun LibraryScreen(
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                 modifier = Modifier.horizontalScroll(rememberScrollState())
             ) {
-                Text("类型", fontSize = 13.sp, color = Color.Gray)
+                Text("类型", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 FilterChip(
                     selected = modeFilter == "ALL",
                     onClick = { modeFilter = "ALL" },
@@ -421,6 +426,7 @@ fun LibraryScreen(
         if (selectedFolder != null) {
             Row {
                 TextButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         renameFolderTarget = selectedFolder
                         renameFolderText = selectedFolder.name
@@ -440,6 +446,7 @@ fun LibraryScreen(
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             if (!selectionMode) {
                 TextButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         selectionMode = true
                         selectedIds = emptySet()
@@ -455,6 +462,7 @@ fun LibraryScreen(
                     selectedIds = shown.map { it.id }.toSet()
                 }) { Text("全选", fontSize = 12.sp) }
                 TextButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = { showBatchDelete = true },
                     enabled = selectedIds.isNotEmpty()
                 ) { Text("删除所选", fontSize = 12.sp) }
@@ -548,7 +556,7 @@ fun LibraryScreen(
                                 Text(g.title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                                 Text(
                                     "${g.moves.size} 手 · ${dateFmt.format(Date(g.createdAt))}",
-                                    fontSize = 12.sp, color = Color.Gray
+                                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }
@@ -564,13 +572,14 @@ fun LibraryScreen(
                             Text(g.title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                             Text(
                                 "${g.modeLabel} · ${g.resultText.ifBlank { "无结果" }} · ${g.moves.size} 手 · ${dateFmt.format(Date(g.createdAt))}",
-                                fontSize = 12.sp, color = Color.Gray
+                                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
                     Row {
                         TextButton(onClick = { onOpenGame(g) }) { Text("打开复盘") }
                         TextButton(
+                            shapes = ButtonDefaults.shapes(),
                             onClick = {
                                 renameTarget = g
                                 renameText = g.title
@@ -578,6 +587,7 @@ fun LibraryScreen(
                         ) { Text("改名") }
                         TextButton(onClick = { moveTarget = g }) { Text("移动") }
                         TextButton(
+                            shapes = ButtonDefaults.shapes(),
                             onClick = {
                                 LibraryStore.duplicateGame(context, g)
                                 refresh()
@@ -607,6 +617,7 @@ fun LibraryScreen(
             },
             confirmButton = {
                 TextButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         if (newFolderName.isNotBlank()) {
                             LibraryStore.createFolder(context, newFolderName)
@@ -634,6 +645,7 @@ fun LibraryScreen(
             },
             confirmButton = {
                 TextButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         for (g in games.filter { it.folderId == target.id }) {
                             LibraryStore.deleteGame(context, g.id)
@@ -664,6 +676,7 @@ fun LibraryScreen(
             },
             confirmButton = {
                 TextButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         LibraryStore.renameFolder(context, target.id, renameFolderText)
                         renameFolderTarget = null
@@ -692,6 +705,7 @@ fun LibraryScreen(
             },
             confirmButton = {
                 TextButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         if (renameText.isNotBlank()) {
                             LibraryStore.renameGame(context, target.id, renameText.trim())
@@ -715,6 +729,7 @@ fun LibraryScreen(
             text = {
                 Column {
                     TextButton(
+                        shapes = ButtonDefaults.shapes(),
                         onClick = {
                             LibraryStore.moveToFolder(context, target.id, null)
                             moveTarget = null
@@ -723,6 +738,7 @@ fun LibraryScreen(
                     ) { Text("未分类") }
                     for (f in folders) {
                         TextButton(
+                            shapes = ButtonDefaults.shapes(),
                             onClick = {
                                 LibraryStore.moveToFolder(context, target.id, f.id)
                                 moveTarget = null
@@ -747,6 +763,7 @@ fun LibraryScreen(
             text = { Text(target.title) },
             confirmButton = {
                 TextButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         LibraryStore.deleteGame(context, target.id)
                         deleteTarget = null
@@ -767,6 +784,7 @@ fun LibraryScreen(
             text = { Text("将删除 ${selectedIds.size} 局棋谱，删了不能恢复。") },
             confirmButton = {
                 TextButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         for (id in selectedIds) {
                             LibraryStore.deleteGame(context, id)
@@ -793,6 +811,7 @@ fun LibraryScreen(
             text = { Text("文件夹里的棋谱不会被删，会移到「未分类」。") },
             confirmButton = {
                 TextButton(
+                    shapes = ButtonDefaults.shapes(),
                     onClick = {
                         LibraryStore.deleteFolder(context, fid)
                         deleteFolderTarget = null
@@ -835,7 +854,7 @@ private fun SkeletonCards() {
                             .height(15.dp)
                             .background(
                                 Color.LightGray.copy(alpha = alpha),
-                                androidx.compose.foundation.shape.RoundedCornerShape(4.dp)
+                                MaterialTheme.shapes.extraSmall
                             )
                     )
                     Spacer(modifier = Modifier.height(8.dp))
@@ -845,7 +864,7 @@ private fun SkeletonCards() {
                             .height(12.dp)
                             .background(
                                 Color.LightGray.copy(alpha = alpha),
-                                androidx.compose.foundation.shape.RoundedCornerShape(4.dp)
+                                MaterialTheme.shapes.extraSmall
                             )
                     )
                 }
