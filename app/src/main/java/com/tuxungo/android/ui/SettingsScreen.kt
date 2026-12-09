@@ -263,8 +263,8 @@ fun SettingsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "确认落子", fontSize = 15.sp)
-                Text(text = "点一次预览，再点一次才落子，防误触", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "确认落子", style = MaterialTheme.typography.bodyLarge)
+                Text(text = "点一次预览，再点一次才落子，防误触", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.confirmMove,
@@ -289,8 +289,8 @@ fun SettingsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "显示坐标", fontSize = 15.sp)
-                Text(text = "棋盘四周的字母与数字", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "显示坐标", style = MaterialTheme.typography.bodyLarge)
+                Text(text = "棋盘四周的字母与数字", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.showCoordinates,
@@ -315,8 +315,8 @@ fun SettingsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "棋盘铺满屏幕", fontSize = 15.sp)
-                Text(text = "棋盘边贴到屏幕边（铺满时不显示坐标）", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "棋盘铺满屏幕", style = MaterialTheme.typography.bodyLarge)
+                Text(text = "棋盘边贴到屏幕边（铺满时不显示坐标）", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.boardFill,
@@ -341,8 +341,8 @@ fun SettingsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "落子放大镜", fontSize = 15.sp)
-                Text(text = "待确认落子时，角上放大周围 5×5", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "落子放大镜", style = MaterialTheme.typography.bodyLarge)
+                Text(text = "待确认落子时，角上放大周围 5×5", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.magnifier,
@@ -367,8 +367,8 @@ fun SettingsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "显示手数", fontSize = 15.sp)
-                Text(text = "在棋子上标出第几手落的", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "显示手数", style = MaterialTheme.typography.bodyLarge)
+                Text(text = "在棋子上标出第几手落的", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.showMoveNumbers,
@@ -393,8 +393,8 @@ fun SettingsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "对局时屏幕常亮", fontSize = 15.sp)
-                Text(text = "长考和观战 AI 对决时屏幕不熄灭", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "对局时屏幕常亮", style = MaterialTheme.typography.bodyLarge)
+                Text(text = "长考和观战 AI 对决时屏幕不熄灭", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.keepScreenOn,
@@ -419,8 +419,8 @@ fun SettingsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "智能裁判", fontSize = 15.sp)
-                Text(text = "局面完全收官时自动判定胜负（先展示，3 秒后判终）", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "智能裁判", style = MaterialTheme.typography.bodyLarge)
+                Text(text = "局面完全收官时自动判定胜负（先展示，3 秒后判终）", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.refereeEnabled,
@@ -445,10 +445,10 @@ fun SettingsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "AI 故意失误", fontSize = 15.sp)
+                Text(text = "AI 故意失误", style = MaterialTheme.typography.bodyLarge)
                 Text(
                     text = "全力的 AI 稳赢时每局随机 1～2 手故意失误（保证不输、大龙打架时不放），复盘里专门标记",
-                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Switch(
@@ -474,8 +474,8 @@ fun SettingsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "终局自动存图", fontSize = 15.sp)
-                Text(text = "对局结束时把终局局面图自动存到相册", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "终局自动存图", style = MaterialTheme.typography.bodyLarge)
+                Text(text = "对局结束时把终局局面图自动存到相册", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.autoSaveImage,
@@ -494,8 +494,8 @@ fun SettingsScreen(
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
-        Text(text = "AI 对 AI 观战节奏", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-        Text(text = "两个 AI 对弈时每手之间的停顿", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(text = "AI 对 AI 观战节奏", style = MaterialTheme.typography.titleMediumEmphasized)
+        Text(text = "两个 AI 对弈时每手之间的停顿", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(modifier = Modifier.height(6.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((id, label) in SettingsStore.EVE_SPEEDS) {
@@ -536,7 +536,7 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "对局时后台默默算每一手的胜率（终局复盘秒开靠它）。深度更准但更耗电。",
-            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(6.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -602,7 +602,7 @@ fun SettingsScreen(
         }
         Text(
             text = "深色模式只改变界面配色，棋盘和棋子保持原样；晚上看棋不刺眼。",
-            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(16.dp))
         
@@ -733,7 +733,7 @@ fun SettingsScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(text = "开启音效", fontSize = 15.sp)
+            Text(text = "开启音效", style = MaterialTheme.typography.bodyLarge)
             Switch(
                 checked = settings.soundEnabled,
                 onCheckedChange = { Haptics.tick(); update(settings.copy(soundEnabled = it)) },
@@ -757,8 +757,8 @@ fun SettingsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "震动反馈", fontSize = 15.sp)
-                Text(text = "落子、提子、按钮、开关都有轻震", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "震动反馈", style = MaterialTheme.typography.bodyLarge)
+                Text(text = "落子、提子、按钮、开关都有轻震", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.vibrationEnabled,
@@ -790,7 +790,7 @@ fun SettingsScreen(
             )
         ) {
         Column(modifier = Modifier.padding(16.dp)) {
-        Text(text = "落子音效（点选即试听）", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = "落子音效（点选即试听）", style = MaterialTheme.typography.titleMediumEmphasized)
         Spacer(modifier = Modifier.height(8.dp))
         for ((id, label) in SettingsStore.PLACE_SOUNDS) {
             FilterChip(
@@ -830,7 +830,7 @@ fun SettingsScreen(
             )
         ) {
         Column(modifier = Modifier.padding(16.dp)) {
-        Text(text = "提子音效（点选即试听）", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = "提子音效（点选即试听）", style = MaterialTheme.typography.titleMediumEmphasized)
         Spacer(modifier = Modifier.height(8.dp))
         for ((id, label) in SettingsStore.CAPTURE_SOUNDS) {
             FilterChip(
@@ -872,11 +872,11 @@ fun SettingsScreen(
             )
         ) {
         Column(modifier = Modifier.padding(16.dp)) {
-        Text(text = "判断计算量", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = "判断计算量", style = MaterialTheme.typography.titleMediumEmphasized)
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "形势判断和终局数目算多深：越大越准，也越慢。",
-            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(6.dp))
         androidx.compose.foundation.layout.FlowRow(
@@ -916,21 +916,21 @@ fun SettingsScreen(
             )
         ) {
         Column(modifier = Modifier.padding(16.dp)) {
-        Text(text = "领地着色", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = "领地着色", style = MaterialTheme.typography.titleMediumEmphasized)
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "棋盘上的黑白小方块是引擎判断的领地：颜色越深，归属越确定。拖动下面两个滑杆，预览会实时变。",
-            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(text = "蔓延程度", fontSize = 14.sp)
+            Text(text = "蔓延程度", style = MaterialTheme.typography.bodyMedium)
             Text(
                 text = "归属 ${(settings.territorySpread * 100).toInt()}% 以上才上色",
-                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         var lastSpreadTick by remember { mutableFloatStateOf(-1f) }
@@ -948,17 +948,17 @@ fun SettingsScreen(
         )
         Text(
             text = "调高：只有定型的地方才上色，棋盘干净；调低：稍有倾向就上色，看得出势力的走向。",
-            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(text = "颜色浓淡", fontSize = 14.sp)
+            Text(text = "颜色浓淡", style = MaterialTheme.typography.bodyMedium)
             Text(
                 text = "${(settings.territoryIntensity * 100).toInt()}%",
-                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         var lastIntensityTick by remember { mutableFloatStateOf(-1f) }
@@ -1012,11 +1012,11 @@ fun SettingsScreen(
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
-        Text(text = "死子判定严格度", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = "死子判定严格度", style = MaterialTheme.typography.titleMediumEmphasized)
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "判断时把一整块棋判死的门槛。保守更少误判，活棋不会被错杀；大胆判得更果断。",
-            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(6.dp))
         for ((id, label) in SettingsStore.DEAD_STRICTNESS) {
@@ -1039,7 +1039,7 @@ fun SettingsScreen(
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
-        Text(text = "判断面板显示", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = "判断面板显示", style = MaterialTheme.typography.titleMediumEmphasized)
         Spacer(modifier = Modifier.height(8.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -1047,8 +1047,8 @@ fun SettingsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "目数明细", fontSize = 15.sp)
-                Text(text = "黑白双方的活子、空、贴目逐项列出", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "目数明细", style = MaterialTheme.typography.bodyLarge)
+                Text(text = "黑白双方的活子、空、贴目逐项列出", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.judgeShowDetail,
@@ -1073,8 +1073,8 @@ fun SettingsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "得分比例条", fontSize = 15.sp)
-                Text(text = "黑白得分占比的横条", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "得分比例条", style = MaterialTheme.typography.bodyLarge)
+                Text(text = "黑白得分占比的横条", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.judgeShowBar,
@@ -1099,8 +1099,8 @@ fun SettingsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "可信度提示", fontSize = 15.sp)
-                Text(text = "局面还有多少没定型，一行话说明", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "可信度提示", style = MaterialTheme.typography.bodyLarge)
+                Text(text = "局面还有多少没定型，一行话说明", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(
                 checked = settings.judgeShowConfidence,
@@ -1142,11 +1142,11 @@ fun SettingsScreen(
             )
         ) {
         Column(modifier = Modifier.padding(16.dp)) {
-        Text(text = "数据概览", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = "数据概览", style = MaterialTheme.typography.titleMediumEmphasized)
         Text(
             text = "棋谱库共 $libCount 局，占约 ${libBytes / 1024} KB" +
                 "（不含模型文件，模型占用在模型库页看）。",
-            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(16.dp))
         var showResetConfirm by remember { mutableStateOf(false) }
@@ -1191,7 +1191,7 @@ fun SettingsScreen(
             )
         ) {
         Column(modifier = Modifier.padding(16.dp)) {
-        Text(text = "版本更新", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = "版本更新", style = MaterialTheme.typography.titleMediumEmphasized)
         val currentVersion = remember {
             runCatching {
                 context.packageManager.getPackageInfo(context.packageName, 0).versionName
@@ -1200,12 +1200,12 @@ fun SettingsScreen(
         if (currentVersion.isNotEmpty()) {
             Text(
                 text = "当前版本 $currentVersion",
-                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Text(
             text = "手动检查 GitHub 上有没有新版本；只有点这个按钮时才会联网一次。",
-            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(6.dp))
         var checkingUpdate by remember { mutableStateOf(false) }
@@ -1226,7 +1226,7 @@ fun SettingsScreen(
         ) { Text("检查更新") }
         if (updateText.isNotEmpty()) {
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = updateText, fontSize = 13.sp, color = Color(0xFF2F7CF6))
+            Text(text = updateText, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6))
         }
         Spacer(modifier = Modifier.height(16.dp))
         
@@ -1242,10 +1242,10 @@ fun SettingsScreen(
             )
         ) {
         Column(modifier = Modifier.padding(16.dp)) {
-        Text(text = "数据备份", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = "数据备份", style = MaterialTheme.typography.titleMediumEmphasized)
         Text(
             text = "把棋谱库、训练进度和全部设置打包成一个文件；换手机或重装后，导入即可恢复。导入的模型文件不在备份内（太大），恢复后重新导入模型即可。",
-            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(6.dp))
         var backupNote by remember { mutableStateOf("") }
@@ -1306,7 +1306,7 @@ fun SettingsScreen(
         ) { Text("导入恢复") }
         if (backupNote.isNotEmpty()) {
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = backupNote, fontSize = 13.sp, color = Color(0xFF2F7CF6))
+            Text(text = backupNote, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6))
         }
         if (showImportConfirm) {
             androidx.compose.material3.AlertDialog(
@@ -1369,17 +1369,17 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(16.dp))
         Text(
             text = "设置修改后，对正在进行的对局将在下一局生效。",
-            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = "「真实录音」落子/提子音效来自开源围棋软件 Sabaki（MIT 授权），为真棋盘实录。",
-            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = "引擎：KataGo 1.15.3（GTP / 分析协议）· 内置模型：kata1-b10c128（10 层）· 对局与分析完全离线；只有手动检查更新时才联网一次。",
-            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         }
         if (page == "about") {
@@ -1428,11 +1428,11 @@ fun SettingsScreen(
                     )
                     Text(
                         text = "版本 $versionName",
-                        fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
                         text = "免费开源的围棋 App",
-                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -1491,7 +1491,7 @@ fun SettingsScreen(
         }
         if (updateText.isNotEmpty()) {
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = updateText, fontSize = 13.sp, color = Color(0xFF2F7CF6))
+            Text(text = updateText, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6))
         }
         }
         Spacer(modifier = Modifier.height(16.dp))
@@ -1540,10 +1540,10 @@ fun SettingsScreen(
 @Composable
 fun CrashLogSection() {
     val context = LocalContext.current
-    Text(text = "崩溃记录", fontSize = 15.sp)
+    Text(text = "崩溃记录", style = MaterialTheme.typography.bodyLarge)
     Text(
         text = "App 闪退后自动留一份记录，下次打开 App 时自动复制到剪贴板，方便定位问题。只存在本机，不上传。",
-        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
     )
     Spacer(modifier = Modifier.height(6.dp))
     var crashRecords by remember { mutableStateOf(CrashLog.list(context)) }
@@ -1562,11 +1562,11 @@ fun CrashLogSection() {
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(text = "暂无崩溃记录", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text(text = "暂无崩溃记录", style = MaterialTheme.typography.titleMediumEmphasized)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = "挺好的，希望一直没有。",
-                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -1592,12 +1592,12 @@ fun CrashLogSection() {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = record.time,
-                                fontSize = 12.sp,
+                                style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
                                 text = record.title,
-                                fontSize = 14.sp,
+                                style = MaterialTheme.typography.bodyMedium,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -1625,7 +1625,7 @@ fun CrashLogSection() {
     }
     if (crashCopiedNote.isNotEmpty()) {
         Spacer(modifier = Modifier.height(4.dp))
-        Text(text = crashCopiedNote, fontSize = 13.sp, color = Color(0xFF2F7CF6))
+        Text(text = crashCopiedNote, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF2F7CF6))
     }
     val crashDetailValue = crashDetail
     if (crashDetailValue != null) {
@@ -1634,7 +1634,7 @@ fun CrashLogSection() {
             title = { Text("崩溃记录", style = MaterialTheme.typography.titleLargeEmphasized) },
             text = {
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                    Text(text = CrashLog.read(crashDetailValue), fontSize = 12.sp)
+                    Text(text = CrashLog.read(crashDetailValue), style = MaterialTheme.typography.bodySmall)
                 }
             },
             confirmButton = {
@@ -1701,10 +1701,10 @@ fun AboutRow(icon: AppIconKind, title: String, desc: String, onClick: () -> Unit
         }
         Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, fontSize = 15.sp)
+            Text(text = title, style = MaterialTheme.typography.bodyLarge)
             Text(
                 text = desc,
-                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Text(
