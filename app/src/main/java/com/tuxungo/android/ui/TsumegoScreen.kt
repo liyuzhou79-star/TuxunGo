@@ -543,11 +543,28 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                 fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-        Text(
-            text = statusText,
-            fontSize = 13.sp,
-            color = if (solved) Color(0xFF2E7D32) else Color(0xFF2F7CF6)
-        )
+        androidx.compose.animation.AnimatedContent(
+            targetState = statusText,
+            transitionSpec = {
+                androidx.compose.animation.fadeIn(
+                    animationSpec = androidx.compose.animation.core.tween(180)
+                ) + androidx.compose.animation.slideInVertically(
+                    animationSpec = androidx.compose.animation.core.tween(180)
+                ) { it / 3 } togetherWith
+                    androidx.compose.animation.fadeOut(
+                        animationSpec = androidx.compose.animation.core.tween(120)
+                    ) + androidx.compose.animation.slideOutVertically(
+                        animationSpec = androidx.compose.animation.core.tween(120)
+                    ) { -it / 3 }
+            },
+            label = "status"
+        ) { status ->
+            Text(
+                text = status,
+                fontSize = 13.sp,
+                color = if (solved) Color(0xFF2E7D32) else Color(0xFF2F7CF6)
+            )
+        }
         if (solveInfo.isNotEmpty()) {
             Text(text = solveInfo, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

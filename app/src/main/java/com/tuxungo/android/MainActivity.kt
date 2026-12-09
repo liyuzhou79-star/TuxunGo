@@ -566,7 +566,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 对局页 AI 分析面板的展开动效补上了：点「展开」，选点开关从上往下长出来",
+            whatsNew = "· 训练页的状态文字换字有过渡了：猜招、死活的反馈行滑着换字，不再直接闪一下",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false

@@ -602,8 +602,8 @@ fun GuessScreen(onBack: () -> Unit) {
             }
         }
         Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = when (phase) {
+        androidx.compose.animation.AnimatedContent(
+            targetState = when (phase) {
                 GuessPhase.GUESSING ->
                     "第 ${game.moves.size + 1} 手 · 轮到$sideName：点棋盘选点，再点一次确认猜测" +
                         if (sourceMode == "library" && sourceNote.isNotEmpty()) {
@@ -614,9 +614,26 @@ fun GuessScreen(onBack: () -> Unit) {
                 GuessPhase.THINKING -> "AI 思考中…"
                 GuessPhase.REVEALED -> feedback
             },
-            fontSize = 13.sp,
-            color = if (phase == GuessPhase.REVEALED) Color(0xFF2F7CF6) else MaterialTheme.colorScheme.onSurfaceVariant
-        )
+            transitionSpec = {
+                androidx.compose.animation.fadeIn(
+                    animationSpec = androidx.compose.animation.core.tween(180)
+                ) + androidx.compose.animation.slideInVertically(
+                    animationSpec = androidx.compose.animation.core.tween(180)
+                ) { it / 3 } togetherWith
+                    androidx.compose.animation.fadeOut(
+                        animationSpec = androidx.compose.animation.core.tween(120)
+                    ) + androidx.compose.animation.slideOutVertically(
+                        animationSpec = androidx.compose.animation.core.tween(120)
+                    ) { -it / 3 }
+            },
+            label = "feedback"
+        ) { feedbackText ->
+            Text(
+                text = feedbackText,
+                fontSize = 13.sp,
+                color = if (phase == GuessPhase.REVEALED) Color(0xFF2F7CF6) else MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
         val humanVertex = result?.humanTopVertex ?: ""
         if (phase == GuessPhase.REVEALED && humanVertex.isNotEmpty() && humanVertex != "pass") {
             Text(
