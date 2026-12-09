@@ -642,7 +642,9 @@ fun LibraryScreen(
                     "对局结束后会自动存进来，也可以在复盘页点「收藏棋谱」。"
                 } else {
                     "这个文件夹或搜索下还没有棋谱，换个条件看看。"
-                }
+                },
+                actionText = if (games.isEmpty()) "导入棋谱" else "",
+                onAction = { showImportDialog = true }
             )
         }
         for (g in shown) {

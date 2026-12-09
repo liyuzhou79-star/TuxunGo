@@ -586,7 +586,8 @@ fun TuxunGoApp(
             initialIndex = tsumegoInitial
         )
         Screen.STATS -> com.tuxungo.android.ui.StatsScreen(
-            onBack = { screen = Screen.TOOLS }
+            onBack = { screen = Screen.TOOLS },
+            onStartGame = { screen = Screen.SETUP }
         )
         Screen.EDIT -> EditScreen(
             width = editSize.first,

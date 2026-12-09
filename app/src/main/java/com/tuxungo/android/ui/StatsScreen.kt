@@ -49,7 +49,7 @@ import com.tuxungo.android.engine.SideAiStore
  * progress. Everything is local; nothing leaves the device.
  */
 @Composable
-fun StatsScreen(onBack: () -> Unit) {
+fun StatsScreen(onBack: () -> Unit, onStartGame: () -> Unit = {}) {
     val context = LocalContext.current
     val games = remember { LibraryStore.listGames(context) }
     val finished = games.filter { it.resultText.isNotBlank() }
@@ -187,7 +187,9 @@ fun StatsScreen(onBack: () -> Unit) {
                 if (games.isEmpty()) {
                     EmptyState(
                         title = "还没有对局记录",
-                        desc = "去下一盘，这里就会有数据了。"
+                        desc = "去下一盘，这里就会有数据了。",
+                        actionText = "去下一盘",
+                        onAction = onStartGame
                     )
                 } else {
                     StatRow("棋谱总数", "${rememberCountUp(games.size)} 局")
