@@ -4645,6 +4645,10 @@ private fun MiniTrend(
                 Text("隐藏", fontSize = 12.sp)
             }
         }
+        // Gridline colour is read here, in composable scope: the
+        // Canvas draw lambda below is a DrawScope, not a composable,
+        // so it cannot call MaterialTheme itself (2.76.0 CI lesson).
+        val gridColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
         Canvas(modifier = Modifier.fillMaxWidth().height(56.dp)) {
             val maxTurn = stats.maxOf { it.turn }.coerceAtLeast(1)
             val minTurn = stats.minOf { it.turn }
@@ -4699,7 +4703,7 @@ private fun MiniTrend(
                 }
             }
             drawLine(
-                MaterialTheme.colorScheme.outline.copy(alpha = 0.35f),
+                gridColor,
                 Offset(0f, midY), Offset(size.width, midY), strokeWidth = 1f
             )
             // Gold score-lead line (perspective switchable).
