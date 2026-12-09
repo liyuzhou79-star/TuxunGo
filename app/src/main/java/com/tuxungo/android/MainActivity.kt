@@ -550,7 +550,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 界面换上最新 M3E：首页按最新 Material 3 Expressive 重画——大圆角、加粗标题、内容一块一块交错入场、按钮全是胶囊形\n· 页面切换更顺滑：进次级页面带一点回弹的轻滑，进出对局还是只淡入\n· 工具链跟上最新版：Compose BOM 2026.11.01、material3 1.5.0，棋盘和棋子原样不动",
+            whatsNew = "· 对局页也换上 M3E：形势、分析、数目面板标题走强调字阶，说明文字走主题次要色，按钮全是胶囊形\n· 棋盘、棋子、候选标记和「绝／定／恶／俗／销」徽章原样不动，只改面板和按钮",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
