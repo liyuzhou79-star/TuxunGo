@@ -340,7 +340,6 @@ fun TuxunGoApp(
     onAccentChange: (String) -> Unit = {},
     onThemeModeChange: (String) -> Unit = {},
     onDynamicColorChange: (Boolean) -> Unit = {},
-    onDynamicColorChange: (Boolean) -> Unit = {},
     onAmoledChange: (Boolean) -> Unit = {},
     shortcut: String? = null
 ) {
