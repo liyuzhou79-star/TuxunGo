@@ -1,5 +1,6 @@
 package com.tuxungo.android
 
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.BackEventCompat
 import androidx.activity.ComponentActivity
@@ -19,6 +20,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
@@ -252,12 +255,19 @@ class MainActivity : ComponentActivity() {
             var themeMode by remember {
                 mutableStateOf(SettingsStore.load(this@MainActivity).themeMode)
             }
+            var dynamicColor by remember {
+                mutableStateOf(SettingsStore.load(this@MainActivity).dynamicColor)
+            }
             val dark = when (themeMode) {
                 "dark" -> true
                 "light" -> false
                 else -> isSystemInDarkTheme()
             }
-            val colors = when (accent) {
+            // 3.1.19: dynamic color (system wallpaper) wins over the
+            // three palettes when on and the OS supports it (Android 12+).
+            val colors = if (dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                if (dark) dynamicDarkColorScheme(this@MainActivity) else dynamicLightColorScheme(this@MainActivity)
+            } else when (accent) {
                 "matcha" -> if (dark) MatchaDarkColors else MatchaColors
                 "indigo" -> if (dark) IndigoDarkColors else IndigoColors
                 else -> if (dark) SakuraDarkColors else SakuraColors
@@ -294,6 +304,7 @@ class MainActivity : ComponentActivity() {
                         TuxunGoApp(
                             onAccentChange = { accent = it },
                             onThemeModeChange = { themeMode = it },
+                            onDynamicColorChange = { dynamicColor = it },
                             shortcut = intent?.getStringExtra("shortcut")
                         )
                     }
@@ -309,6 +320,7 @@ private enum class Screen { SETUP, MODELS, SETTINGS, EDIT, GAME, LIBRARY, REVIEW
 fun TuxunGoApp(
     onAccentChange: (String) -> Unit = {},
     onThemeModeChange: (String) -> Unit = {},
+    onDynamicColorChange: (Boolean) -> Unit = {},
     shortcut: String? = null
 ) {
     val context = LocalContext.current
@@ -576,7 +588,8 @@ fun TuxunGoApp(
         Screen.SETTINGS -> SettingsScreen(
             onBack = { screen = Screen.SETUP },
             onAccentChange = onAccentChange,
-            onThemeModeChange = onThemeModeChange
+            onThemeModeChange = onThemeModeChange,
+            onDynamicColorChange = onDynamicColorChange
         )
         Screen.GUESS -> com.tuxungo.android.ui.GuessScreen(
             onBack = { screen = Screen.TRAINING }

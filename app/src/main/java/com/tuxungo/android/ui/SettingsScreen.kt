@@ -74,7 +74,8 @@ import com.tuxungo.android.SettingsStore
 fun SettingsScreen(
     onBack: () -> Unit,
     onAccentChange: (String) -> Unit = {},
-    onThemeModeChange: (String) -> Unit = {}
+    onThemeModeChange: (String) -> Unit = {},
+    onDynamicColorChange: (Boolean) -> Unit = {}
 ) {
     val context = LocalContext.current
     var settings by remember { mutableStateOf(SettingsStore.load(context)) }
@@ -637,6 +638,7 @@ fun SettingsScreen(
             for ((id, label) in SettingsStore.ACCENTS) {
                 FilterChip(
                     selected = settings.accent == id,
+                    enabled = !settings.dynamicColor,
                     onClick = {
                         Haptics.tick()
                         update(settings.copy(accent = id))
@@ -658,6 +660,35 @@ fun SettingsScreen(
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = "动态颜色", style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    text = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) "跟随系统壁纸取色，打开后上面三个主题色不生效" else "需要 Android 12 及以上，当前系统不支持",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Switch(
+                checked = settings.dynamicColor,
+                enabled = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S,
+                onCheckedChange = { Haptics.tick(); update(settings.copy(dynamicColor = it)); onDynamicColorChange(it) },
+                thumbContent = if (settings.dynamicColor) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize)
+                        )
+                    }
+                } else {
+                    null
+                }
+            )
+        }
         
         }
         }}
@@ -1180,6 +1211,7 @@ fun SettingsScreen(
                             update(com.tuxungo.android.AppSettings())
                             onAccentChange("sakura")
                             onThemeModeChange("system")
+                            onDynamicColorChange(false)
                         }
                     ) { Text("恢复默认") }
                 },

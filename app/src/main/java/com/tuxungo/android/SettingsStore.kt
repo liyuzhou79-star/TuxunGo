@@ -27,6 +27,7 @@ data class AppSettings(
     val accent: String = "sakura",
     /** Appearance: system / light / dark. */
     val themeMode: String = "system",
+    val dynamicColor: Boolean = false,
     /** Visits for the silent per-move background analysis during games. */
     val autoVisits: Int = 80,
     /** Keep the screen awake while a game is on screen. */
@@ -183,6 +184,7 @@ object SettingsStore {
             eveSpeed = p.getString("eveSpeed", "normal") ?: "normal",
             accent = p.getString("accent", "sakura") ?: "sakura",
             themeMode = p.getString("themeMode", "system") ?: "system",
+            dynamicColor = p.getBoolean("dynamicColor", false),
             autoVisits = p.getInt("autoVisits", 80),
             keepScreenOn = p.getBoolean("keepScreenOn", false),
             showMoveNumbers = p.getBoolean("showMoveNumbers", false),
@@ -216,6 +218,7 @@ object SettingsStore {
             .putString("eveSpeed", s.eveSpeed)
             .putString("accent", s.accent)
             .putString("themeMode", s.themeMode)
+            .putBoolean("dynamicColor", s.dynamicColor)
             .putInt("autoVisits", s.autoVisits)
             .putBoolean("keepScreenOn", s.keepScreenOn)
             .putBoolean("showMoveNumbers", s.showMoveNumbers)
