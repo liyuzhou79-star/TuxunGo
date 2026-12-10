@@ -652,6 +652,7 @@ fun ReviewScreen(
         Spacer(modifier = Modifier.height(8.dp))
         }
 
+        M3eEnter(2) {
         item {
         if (branch != null) {
             BoardFrame(framed = !settings.boardFill) {
@@ -996,6 +997,7 @@ fun ReviewScreen(
                     ) { Text("下个关键点 ›") }
                 }
             }
+        }
         }
         }
 
@@ -1525,6 +1527,7 @@ fun ReviewScreen(
         item {
         Spacer(modifier = Modifier.height(12.dp))
         }
+        M3eEnter(3) {
         item {
         Button(
             shapes = ButtonDefaults.shapes(),
@@ -1548,6 +1551,7 @@ fun ReviewScreen(
             },
             modifier = Modifier.fillMaxWidth()
         ) { Text("从这手继续下") }
+        }
         }
         item {
         Spacer(modifier = Modifier.height(24.dp))

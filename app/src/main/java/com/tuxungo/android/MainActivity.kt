@@ -699,7 +699,7 @@ fun TuxunGoApp(
         OnboardingScreen(
             versionName = versionName,
             isUpdate = guideIsUpdate,
-            whatsNew = "· 复盘页走势图现在是画出来的：打开复盘，曲线从左往右画出来；拖游标不受影响",
+            whatsNew = "· 各页进场动效都补齐了：主页、对局、摆棋、棋钟、猜一选、死活题、复盘，进页面时从上往下依次淡入上浮",
             onFinish = {
                 metaPrefs.edit().putString("seen_version", versionName).apply()
                 showGuide = false
