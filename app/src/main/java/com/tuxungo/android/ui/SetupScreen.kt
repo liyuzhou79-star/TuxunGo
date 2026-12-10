@@ -125,7 +125,6 @@ fun SetupScreen(
     // start button and entry cards. Everything adjustable lives on
     // the detail page behind the settings card.
     var showDetail by remember { mutableStateOf(false) }
-    var nigiriResult by remember { mutableStateOf("") }
     // Collapsible detail-page sections: only the mode section
     // starts open, the rest expand when needed.
     var secMode by remember { mutableStateOf(true) }
@@ -767,61 +766,6 @@ fun SetupScreen(
         }
         }
         }
-        if (mode != GameMode.EVE) {
-            Spacer(modifier = Modifier.height(16.dp))
-            M3eEnter(2) {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.large,
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer
-                )
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text(
-                        text = "猜先（随机）",
-                        style = MaterialTheme.typography.titleMediumEmphasized
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "不用真的抓子猜单双：点一下，黑白立刻随机分好，开局直接生效。",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    androidx.compose.material3.OutlinedButton(
-                        onClick = {
-                            val stone = if (kotlin.random.Random.nextBoolean()) {
-                                com.tuxungo.android.go.Stone.BLACK
-                            } else {
-                                com.tuxungo.android.go.Stone.WHITE
-                            }
-                            if (mode == GameMode.PVE) {
-                                humanStone = stone
-                                nigiriResult = if (stone == com.tuxungo.android.go.Stone.BLACK) {
-                                    "分好了：你执黑（先行）"
-                                } else {
-                                    "分好了：你执白（后行）"
-                                }
-                            } else {
-                                nigiriResult = "分好了：本局黑白随机决定，黑方先行"
-                            }
-                        },
-                        shapes = ButtonDefaults.shapes(),
-                        modifier = Modifier.fillMaxWidth()
-                    ) { Text("随机分黑白") }
-                    if (nigiriResult.isNotEmpty()) {
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Text(
-                            text = nigiriResult,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                }
-            }
-            }
-        }
         }
         Spacer(modifier = Modifier.height(20.dp))
 
@@ -848,7 +792,7 @@ fun SetupScreen(
         M3eEnter(2) {
         MenuCard(
             title = "对局设置",
-            desc = "模式 · 棋盘 · 让子贴目 · 棋钟 · 猜先",
+            desc = "模式 · 棋盘 · 让子贴目 · 棋钟",
             foot = "当前：$configSummary",
             icon = AppIconKind.SETTINGS,
             onClick = { showDetail = true }
