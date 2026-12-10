@@ -3,6 +3,7 @@ package com.tuxungo.android.ui
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -15,10 +16,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -627,13 +627,17 @@ fun ReviewScreen(
             )
         }
     ) { padding ->
-    Column(
+    val branch = branchGame
+    @Suppress("UNUSED_EXPRESSION")
+    branchVersion
+    val stat = turns?.getOrNull(ply)
+    LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(padding)
-            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
+            .padding(padding),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
     ) {
+        item {
         M3eEnter(0) {
         Text(
             "${current.modeLabel} · ${current.resultText.ifBlank { "无结果记录" }} · 共 $totalMoves 手 · " +
@@ -643,11 +647,12 @@ fun ReviewScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         }
+        }
+        item {
         Spacer(modifier = Modifier.height(8.dp))
+        }
 
-        val branch = branchGame
-        @Suppress("UNUSED_EXPRESSION")
-        branchVersion
+        item {
         if (branch != null) {
             BoardFrame(framed = !settings.boardFill) {
             BoardView(
@@ -992,8 +997,9 @@ fun ReviewScreen(
                 }
             }
         }
+        }
 
-        val stat = turns?.getOrNull(ply)
+        item {
         if (stat != null) {
             val wr = ReviewMath.winrateFor(stat, perspective)
             val leadP = if (perspective == Stone.BLACK) {
@@ -1075,8 +1081,12 @@ fun ReviewScreen(
                 }
             }
         }
+        }
 
+        item {
         Spacer(modifier = Modifier.height(8.dp))
+        }
+        item {
         Row {
             FilterChip(
                 selected = perspective == Stone.BLACK,
@@ -1102,6 +1112,8 @@ fun ReviewScreen(
                 label = { Text("显示目差") }
             )
         }
+        }
+        item {
         Row(
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
         ) {
@@ -1127,6 +1139,8 @@ fun ReviewScreen(
                 )
             }
         }
+        }
+        item {
         if (territory != null && territoryPly == ply) {
             // The same ownership also yields a counted score for
             // this exact position — no extra engine work, just the
@@ -1155,8 +1169,12 @@ fun ReviewScreen(
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
+        }
+        item {
         Spacer(modifier = Modifier.height(8.dp))
+        }
 
+        item {
         when {
             turns != null -> {
                 M3eEnter(1) {
@@ -1407,7 +1425,9 @@ fun ReviewScreen(
                 }
             }
         }
+        }
 
+        item {
         if (turns != null) {
             Spacer(modifier = Modifier.height(10.dp))
             val sideMarks = marks.filter {
@@ -1500,8 +1520,12 @@ fun ReviewScreen(
                 modifier = Modifier.fillMaxWidth()
             ) { Text(if (sgfCopied) "已复制，去粘贴分享吧" else "导出带解说棋谱（复制 SGF）") }
         }
+        }
 
+        item {
         Spacer(modifier = Modifier.height(12.dp))
+        }
+        item {
         Button(
             shapes = ButtonDefaults.shapes(),
             onClick = {Haptics.click(); 
@@ -1524,7 +1548,10 @@ fun ReviewScreen(
             },
             modifier = Modifier.fillMaxWidth()
         ) { Text("从这手继续下") }
+        }
+        item {
         Spacer(modifier = Modifier.height(24.dp))
+        }
     }
     }
 
