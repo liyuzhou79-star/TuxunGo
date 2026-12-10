@@ -2224,7 +2224,7 @@ fun GameScreen(
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
             ) {
                 Text(
-                    text = status, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold,
+                    text = status, style = MaterialTheme.typography.titleMediumEmphasized,
                     maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
@@ -2791,7 +2791,7 @@ fun GameScreen(
         }
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             PlayerCard(
                 modifier = Modifier.weight(1f),
@@ -5564,8 +5564,7 @@ private fun PlayerCard(
             Column {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
+                    style = MaterialTheme.typography.titleMediumEmphasized,
                     maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                 )
