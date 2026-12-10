@@ -788,6 +788,7 @@ fun LibraryScreen(
                     }
                 }
             }
+            }
         }
         item {
             Spacer(modifier = Modifier.height(24.dp))
@@ -830,7 +831,6 @@ fun LibraryScreen(
                             Text("取消")
                         }
                     }
-            }
                 },
                 shape = MaterialTheme.shapes.extraLarge
             )
