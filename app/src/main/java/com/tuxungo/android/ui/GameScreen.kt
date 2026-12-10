@@ -112,6 +112,7 @@ fun GameScreen(
     onReview: (com.tuxungo.android.LibraryGame) -> Unit = {},
     onReviewAtPly: (com.tuxungo.android.LibraryGame, Int) -> Unit = { g, _ -> onReview(g) },
     onRestart: () -> Unit = {},
+    onBackToEditor: () -> Unit = {},
     initialStats: Map<Int, com.tuxungo.android.engine.TurnStat> = emptyMap(),
     initialClock: GameStore.ClockSnapshot? = null,
     initialTimeoutByOrdinal: Int = -1,
@@ -3069,6 +3070,14 @@ fun GameScreen(
                     modifier = Modifier.weight(1f),
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                 ) { Text("查看复盘") }
+                if (config.customStones.isNotEmpty()) {
+                    OutlinedButton(
+                        shapes = ButtonDefaults.shapes(),
+                        onClick = {Haptics.click();  onBackToEditor() },
+                        modifier = Modifier.weight(1f),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+                    ) { Text("回摆棋") }
+                }
                 OutlinedButton(
                     shapes = ButtonDefaults.shapes(),
                     onClick = {Haptics.click();  showSaveToLibrary = true },

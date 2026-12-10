@@ -58,12 +58,19 @@ private enum class EditTool { BLACK, WHITE, ERASE }
  * two-player, or AI vs AI.
  */
 @Composable
-fun EditScreen(width: Int, height: Int, onStart: (GameConfig) -> Unit, onBack: () -> Unit) {
+fun EditScreen(
+    width: Int,
+    height: Int,
+    onStart: (GameConfig) -> Unit,
+    onBack: () -> Unit,
+    initialStones: List<Move> = emptyList(),
+    initialStartPlayer: Stone = Stone.BLACK
+) {
     val context = LocalContext.current
     val settings = remember { SettingsStore.load(context) }
-    var stones by remember { mutableStateOf<Map<Pair<Int, Int>, Stone>>(emptyMap()) }
+    var stones by remember { mutableStateOf(initialStones.associate { (it.x to it.y) to it.stone }) }
     var tool by remember { mutableStateOf(EditTool.BLACK) }
-    var startPlayer by remember { mutableStateOf(Stone.BLACK) }
+    var startPlayer by remember { mutableStateOf(initialStartPlayer) }
     var version by remember { mutableIntStateOf(0) }
     var showStartDialog by remember { mutableStateOf(false) }
 

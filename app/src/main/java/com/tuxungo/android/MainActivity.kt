@@ -403,6 +403,8 @@ fun TuxunGoApp(
     var restoreFinished by remember { mutableStateOf(false) }
     var restartNonce by remember { mutableIntStateOf(0) }
     var editSize by remember { mutableStateOf(19 to 19) }
+    var editInitialStones by remember { mutableStateOf<List<Move>>(emptyList()) }
+    var editInitialStartPlayer by remember { mutableStateOf(Stone.BLACK) }
     var reviewGame by remember { mutableStateOf<LibraryGame?>(null) }
     var reviewInitialPly by remember { mutableStateOf<Int?>(null) }
     var screenBeforeReview by remember { mutableStateOf(Screen.SETUP) }
@@ -537,6 +539,8 @@ fun TuxunGoApp(
             onOpenGuide = { showGuide = true },
             onOpenEditor = { w, h ->
                 editSize = w to h
+                editInitialStones = emptyList()
+                editInitialStartPlayer = Stone.BLACK
                 screen = Screen.EDIT
             }
         )
@@ -626,6 +630,8 @@ fun TuxunGoApp(
         Screen.EDIT -> EditScreen(
             width = editSize.first,
             height = editSize.second,
+            initialStones = editInitialStones,
+            initialStartPlayer = editInitialStartPlayer,
             onStart = {
                 config = it
                 restoreMoves = emptyList()
@@ -658,6 +664,12 @@ fun TuxunGoApp(
                             restoreScoringDead = null
                             restoreFinished = false
                             restartNonce++
+                        },
+                        onBackToEditor = {
+                            editSize = current.width to current.height
+                            editInitialStones = current.customStones
+                            editInitialStartPlayer = current.startPlayer
+                            screen = Screen.EDIT
                         },
                         onReview = {
                             reviewGame = it
