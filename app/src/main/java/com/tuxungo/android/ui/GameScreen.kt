@@ -4,7 +4,10 @@ package com.tuxungo.android.ui
 
 import android.media.AudioAttributes
 import android.media.SoundPool
-import android.widget.Toast
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.activity.compose.BackHandler
@@ -170,6 +173,8 @@ fun GameScreen(
     var focusMode by remember { mutableStateOf(config.focusMode) }
     var showTrueColors by remember { mutableStateOf(false) }
     var lastTickSecond by remember { mutableIntStateOf(-1) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
 
     val isPve = config.mode == GameMode.PVE
     val isEve = config.mode == GameMode.EVE
@@ -2206,6 +2211,9 @@ fun GameScreen(
         else -> emptySet()
     }
 
+    // 3.2.2: the whole page sits in one Box so a SnackbarHost
+    // can overlay the bottom; both branches still fill it.
+    Box(modifier = Modifier.fillMaxSize()) {
     if (fullscreen) {
         // Fullscreen spectating / playing: board as large as possible,
         // no coordinates, only analysis + judgment + exit stay.
@@ -4114,9 +4122,9 @@ fun GameScreen(
                             clipboard.setText(
                                 androidx.compose.ui.text.AnnotatedString(sgf)
                             )
-                            Toast.makeText(
-                                context, "SGF 已复制到剪贴板", Toast.LENGTH_SHORT
-                            ).show()
+                            scope.launch {
+                                snackbarHostState.showSnackbar("SGF 已复制到剪贴板")
+                            }
                         }
                     )
                     androidx.compose.material3.DropdownMenuItem(
@@ -4160,6 +4168,11 @@ fun GameScreen(
     }
     }
 
+        SnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier.align(androidx.compose.ui.Alignment.BottomCenter).padding(bottom = 16.dp)
+        )
+    }
     if (showAiPanel) {
         val allModels = remember { ModelStore.list(context) }
         val models = allModels.filter { !it.isHumanOnly }
@@ -4665,11 +4678,11 @@ fun GameScreen(
                                 android.os.Handler(
                                     android.os.Looper.getMainLooper()
                                 ).post {
-                                    android.widget.Toast.makeText(
-                                        context,
-                                        if (ok) "已保存到相册" else "保存失败",
-                                        android.widget.Toast.LENGTH_SHORT
-                                    ).show()
+                                    scope.launch {
+                                        snackbarHostState.showSnackbar(
+                                            if (ok) "已保存到相册" else "保存失败"
+                                        )
+                                    }
                                 }
                             }.start()
                         }
