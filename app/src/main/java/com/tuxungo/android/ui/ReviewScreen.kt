@@ -26,6 +26,11 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -584,7 +589,10 @@ fun ReviewScreen(
     // 3.0.24: Beta 样子——Scaffold＋TopAppBar（标题是局名，单行省略；
     // 没收藏时 actions 放「收藏棋谱」），内容左右 16dp、上下 12／32dp。
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
     Scaffold(
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
@@ -949,11 +957,11 @@ fun ReviewScreen(
                             android.os.Handler(
                                 android.os.Looper.getMainLooper()
                             ).post {
-                                android.widget.Toast.makeText(
-                                    context,
-                                    if (ok) "已保存到相册" else "保存失败",
-                                    android.widget.Toast.LENGTH_SHORT
-                                ).show()
+                                scope.launch {
+                                    snackbarHostState.showSnackbar(
+                                        if (ok) "已保存到相册" else "保存失败"
+                                    )
+                                }
                             }
                         }.start()
                     }

@@ -17,6 +17,11 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -78,7 +83,10 @@ fun EditScreen(width: Int, height: Int, onStart: (GameConfig) -> Unit, onBack: (
 
     // 3.0.26: Beta 样子——Scaffold＋TopAppBar（返回箭头），内容左右 16dp、上下 12／32dp。
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
     Scaffold(
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
@@ -165,7 +173,12 @@ fun EditScreen(width: Int, height: Int, onStart: (GameConfig) -> Unit, onBack: (
                 val list = stones.map { (p, s) -> Move(s, p.first, p.second) }
                 val probe = GoGame(BoardSize(width, height), 7.5)
                 if (!probe.loadPosition(list, startPlayer)) {
-                    Toast.makeText(context, "有棋块没有气（活不了），请先调整再开始", Toast.LENGTH_LONG).show()
+                    scope.launch {
+                        snackbarHostState.showSnackbar(
+                            "有棋块没有气（活不了），请先调整再开始",
+                            duration = SnackbarDuration.Long
+                        )
+                    }
                 } else {
                     showStartDialog = true
                 }
