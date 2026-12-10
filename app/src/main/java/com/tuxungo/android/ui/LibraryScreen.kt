@@ -28,6 +28,9 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -142,6 +145,8 @@ fun LibraryScreen(
         mutableStateOf<List<com.tuxungo.android.LibraryGame>>(emptyList())
     }
     var loading by remember { mutableStateOf(true) }
+    var refreshing by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
     // "ALL" shows everything, null shows uncategorized, else a folder id.
     var selected by remember { mutableStateOf<String?>("ALL") }
     var showNewFolder by remember { mutableStateOf(false) }
@@ -362,10 +367,22 @@ fun LibraryScreen(
             )
         }
     ) { padding ->
+    PullToRefreshBox(
+        isRefreshing = refreshing,
+        onRefresh = {
+            Haptics.tick()
+            refreshing = true
+            scope.launch {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    refresh()
+                }
+                refreshing = false
+            }
+        },
+        modifier = Modifier.fillMaxSize().padding(padding)
+    ) {
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(padding),
+        modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
     ) {
         // 3.1.12: filter header stays one item; only the game
@@ -729,6 +746,7 @@ fun LibraryScreen(
         item {
             Spacer(modifier = Modifier.height(24.dp))
         }
+    }
     }
     }
 
