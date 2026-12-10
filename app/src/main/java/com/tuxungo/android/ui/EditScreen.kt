@@ -146,13 +146,13 @@ fun EditScreen(
             version++
         }
         if (stones.isNotEmpty() && !positionValid) {
-        }
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = "有棋块没有气（活不了），这样摆开不了局，请先调整。",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.error
             )
+        }
         }
         Spacer(modifier = Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
