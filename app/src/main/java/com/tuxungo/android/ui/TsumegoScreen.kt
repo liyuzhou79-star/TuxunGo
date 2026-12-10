@@ -567,6 +567,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
             Spacer(modifier = Modifier.height(4.dp))
         }
         Spacer(modifier = Modifier.height(6.dp))
+        M3eEnter(1) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -602,6 +603,8 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                 )
             }
         }
+        }
+        M3eEnter(2) {
         Row(modifier = Modifier.fillMaxWidth()) {
             TextButton(
                 shapes = ButtonDefaults.shapes(),
@@ -614,6 +617,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                 onClick = {Haptics.click();  reset(index + 1) },
                 enabled = index < TSUMEGO_PROBLEMS.size - 1 && !challengeMode
             ) { Text("下一题 ›") }
+        }
         }
         Text(
             text = "${problem.title}：${problem.goal}",
@@ -660,6 +664,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
         }
         Spacer(modifier = Modifier.height(6.dp))
 
+        M3eEnter(3) {
         Box(
             modifier = Modifier.offset {
                 androidx.compose.ui.unit.IntOffset(shakeX.value.toInt(), 0)
@@ -775,6 +780,7 @@ fun TsumegoScreen(onBack: () -> Unit, initialIndex: Int = 0) {
                 }
             }
         )
+        }
         }
         }
         Spacer(modifier = Modifier.height(10.dp))
