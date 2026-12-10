@@ -226,9 +226,10 @@ fun SetupScreen(
     // scroll up (enterAlways, so the back arrow is never far away).
     val detailScrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
-        modifier = Modifier
-            .nestedScroll(homeScrollBehavior.nestedScrollConnection)
-            .nestedScroll(detailScrollBehavior.nestedScrollConnection),
+        modifier = Modifier.nestedScroll(
+            if (showDetail) detailScrollBehavior.nestedScrollConnection
+            else homeScrollBehavior.nestedScrollConnection
+        ),
         topBar = {
             if (showDetail) {
                 TopAppBar(

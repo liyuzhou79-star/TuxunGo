@@ -148,9 +148,10 @@ fun SettingsScreen(
     val homeScrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val subScrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
-        modifier = Modifier
-            .nestedScroll(homeScrollBehavior.nestedScrollConnection)
-            .nestedScroll(subScrollBehavior.nestedScrollConnection),
+        modifier = Modifier.nestedScroll(
+            if (page == "home") homeScrollBehavior.nestedScrollConnection
+            else subScrollBehavior.nestedScrollConnection
+        ),
         topBar = {
             if (page == "home") {
                 LargeTopAppBar(
