@@ -652,8 +652,8 @@ fun ReviewScreen(
         Spacer(modifier = Modifier.height(8.dp))
         }
 
-        M3eEnter(2) {
         item {
+        M3eEnter(2) {
         if (branch != null) {
             BoardFrame(framed = !settings.boardFill) {
             BoardView(
@@ -1527,8 +1527,8 @@ fun ReviewScreen(
         item {
         Spacer(modifier = Modifier.height(12.dp))
         }
-        M3eEnter(3) {
         item {
+        M3eEnter(3) {
         Button(
             shapes = ButtonDefaults.shapes(),
             onClick = {Haptics.click(); 
