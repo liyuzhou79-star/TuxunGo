@@ -253,7 +253,7 @@ fun ModelsScreen(onBack: () -> Unit) {
 
             }
         }
-        items(models.withIndex().toList(), key = { it.second.id }) { (mi, model) ->
+        items(models.withIndex().toList(), key = { it.value.id }) { (mi, model) ->
             Column {
             M3eEnter(mi + 2) {
             Card(
