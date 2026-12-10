@@ -258,20 +258,38 @@ class MainActivity : ComponentActivity() {
             var dynamicColor by remember {
                 mutableStateOf(SettingsStore.load(this@MainActivity).dynamicColor)
             }
+            var amoled by remember {
+                mutableStateOf(SettingsStore.load(this@MainActivity).amoled)
+            }
             val dark = when (themeMode) {
                 "dark" -> true
                 "light" -> false
                 else -> isSystemInDarkTheme()
             }
-            // 3.1.19: dynamic color (system wallpaper) wins over the
+            // 3.1.19/3.2.0: dynamic color (system wallpaper) wins over the
             // three palettes when on and the OS supports it (Android 12+).
-            val colors = if (dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val baseColors = if (dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 if (dark) dynamicDarkColorScheme(this@MainActivity) else dynamicLightColorScheme(this@MainActivity)
             } else when (accent) {
                 "matcha" -> if (dark) MatchaDarkColors else MatchaColors
                 "indigo" -> if (dark) IndigoDarkColors else IndigoColors
                 else -> if (dark) SakuraDarkColors else SakuraColors
             }
+            // 3.2.0: AMOLED pure black — dark only; the board and
+            // stones are untouched, text and accent colors stay, so
+            // contrast is unchanged. Works on top of dynamic color too.
+            val colors = if (dark && amoled) baseColors.copy(
+                background = Color.Black,
+                surface = Color.Black,
+                surfaceDim = Color.Black,
+                surfaceBright = Color(0xFF2A2A2A),
+                surfaceContainerLowest = Color.Black,
+                surfaceContainerLow = Color(0xFF0A0A0A),
+                surfaceContainer = Color(0xFF111111),
+                surfaceContainerHigh = Color(0xFF1A1A1A),
+                surfaceContainerHighest = Color(0xFF222222),
+                surfaceVariant = Color(0xFF1A1A1A)
+            ) else baseColors
             // System-bar icons follow the active appearance (the
             // bars themselves stay transparent).
             val view = LocalView.current
@@ -305,6 +323,7 @@ class MainActivity : ComponentActivity() {
                             onAccentChange = { accent = it },
                             onThemeModeChange = { themeMode = it },
                             onDynamicColorChange = { dynamicColor = it },
+                            onAmoledChange = { amoled = it },
                             shortcut = intent?.getStringExtra("shortcut")
                         )
                     }
@@ -321,6 +340,8 @@ fun TuxunGoApp(
     onAccentChange: (String) -> Unit = {},
     onThemeModeChange: (String) -> Unit = {},
     onDynamicColorChange: (Boolean) -> Unit = {},
+    onDynamicColorChange: (Boolean) -> Unit = {},
+    onAmoledChange: (Boolean) -> Unit = {},
     shortcut: String? = null
 ) {
     val context = LocalContext.current
@@ -590,6 +611,8 @@ fun TuxunGoApp(
             onAccentChange = onAccentChange,
             onThemeModeChange = onThemeModeChange,
             onDynamicColorChange = onDynamicColorChange
+            onDynamicColorChange = onDynamicColorChange,
+            onAmoledChange = onAmoledChange
         )
         Screen.GUESS -> com.tuxungo.android.ui.GuessScreen(
             onBack = { screen = Screen.TRAINING }

@@ -7,6 +7,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -75,7 +76,8 @@ fun SettingsScreen(
     onBack: () -> Unit,
     onAccentChange: (String) -> Unit = {},
     onThemeModeChange: (String) -> Unit = {},
-    onDynamicColorChange: (Boolean) -> Unit = {}
+    onDynamicColorChange: (Boolean) -> Unit = {},
+    onAmoledChange: (Boolean) -> Unit = {}
 ) {
     val context = LocalContext.current
     var settings by remember { mutableStateOf(SettingsStore.load(context)) }
@@ -578,6 +580,11 @@ fun SettingsScreen(
         }
 
         if (page == "look") {
+        val effectiveDark = when (settings.themeMode) {
+            "dark" -> true
+            "light" -> false
+            else -> isSystemInDarkTheme()
+        }
         M3eEnter(0) {
         Card(
             modifier = Modifier.fillMaxWidth(),
@@ -617,6 +624,36 @@ fun SettingsScreen(
             text = "深色模式只改变界面配色，棋盘和棋子保持原样；晚上看棋不刺眼。",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        Spacer(modifier = Modifier.height(16.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = "纯黑模式", style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    text = if (effectiveDark) "深色时背景和卡片全黑" else "只在深色模式下生效",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Switch(
+                checked = settings.amoled,
+                enabled = effectiveDark,
+                onCheckedChange = { Haptics.tick(); update(settings.copy(amoled = it)); onAmoledChange(it) },
+                thumbContent = if (settings.amoled) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize)
+                        )
+                    }
+                } else {
+                    null
+                }
+            )
+        }
         Spacer(modifier = Modifier.height(16.dp))
         
         }
@@ -1212,6 +1249,7 @@ fun SettingsScreen(
                             onAccentChange("sakura")
                             onThemeModeChange("system")
                             onDynamicColorChange(false)
+                            onAmoledChange(false)
                         }
                     ) { Text("恢复默认") }
                 },
