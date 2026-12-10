@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package com.tuxungo.android.ui
 
 import androidx.compose.animation.core.animateFloat
@@ -32,6 +34,10 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.DockedSearchBar
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -44,6 +50,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -314,6 +322,7 @@ fun LibraryScreen(
     }
 
     var searchText by remember { mutableStateOf("") }
+    var searchExpanded by remember { mutableStateOf(false) }
     var sortMode by remember { mutableStateOf("new") }
     var resultFilter by remember { mutableStateOf("ALL") }
     var modeFilter by remember { mutableStateOf("ALL") }
@@ -408,13 +417,67 @@ fun LibraryScreen(
         Spacer(modifier = Modifier.height(8.dp))
         }
         M3eEnter(1) {
-        OutlinedTextField(
-            value = searchText,
-            onValueChange = { searchText = it },
-            label = { Text("搜索棋谱（标题或类型）") },
-            singleLine = true,
+        DockedSearchBar(
+            inputField = {
+                SearchBarDefaults.InputField(
+                    query = searchText,
+                    onQueryChange = { searchText = it },
+                    onSearch = { searchExpanded = false },
+                    expanded = searchExpanded,
+                    onExpandedChange = { searchExpanded = it },
+                    placeholder = { Text("搜索棋谱（标题或类型）") },
+                    leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+                    trailingIcon = {
+                        if (searchText.isNotEmpty()) {
+                            IconButton(onClick = { Haptics.tick(); searchText = "" }) {
+                                Icon(Icons.Filled.Close, contentDescription = "清除")
+                            }
+                        }
+                    }
+                )
+            },
+            expanded = searchExpanded,
+            onExpandedChange = { searchExpanded = it },
             modifier = Modifier.fillMaxWidth()
-        )
+        ) {
+            val q = searchText.trim()
+            val suggestions = if (q.isEmpty()) {
+                games.sortedByDescending { it.createdAt }.take(3)
+            } else {
+                shown.filter { g ->
+                    g.title.contains(q, ignoreCase = true) ||
+                        g.modeLabel.contains(q, ignoreCase = true)
+                }.take(5)
+            }
+            if (q.isEmpty()) {
+                Text(
+                    "最近棋谱",
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                )
+            }
+            if (suggestions.isEmpty()) {
+                Text(
+                    "没有找到「$q」",
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(16.dp)
+                )
+            } else {
+                suggestions.forEach { g ->
+                    ListItem(
+                        headlineContent = { Text(g.title, maxLines = 1) },
+                        supportingContent = {
+                            Text("${g.modeLabel} · ${g.moves.size} 手 · ${dateFmt.format(Date(g.createdAt))}")
+                        },
+                        modifier = Modifier.clickable {
+                            Haptics.click()
+                            searchExpanded = false
+                            onOpenGame(g)
+                        }
+                    )
+                }
+            }
+        }
         Spacer(modifier = Modifier.height(10.dp))
         }
 
