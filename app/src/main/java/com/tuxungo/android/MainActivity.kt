@@ -610,7 +610,6 @@ fun TuxunGoApp(
             onBack = { screen = Screen.SETUP },
             onAccentChange = onAccentChange,
             onThemeModeChange = onThemeModeChange,
-            onDynamicColorChange = onDynamicColorChange
             onDynamicColorChange = onDynamicColorChange,
             onAmoledChange = onAmoledChange
         )
