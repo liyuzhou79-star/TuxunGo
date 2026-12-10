@@ -2219,6 +2219,7 @@ fun GameScreen(
         // Fullscreen spectating / playing: board as large as possible,
         // no coordinates, only analysis + judgment + exit stay.
         Column(modifier = Modifier.fillMaxSize().padding(2.dp)) {
+            M3eEnter(0) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
@@ -2247,6 +2248,7 @@ fun GameScreen(
                 }
                 TextButton(onClick = {Haptics.click();  fullscreen = false }) { Text("退出全屏") }
                 }
+            }
             }
             val fsA = analysis
             // The analysis display's vulgar pick （俗）for the
@@ -2679,6 +2681,7 @@ fun GameScreen(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 2.dp, vertical = 12.dp)
     ) {
+        M3eEnter(0) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
@@ -2722,6 +2725,7 @@ fun GameScreen(
                 }
             }
             TextButton(onClick = {Haptics.click();  fullscreen = true }) { Text("全屏", maxLines = 1, softWrap = false) }
+        }
         }
         // Player cards: who plays each side, captures and that
         // side's remaining clock. The side to move is tinted and
@@ -2789,6 +2793,7 @@ fun GameScreen(
             }
             return parts.joinToString(" · ")
         }
+        M3eEnter(1) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -2811,6 +2816,7 @@ fun GameScreen(
                 alert = clockEnabled && game.current == Stone.WHITE &&
                     clockWhiteMainMs <= 0L && clockWhitePeriods > 0
             )
+        }
         }
         if (config.handicap > 0 || config.customStones.isNotEmpty()) {
             Text(
