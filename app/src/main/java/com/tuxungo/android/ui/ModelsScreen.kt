@@ -19,8 +19,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -188,13 +189,17 @@ fun ModelsScreen(onBack: () -> Unit) {
             )
         }
     ) { padding ->
-    Column(
+    LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(padding)
-            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
+            .padding(padding),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
     ) {
+        // 3.1.18: header stays one item; only the model
+        // cards are lazy (recycled by id) — up to 99 models
+        // no longer all compose at once.
+        item {
+            Column {
         M3eEnter(0) {
         Text(
             text = "可上传 KataGo 官方模型文件（.txt.gz 或 .bin.gz）。上传后会先校验文件完整性、" +
@@ -246,7 +251,10 @@ fun ModelsScreen(onBack: () -> Unit) {
         }
         Spacer(modifier = Modifier.height(16.dp))
 
-        for ((mi, model) in models.withIndex()) {
+            }
+        }
+        items(models.withIndex().toList(), key = { it.second.id }) { (mi, model) ->
+            Column {
             M3eEnter(mi + 2) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -341,9 +349,11 @@ fun ModelsScreen(onBack: () -> Unit) {
             }
             }
             Spacer(modifier = Modifier.height(12.dp))
+            }
         }
     }
     }
+
 
     pendingImport?.let { uri ->
         AlertDialog(
