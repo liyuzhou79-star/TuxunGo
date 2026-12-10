@@ -31,6 +31,9 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TimeInput
+import androidx.compose.material3.TimePicker
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -94,6 +97,8 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
 
     // ---- Clock state ----
     var minutes by remember { mutableIntStateOf(10) }
+    var showTimePicker by remember { mutableStateOf(false) }
+    var useTimeInput by remember { mutableStateOf(false) }
     var periods by remember { mutableIntStateOf(3) }
     var clock by remember { mutableStateOf<GameStore.ClockSnapshot?>(null) }
     var active by remember { mutableStateOf<Stone?>(null) }
@@ -306,16 +311,13 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
 
         val c = clock
         if (c == null) {
-            Text(text = "主时间", style = MaterialTheme.typography.titleMediumEmphasized)
-            Spacer(modifier = Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (m in listOf(5, 10, 20, 30, 60)) {
-                    FilterChip(
-                        selected = minutes == m,
-                        onClick = {Haptics.tick();  minutes = m },
-                        label = { Text("$m 分钟") }
-                    )
-                }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(text = "主时间：$minutes 分钟", style = MaterialTheme.typography.titleMediumEmphasized)
+                TextButton(onClick = { Haptics.click(); showTimePicker = true }) { Text("更改") }
             }
             Spacer(modifier = Modifier.height(16.dp))
             Text(text = "读秒次数（每次 30 秒）", style = MaterialTheme.typography.titleMediumEmphasized)
@@ -423,6 +425,62 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
             },
             dismissButton = {
                 TextButton(onClick = { Haptics.click(); showWinnerDialog = false }) { Text("查看棋盘") }
+            },
+            shape = MaterialTheme.shapes.extraLarge
+        )
+    }
+
+    if (showTimePicker) {
+        val timeState = rememberTimePickerState(
+            initialHour = minutes / 60,
+            initialMinute = minutes % 60,
+            is24Hour = true
+        )
+        AlertDialog(
+            onDismissRequest = { showTimePicker = false },
+            title = { Text("主时间", style = MaterialTheme.typography.titleLargeEmphasized) },
+            text = {
+                Column {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            "当前：${timeState.hour} 小时 ${timeState.minute} 分钟",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Spacer(modifier = Modifier.weight(1f))
+                        TextButton(onClick = { Haptics.click(); useTimeInput = !useTimeInput }) {
+                            Text(if (useTimeInput) "表盘" else "数字输入")
+                        }
+                    }
+                    if (useTimeInput) {
+                        TimeInput(state = timeState)
+                    } else {
+                        TimePicker(state = timeState)
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        for (m in listOf(5, 10, 20, 30, 60)) {
+                            FilterChip(
+                                selected = timeState.hour * 60 + timeState.minute == m,
+                                onClick = {
+                                    Haptics.tick()
+                                    timeState.hour = m / 60
+                                    timeState.minute = m % 60
+                                },
+                                label = { Text("$m 分钟") }
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    Haptics.click()
+                    minutes = (timeState.hour * 60 + timeState.minute).coerceAtLeast(1)
+                    showTimePicker = false
+                }) { Text("确定") }
+            },
+            dismissButton = {
+                TextButton(onClick = { Haptics.click(); showTimePicker = false }) { Text("取消") }
             },
             shape = MaterialTheme.shapes.extraLarge
         )
