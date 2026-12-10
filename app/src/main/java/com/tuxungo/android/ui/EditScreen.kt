@@ -119,12 +119,15 @@ fun EditScreen(
             .padding(padding)
             .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
     ) {
+        M3eEnter(0) {
         Text(
             text = "选好棋子颜色后点棋盘放子；点已有的子可以拿掉。",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        }
         Spacer(modifier = Modifier.height(8.dp))
+        M3eEnter(1) {
         BoardFrame(framed = !settings.boardFill) {
         BoardView(
             game = game,
@@ -154,13 +157,17 @@ fun EditScreen(
             )
         }
         }
+        }
         Spacer(modifier = Modifier.height(12.dp))
+        M3eEnter(2) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = tool == EditTool.BLACK, onClick = {Haptics.tick();  tool = EditTool.BLACK }, label = { Text("放黑子") })
             FilterChip(selected = tool == EditTool.WHITE, onClick = {Haptics.tick();  tool = EditTool.WHITE }, label = { Text("放白子") })
             FilterChip(selected = tool == EditTool.ERASE, onClick = {Haptics.tick();  tool = EditTool.ERASE }, label = { Text("拿子") })
         }
+        }
         Spacer(modifier = Modifier.height(12.dp))
+        M3eEnter(3) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -173,7 +180,9 @@ fun EditScreen(
             }
             TextButton(onClick = {Haptics.click();  stones = emptyMap(); version++ }) { Text("清空") }
         }
+        }
         Spacer(modifier = Modifier.height(16.dp))
+        M3eEnter(4) {
         Button(
             shapes = ButtonDefaults.shapes(),
             onClick = {Haptics.click(); 
@@ -194,6 +203,7 @@ fun EditScreen(
         ) { Text("摆好了，开始对弈") }
         Spacer(modifier = Modifier.height(8.dp))
         OutlinedButton(onClick = { Haptics.click(); onBack() }, modifier = Modifier.fillMaxWidth()) { Text("取消") }
+        }
     }
     }
 
