@@ -28,6 +28,12 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
@@ -37,6 +43,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -147,6 +154,7 @@ fun LibraryScreen(
     var loading by remember { mutableStateOf(true) }
     var refreshing by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val snackbarHostState = remember { SnackbarHostState() }
     // "ALL" shows everything, null shows uncategorized, else a folder id.
     var selected by remember { mutableStateOf<String?>("ALL") }
     var showNewFolder by remember { mutableStateOf(false) }
@@ -345,6 +353,7 @@ fun LibraryScreen(
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         topBar = {
             TopAppBar(
                 scrollBehavior = scrollBehavior,
@@ -664,6 +673,43 @@ fun LibraryScreen(
         }
         }
         items(shown, key = { it.id }) { g ->
+            val dismissState = rememberSwipeToDismissBoxState(
+                confirmValueChange = { true }
+            )
+            SwipeToDismissBox(
+                state = dismissState,
+                enableDismissFromStartToEnd = false,
+                enableDismissFromEndToStart = !selectionMode,
+                backgroundContent = {
+                    Box(
+                        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.errorContainer),
+                        contentAlignment = androidx.compose.ui.Alignment.CenterEnd
+                    ) {
+                        Icon(
+                            Icons.Filled.Delete,
+                            contentDescription = null,
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            tint = MaterialTheme.colorScheme.onErrorContainer
+                        )
+                    }
+                },
+                onDismiss = {
+                    scope.launch {
+                        LibraryStore.deleteGame(context, g.id)
+                        refresh()
+                        val result = snackbarHostState.showSnackbar(
+                            message = "已删除「${g.title}」",
+                            actionLabel = "撤销",
+                            duration = SnackbarDuration.Long
+                        )
+                        if (result == SnackbarResult.ActionPerformed) {
+                            LibraryStore.saveGame(context, g)
+                            refresh()
+                            Haptics.doubleClick()
+                        }
+                    }
+                }
+            ) {
             Card(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
                     .combinedClickable(
@@ -784,6 +830,7 @@ fun LibraryScreen(
                             Text("取消")
                         }
                     }
+            }
                 },
                 shape = MaterialTheme.shapes.extraLarge
             )
