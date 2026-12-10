@@ -443,6 +443,7 @@ fun GuessScreen(onBack: () -> Unit) {
         )
         }
         Spacer(modifier = Modifier.height(8.dp))
+        M3eEnter(1) {
         Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
             for (s in listOf(9, 13, 19)) {
                 FilterChip(
@@ -464,7 +465,9 @@ fun GuessScreen(onBack: () -> Unit) {
             }
             OutlinedButton(onClick = {Haptics.click();  restart(boardSize) }) { Text("重新开始") }
         }
+        }
         Spacer(modifier = Modifier.height(4.dp))
+        M3eEnter(2) {
         Row(
             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
@@ -492,6 +495,7 @@ fun GuessScreen(onBack: () -> Unit) {
                     }
                 )
             }
+        }
         }
         Spacer(modifier = Modifier.height(6.dp))
         var showSummary by remember { mutableStateOf(false) }
@@ -695,6 +699,7 @@ fun GuessScreen(onBack: () -> Unit) {
         }
         Spacer(modifier = Modifier.height(6.dp))
 
+        M3eEnter(3) {
         BoardFrame(framed = !settings.boardFill) {
         BoardView(
             game = game,
@@ -723,6 +728,7 @@ fun GuessScreen(onBack: () -> Unit) {
             }
         )
         Spacer(modifier = Modifier.height(10.dp))
+        }
         }
 
         when (phase) {
