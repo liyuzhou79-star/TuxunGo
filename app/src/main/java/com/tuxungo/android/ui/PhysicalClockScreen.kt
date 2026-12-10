@@ -302,15 +302,18 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
             .padding(padding)
             .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)
     ) {
+        M3eEnter(0) {
         Text(
             text = "两个人用真棋盘下棋，手机当棋钟：下完一步，点自己这边的钟。",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        }
         Spacer(modifier = Modifier.height(16.dp))
 
         val c = clock
         if (c == null) {
+        M3eEnter(1) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -346,7 +349,9 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
                 onClick = {Haptics.click();  startClock() },
                 modifier = Modifier.fillMaxWidth().height(54.dp)
             ) { Text("开始计时（黑方先行）") }
+        }
         } else {
+        M3eEnter(1) {
             ClockPanel(
                 isBlack = true,
                 mainMs = c.blackMainMs,
@@ -406,6 +411,7 @@ fun PhysicalClockScreen(onBack: () -> Unit) {
                     modifier = Modifier.weight(1f)
                 ) { Text("重置") }
             }
+        }
         }
         Spacer(modifier = Modifier.height(16.dp))
     }
