@@ -358,7 +358,7 @@ fun TuxunGoApp(
         context.getSharedPreferences("app_meta", android.content.Context.MODE_PRIVATE)
     }
     val seenVersion = remember { metaPrefs.getString("seen_version", "") ?: "" }
-    var showGuide by remember { mutableStateOf(seenVersion != versionName) }
+    var showGuide by remember { mutableStateOf(seenVersion.isEmpty()) }
     val guideIsUpdate = seenVersion.isNotEmpty()
     // Restore an unfinished game after backgrounding / process death.
     val restored = remember {
